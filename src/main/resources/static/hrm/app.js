@@ -67,7 +67,7 @@ function setNotice(message = '', isSuccess = false) {
     const el = document.getElementById('appNotice');
     if (!el) return;
     el.textContent = message;
-    el.style.color = isSuccess ? 'var(--color-success, #21808d)' : 'var(--color-error, #c0152f)';
+    el.classList.toggle('app-notice--success', Boolean(message) && Boolean(isSuccess));
 }
 
 function setLoginError(message = '') {
@@ -255,10 +255,22 @@ function openActionModal(title, fields, onSubmit) {
     modal.classList.remove('hidden');
 }
 
+function toggleMobileSidebar(forceOpen) {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const btn = document.getElementById('mobileMenuBtn');
+    if (!sidebar || !backdrop) return;
+    const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !sidebar.classList.contains('is-open');
+    sidebar.classList.toggle('is-open', shouldOpen);
+    backdrop.classList.toggle('hidden', !shouldOpen);
+    if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+}
+
 // Global Navigation Function
 window.showSection = async function (sectionName) {
     if (!isHRUser && ['employees', 'recruitment'].includes(sectionName)) return;
     currentSection = sectionName;
+    toggleMobileSidebar(false);
     setNotice('');
 
     document.querySelectorAll('.content-section').forEach(section => {
@@ -485,15 +497,36 @@ function setupEventListeners() {
         });
     }
 
-    // Modal close buttons
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileSidebar());
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => toggleMobileSidebar(false));
+
+    // Modal close buttons, backdrop click & Escape key
     document.querySelectorAll('.modal-close').forEach(btn => {
         btn.addEventListener('click', closeModal);
+    });
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+            toggleMobileSidebar(false);
+        }
     });
 }
 
 // Authentication (100% Clerk email + password flow; no local auth or public sign-up)
 async function performLogin(email, password) {
     setLoginError('');
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing In...';
+    }
     try {
         const clerk = clerkInstance || await clerkReadyPromise;
         if (!clerk) throw new Error('Clerk authentication is not ready. Please refresh the page.');
@@ -521,6 +554,11 @@ async function performLogin(email, password) {
         if (clerkInstance?.session && !currentUser) {
             await clerkInstance.signOut().catch(() => {});
         }
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Sign In';
+        }
     }
 }
 
@@ -541,6 +579,7 @@ function signOutLocal(message) {
     isHRUser = false;
     currentDashboard = null;
     closeModal();
+    toggleMobileSidebar(false);
     setNotice('');
     setLoginError(message || '');
 
@@ -886,7 +925,7 @@ async function loadEmployees() {
         const initials = (emp.fullName || '?').split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
         const avatar = emp.avatarUrl
             ? `<img src="${escapeHtml(emp.avatarUrl)}" alt="${escapeHtml(emp.fullName)}" class="employee-avatar">`
-            : `<div class="employee-avatar" style="display:flex;align-items:center;justify-content:center;background:var(--color-primary,#21808d);color:#fff;font-weight:600;">${escapeHtml(initials)}</div>`;
+            : `<div class="employee-avatar" aria-hidden="true">${escapeHtml(initials)}</div>`;
         return `
             <div class="card employee-card">
                 <div class="card__body">
@@ -898,18 +937,18 @@ async function loadEmployees() {
                         </div>
                     </div>
                     <div class="employee-details">
-                        <p><strong>Role:</strong> <span class="status ${roleClass}">${roleLabel}</span></p>
-                        <p><strong>Department:</strong> ${escapeHtml(emp.department)}</p>
-                        <p><strong>Company Email:</strong> ${escapeHtml(emp.email)}</p>
-                        <p><strong>Employment:</strong> <span class="status ${statusClass(emp.employmentStatus)}">${escapeHtml(emp.employmentStatus)}</span></p>
-                        <p><strong>Presence:</strong> <span class="status ${emp.online ? 'status--success' : 'status--error'}">${emp.online ? 'online' : 'offline'}</span></p>
-                        <p><strong>Location:</strong> ${emp.location === 'REMOTE' ? 'Remote' : 'On-site'}</p>
-                        <p><strong>Clock Status:</strong> ${emp.clockStatus === 'CLOCKED_IN' ? 'Clocked In (' + escapeHtml(formatTime(emp.currentClockInAt)) + ')' : 'Not Clocked In'}</p>
+                        <p><strong>Role</strong> <span class="status ${roleClass}">${roleLabel}</span></p>
+                        <p><strong>Department</strong> <span class="employee-detail-value">${escapeHtml(emp.department)}</span></p>
+                        <p><strong>Company Email</strong> <span class="employee-detail-value">${escapeHtml(emp.email)}</span></p>
+                        <p><strong>Employment</strong> <span class="status ${statusClass(emp.employmentStatus)}">${escapeHtml(emp.employmentStatus)}</span></p>
+                        <p><strong>Presence</strong> <span class="status ${emp.online ? 'status--success' : 'status--error'}">${emp.online ? 'online' : 'offline'}</span></p>
+                        <p><strong>Location</strong> <span class="employee-detail-value">${emp.location === 'REMOTE' ? 'Remote' : 'On-site'}</span></p>
+                        <p><strong>Clock Status</strong> <span class="employee-detail-value">${emp.clockStatus === 'CLOCKED_IN' ? 'Clocked In (' + escapeHtml(formatTime(emp.currentClockInAt)) + ')' : 'Not Clocked In'}</span></p>
                     </div>
                     ${canManageRow ? `
-                        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button class="btn btn--outline btn--sm" onclick="openEditEmployeeModal('${escapeHtml(emp.id)}')">Edit Access & Profile</button>
-                            <button class="btn btn--secondary btn--sm" onclick="openResetPasswordModal('${escapeHtml(emp.id)}', '${escapeHtml(emp.fullName)}', '${escapeHtml(emp.email)}')">Reset Password</button>
+                        <div class="employee-actions">
+                            <button type="button" class="btn btn--outline btn--sm" onclick="openEditEmployeeModal('${escapeHtml(emp.id)}')">Edit Access & Profile</button>
+                            <button type="button" class="btn btn--secondary btn--sm" onclick="openResetPasswordModal('${escapeHtml(emp.id)}', '${escapeHtml(emp.fullName)}', '${escapeHtml(emp.email)}')">Reset Password</button>
                         </div>
                     ` : ''}
                 </div>

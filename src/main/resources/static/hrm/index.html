@@ -11,21 +11,22 @@
     <div id="loginScreen" class="login-screen">
         <div class="login-container">
             <div class="login-header">
-                <h1>HR Management System</h1>
+                <div class="brand-mark brand-mark--lg" aria-hidden="true">KH</div>
+                <h1>Kanishk HRM</h1>
                 <p>Sign in with your company email and password issued by HR.</p>
             </div>
             <form id="loginForm" class="login-form">
                 <div class="form-group">
                     <label for="email" class="form-label">Company Email</label>
-                    <input type="email" id="email" class="form-control" placeholder="name@company.com" autocomplete="username" required>
+                    <input type="email" id="email" class="form-control" placeholder="name@kanishkservices.com" autocomplete="username" required>
                 </div>
                 <div class="form-group">
                     <label for="password" class="form-label">Password</label>
                     <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
                 </div>
-                <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                <button type="submit" id="loginSubmitBtn" class="btn btn--primary btn--full-width">Sign In</button>
             </form>
-            <p id="loginError" role="alert" style="color: var(--color-error, #c0152f); margin-top: 12px; text-align: center;"></p>
+            <p id="loginError" class="login-error" role="alert"></p>
         </div>
     </div>
 
@@ -34,20 +35,24 @@
         <!-- Navigation Header -->
         <header class="app-header">
             <div class="header-left">
-                <h1 class="app-title">HR Management System</h1>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+                <div class="brand-mark" aria-hidden="true">KH</div>
+                <h1 class="app-title">Kanishk HRM</h1>
             </div>
             <div class="header-right">
                 <span id="userInfo" class="user-info"></span>
-                <button id="editProfileBtn" class="btn btn--outline btn--sm">Edit Profile</button>
-                <button id="logoutBtn" class="btn btn--outline btn--sm">Logout</button>
+                <button type="button" id="editProfileBtn" class="btn btn--outline btn--sm">Edit Profile</button>
+                <button type="button" id="logoutBtn" class="btn btn--outline btn--sm">Logout</button>
             </div>
         </header>
 
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
         <!-- Sidebar Navigation -->
-        <nav id="sidebar" class="sidebar">
+        <nav id="sidebar" class="sidebar" aria-label="Main navigation">
             <ul class="nav-menu">
                 <li><a href="#" data-section="dashboard" class="nav-link active">Dashboard</a></li>
-                <li><a href="#" data-section="employees" class="nav-link hr-only">Employee Management</a></li>
+                <li class="hr-only"><a href="#" data-section="employees" class="nav-link">Employee Management</a></li>
                 <li><a href="#" data-section="timesheet" class="nav-link">Timesheet</a></li>
                 <li><a href="#" data-section="timetracking" class="nav-link">Time Tracking</a></li>
                 <li><a href="#" data-section="leave" class="nav-link">Leave Management</a></li>
@@ -55,13 +60,13 @@
                 <li><a href="#" data-section="calendar" class="nav-link">Office Calendar</a></li>
                 <li><a href="#" data-section="training" class="nav-link">Training</a></li>
                 <li><a href="#" data-section="meetings" class="nav-link">Meetings</a></li>
-                <li><a href="#" data-section="recruitment" class="nav-link hr-only">Recruitment</a></li>
+                <li class="hr-only"><a href="#" data-section="recruitment" class="nav-link">Recruitment</a></li>
             </ul>
         </nav>
 
         <!-- Main Content Area -->
         <main class="main-content">
-            <div id="appNotice" role="alert" style="margin-bottom: 12px; color: var(--color-error, #c0152f);"></div>
+            <div id="appNotice" class="app-notice" role="alert"></div>
             <!-- Dashboard Section -->
             <section id="dashboardSection" class="content-section active">
                 <div class="dashboard-header">
@@ -96,9 +101,9 @@
                     <!-- Goals Section -->
                     <div class="card dashboard-card goals-card">
                         <div class="card__body">
-                            <div class="section-header" style="margin-bottom: 12px;">
-                                <h3 style="margin: 0;">My Goals</h3>
-                                <button id="addGoalBtn" class="btn btn--outline btn--sm">+ Add Goal</button>
+                            <div class="card-title-row">
+                                <h3>My Goals</h3>
+                                <button type="button" id="addGoalBtn" class="btn btn--outline btn--sm">+ Add Goal</button>
                             </div>
                             <div id="employeeGoals" class="goals-list">
                                 <!-- Goals will be populated by JavaScript -->
@@ -137,9 +142,9 @@
             <section id="employeesSection" class="content-section">
                 <div class="section-header">
                     <h2>Employee Management</h2>
-                    <div style="display: flex; gap: 8px;">
-                        <button id="addDepartmentBtn" class="btn btn--outline admin-only hidden">Add Department</button>
-                        <button id="addEmployeeBtn" class="btn btn--primary">Add New Employee</button>
+                    <div class="section-actions">
+                        <button type="button" id="addDepartmentBtn" class="btn btn--outline admin-only hidden">Add Department</button>
+                        <button type="button" id="addEmployeeBtn" class="btn btn--primary">Add New Employee</button>
                     </div>
                 </div>
                 <div id="employeesList" class="employees-grid"></div>
@@ -276,11 +281,11 @@
             <section id="payrollSection" class="content-section">
                 <div class="section-header">
                     <h2>Payroll Management</h2>
-                    <div class="payroll-controls" style="display: flex; gap: 8px; align-items: center;">
+                    <div class="payroll-controls section-actions">
                         <select id="payPeriodSelect" class="form-control">
                             <option value="">All Periods</option>
                         </select>
-                        <button id="calculatePayrollBtn" class="btn btn--primary admin-only hidden">Calculate Payroll</button>
+                        <button type="button" id="calculatePayrollBtn" class="btn btn--primary admin-only hidden">Calculate Payroll</button>
                     </div>
                 </div>
                 <div id="payrollData" class="payroll-grid"></div>
@@ -290,9 +295,9 @@
             <section id="calendarSection" class="content-section">
                 <div class="section-header">
                     <h2>Office Calendar</h2>
-                    <div class="hr-only" style="display: flex; gap: 8px;">
-                        <button id="setOfficeHoursBtn" class="btn btn--outline admin-only hidden">Set Office Hours</button>
-                        <button id="addCalendarEventBtn" class="btn btn--primary">Add Event / Holiday</button>
+                    <div class="section-actions hr-only hidden">
+                        <button type="button" id="setOfficeHoursBtn" class="btn btn--outline admin-only hidden">Set Office Hours</button>
+                        <button type="button" id="addCalendarEventBtn" class="btn btn--primary">Add Event / Holiday</button>
                     </div>
                 </div>
                 
@@ -348,9 +353,9 @@
             <section id="recruitmentSection" class="content-section">
                 <div class="section-header">
                     <h2>Recruitment</h2>
-                    <div style="display: flex; gap: 8px;">
-                        <button id="addApplicationBtn" class="btn btn--outline">Add Application</button>
-                        <button id="postJobBtn" class="btn btn--primary">Post New Job</button>
+                    <div class="section-actions">
+                        <button type="button" id="addApplicationBtn" class="btn btn--outline">Add Application</button>
+                        <button type="button" id="postJobBtn" class="btn btn--primary">Post New Job</button>
                     </div>
                 </div>
                 <div id="recruitmentContent" class="recruitment-content"></div>
@@ -411,7 +416,7 @@
                 <div id="goalModalContent">
                     <div class="form-group">
                         <label for="goalProgress" class="form-label">Progress (%)</label>
-                        <input type="range" id="goalProgress" min="0" max="100" class="form-control">
+                        <input type="range" id="goalProgress" min="0" max="100" class="range-control">
                         <div class="progress-display">
                             <span id="progressValue">0</span>%
                         </div>
@@ -465,7 +470,7 @@
             </div>
             <div class="modal-body">
                 <form id="actionModalForm"></form>
-                <p id="actionModalError" role="alert" style="color: var(--color-error, #c0152f); margin-top: 8px;"></p>
+                <p id="actionModalError" class="login-error" role="alert"></p>
             </div>
             <div class="modal-footer">
                 <button type="submit" form="actionModalForm" id="actionModalSubmit" class="btn btn--primary">Save</button>
