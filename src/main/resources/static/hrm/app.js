@@ -48,15 +48,23 @@ async function apiRequest(path, { method = 'GET', body } = {}) {
         throw new Error('Backend API URL is not configured.');
     }
     const headers = {};
-    const token = clerkInstance?.session ? await clerkInstance.session.getToken() : null;
+    let token = clerkInstance?.session ? await clerkInstance.session.getToken() : null;
+    if (!token && clerkInstance?.session) {
+        token = await clerkInstance.session.getToken({ skipCache: true }).catch(() => null);
+    }
     if (token) headers['Authorization'] = 'Bearer ' + token;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
 
-    const response = await fetch(API_BASE.replace(/\/$/, '') + path, {
-        method,
-        headers,
-        body: body === undefined ? undefined : JSON.stringify(body)
-    });
+    let response;
+    try {
+        response = await fetch(API_BASE.replace(/\/$/, '') + path, {
+            method,
+            headers,
+            body: body === undefined ? undefined : JSON.stringify(body)
+        });
+    } catch (_) {
+        throw new Error('Unable to reach the HRM API server. Please verify the backend service is active and try again.');
+    }
 
     if (!response.ok) {
         const detail = await response.json().catch(() => ({}));
@@ -437,7 +445,12 @@ async function initClerk() {
     clerkInstance = window.Clerk;
 
     if (clerkInstance.session) {
-        await hydrateSignedInUser();
+        try {
+            await hydrateSignedInUser();
+        } catch (err) {
+            setLoginError(err.message || 'Unable to load your profile. Please sign in again.');
+            await clerkInstance.signOut().catch(() => {});
+        }
     }
     return clerkInstance;
 }
@@ -653,10 +666,10 @@ async function performLogin(email, password) {
         }
 
         await clerk.setActive({ session: attempt.createdSessionId });
+        await hydrateSignedInUser();
+
         const passwordInput = document.getElementById('password');
         if (passwordInput) passwordInput.value = '';
-
-        await hydrateSignedInUser();
     } catch (err) {
         const clerkMsg = err?.errors?.[0]?.longMessage || err?.errors?.[0]?.message;
         setLoginError(clerkMsg || err.message || 'Invalid company email or password.');
