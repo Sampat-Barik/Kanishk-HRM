@@ -53,8 +53,17 @@
 
             <!-- Two-Column Architectural Grid -->
             <div class="login-grid">
-                <!-- Left Editorial Column -->
-                <div class="login-editorial">
+                <!-- Left Editorial Column with Original Architectural SVG Geometry -->
+                <div class="login-editorial arch-grid-bg">
+                    <svg class="login-arch-art" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+                        <line x1="0" y1="52" x2="420" y2="52" stroke="var(--border-hairline)" stroke-width="1" />
+                        <line x1="296" y1="0" x2="296" y2="260" stroke="var(--border-hairline)" stroke-width="1" />
+                        <circle cx="296" cy="52" r="78" stroke="var(--accent-editorial)" stroke-opacity="0.34" stroke-width="1" />
+                        <circle cx="296" cy="52" r="42" stroke="var(--accent-warm-brown)" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4" />
+                        <rect x="278" y="34" width="36" height="36" stroke="var(--accent-editorial)" stroke-opacity="0.55" stroke-width="1.2" />
+                        <line x1="218" y1="130" x2="374" y2="-26" stroke="var(--border-strong)" stroke-opacity="0.5" stroke-width="1" />
+                        <circle cx="296" cy="52" r="3" fill="var(--accent-editorial)" />
+                    </svg>
                     <div class="login-editorial-top">
                         <div class="editorial-kicker">
                             <span class="editorial-index">01</span>
@@ -162,6 +171,20 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div id="moreNavMenu" class="dropdown-menu topnav-more-menu hidden" role="menu" aria-label="Additional modules">
+                        <div class="dropdown-section-label">Analytics &amp; Insights</div>
+                        <a href="#" data-section="reports" class="nav-link dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            <span>Reports &amp; Analytics</span>
+                        </a>
+                        <a href="#" data-section="performance" class="nav-link dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                            <span>Performance</span>
+                        </a>
+                        <a href="#" data-section="hierarchy" class="nav-link dropdown-item hr-only" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"></rect><rect x="2" y="17" width="6" height="5" rx="1"></rect><rect x="16" y="17" width="6" height="5" rx="1"></rect><path d="M12 7v5"></path><path d="M5 17v-5h14v5"></path></svg>
+                            <span>Org Hierarchy</span>
+                        </a>
+                        <div class="dropdown-divider" role="separator"></div>
                         <div class="dropdown-section-label">Organization &amp; Growth</div>
                         <a href="#" data-section="calendar" class="nav-link dropdown-item" role="menuitem">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -332,6 +355,24 @@
                     <div class="nav-group-label">Organization</div>
                     <ul class="nav-menu">
                         <li>
+                            <a href="#" data-section="reports" class="nav-link">
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                <span>Reports &amp; Analytics</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-section="performance" class="nav-link">
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                                <span>Performance</span>
+                            </a>
+                        </li>
+                        <li class="hr-only">
+                            <a href="#" data-section="hierarchy" class="nav-link">
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"></rect><rect x="2" y="17" width="6" height="5" rx="1"></rect><rect x="16" y="17" width="6" height="5" rx="1"></rect><path d="M12 7v5"></path><path d="M5 17v-5h14v5"></path></svg>
+                                <span>Org Hierarchy</span>
+                            </a>
+                        </li>
+                        <li>
                             <a href="#" data-section="calendar" class="nav-link">
                                 <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                 <span>Office Calendar</span>
@@ -400,16 +441,65 @@
             <section id="dashboardSection" class="content-section active">
                 <div class="dashboard-header section-header">
                     <div class="section-heading">
-                        <h2>Overview</h2>
+                        <div class="overview-title-row">
+                            <h2>Overview</h2>
+                            <button type="button" id="refreshAnalyticsBtn" class="icon-btn icon-btn--sm" aria-label="Refresh analytics" title="Refresh live analytics" data-tooltip="Refresh data" data-tooltip-pos="bottom-start">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                            </button>
+                        </div>
                         <p class="current-date section-subtitle"></p>
                     </div>
-                    <div class="section-actions" id="dashboardHeaderActions">
-                        <button type="button" class="btn btn--outline btn--sm hr-only hidden" onclick="showSection('employees')">Directory</button>
-                        <button type="button" class="btn btn--primary btn--sm hr-only hidden" onclick="showSection('leave')">Review Queue</button>
+
+                    <!-- Global Dashboard Analytics Control Bar -->
+                    <div class="dash-controls-bar" id="dashboardHeaderActions" role="group" aria-label="Dashboard timeframe and layout controls">
+                        <div class="dash-control-pill">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <label for="dashDatePreset" class="sr-only">Date range</label>
+                            <select id="dashDatePreset" class="dash-pill-select" aria-label="Date range">
+                                <option value="30d">Last 30 days</option>
+                                <option value="90d" selected>Last 90 days</option>
+                                <option value="6m">Last 6 months</option>
+                                <option value="ytd">Year to date</option>
+                                <option value="12m">Last 12 months</option>
+                                <option value="custom">Custom range</option>
+                            </select>
+                        </div>
+
+                        <div id="dashCustomDates" class="dash-custom-dates hidden">
+                            <input type="date" id="dashStartDate" class="dash-date-input" aria-label="Start date">
+                            <span class="dash-compare-label" aria-hidden="true">&ndash;</span>
+                            <input type="date" id="dashEndDate" class="dash-date-input" aria-label="End date">
+                        </div>
+
+                        <span class="dash-compare-label">compared to</span>
+
+                        <div class="dash-control-pill">
+                            <label for="dashCompareMode" class="sr-only">Comparison period</label>
+                            <select id="dashCompareMode" class="dash-pill-select" aria-label="Comparison period">
+                                <option value="previous" selected>Previous period</option>
+                                <option value="none">No comparison</option>
+                            </select>
+                        </div>
+
+                        <div class="dash-control-pill">
+                            <label for="dashInterval" class="sr-only">Aggregation interval</label>
+                            <select id="dashInterval" class="dash-pill-select" aria-label="Aggregation interval">
+                                <option value="day">Daily</option>
+                                <option value="week">Weekly</option>
+                                <option value="month" selected>Monthly</option>
+                                <option value="quarter">Quarterly</option>
+                                <option value="year">Yearly</option>
+                            </select>
+                        </div>
+
+                        <button type="button" id="customizeWidgetsBtn" class="btn btn--outline btn--sm dash-add-widget-btn">
+                            <span>Customize</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Employee Dashboard -->
+                <!-- Employee Self-Service Bento Dashboard -->
                 <div id="employeeDashboard" class="dash-bento">
                     <div class="card dash-span-12 today-card">
                         <div class="card__body today-banner">
@@ -454,6 +544,45 @@
                         </div>
                     </div>
 
+                    <!-- Employee Personal Analytics Bento (Backed by /api/analytics/employees/{me}/overview) -->
+                    <div class="card dash-span-8 bento-primary-card" id="empAnalyticsPrimaryCard">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3 id="empPrimaryChartTitle">My Attendance &amp; Working Hours</h3>
+                                    <p id="empPrimaryChartSub" class="card-subtitle">Live personal records from Supabase</p>
+                                </div>
+                                <div class="bento-card-tools">
+                                    <select id="empPrimaryMetricSelect" class="dash-mini-select" aria-label="Select personal metric">
+                                        <option value="monthly_attendance">Monthly Attendance</option>
+                                        <option value="monthly_working_hours">Working Hours</option>
+                                        <option value="overtime_history">Overtime History</option>
+                                        <option value="attendance_trends">Attendance Trends</option>
+                                        <option value="salary_progression">Salary Progression</option>
+                                        <option value="performance_history">Goals &amp; Learning</option>
+                                    </select>
+                                    <select id="empPrimaryChartType" class="dash-mini-select" aria-label="Select chart type">
+                                        <option value="zentra_bar">Striped Bar</option>
+                                        <option value="line">Line</option>
+                                        <option value="step">Step</option>
+                                        <option value="stacked_bar">Stacked</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="empPrimaryChartCanvas" class="bento-chart-canvas"></div>
+                        </div>
+                    </div>
+
+                    <div class="card dash-span-4 bento-summary-card" id="empAnalyticsSummaryCard">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <h3>Personal Breakdown</h3>
+                                <span id="empSummaryBadge" class="badge">Live</span>
+                            </div>
+                            <div id="empSummaryCanvas" class="bento-chart-canvas"></div>
+                        </div>
+                    </div>
+
                     <div id="empMetricGoals" class="card dash-span-3 kpi-card"></div>
                     <div id="empMetricLeave" class="card dash-span-3 kpi-card"></div>
                     <div id="empMetricMeetings" class="card dash-span-3 kpi-card"></div>
@@ -476,24 +605,222 @@
                     </div>
                 </div>
 
-                <!-- HR / Admin Executive Dashboard (Existing Phase 0 widgets harmonized onto Phase 1 tokens) -->
-                <div id="hrDashboard" class="dash-bento hidden">
-                    <div id="hrFunnelCard" class="card dash-span-8 z-funnel-card"></div>
-                    <div id="hrVolumeCard" class="card dash-span-4 z-volume-card"></div>
-                    <div class="card dash-span-4 z-retention-card">
+                <!-- HR / Admin Executive Asymmetrical 12-Column Bento Dashboard (Zentra-Inspired) -->
+                <div id="hrDashboard" class="dash-bento bento-executive hidden">
+                    <!-- ROW 1 LEFT (8 cols): Primary Workforce Analytics + Integrated Analytics Explorer -->
+                    <div id="hrFunnelCard" class="card dash-span-8 bento-widget bento-primary-card" data-widget-id="primary_workforce">
+                        <div class="card__body bento-primary-body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3 id="primaryChartTitle">Workforce Analytics</h3>
+                                    <p id="primaryChartMeta" class="card-subtitle">Live Supabase workforce metrics</p>
+                                </div>
+                                <div class="bento-card-tools">
+                                    <span id="primaryDataSourceBadge" class="bento-source-chip">Live API</span>
+                                    <select id="primaryChartTypeOverride" class="dash-mini-select" aria-label="Change primary chart type">
+                                        <option value="zentra_bar">Striped Columns</option>
+                                        <option value="bar">Standard Bar</option>
+                                        <option value="stacked_bar">Stacked Bar</option>
+                                        <option value="line">Line</option>
+                                        <option value="area">Area</option>
+                                        <option value="step">Step</option>
+                                        <option value="doughnut">Doughnut</option>
+                                        <option value="pie">Pie</option>
+                                        <option value="scatter">Scatter</option>
+                                        <option value="hierarchy_tree">Hierarchy Tree</option>
+                                        <option value="node_edge_graph">Relationship Graph</option>
+                                    </select>
+                                    <button type="button" class="z-more-btn" aria-label="Open employee directory" title="Open employee directory" onclick="showSection('employees')">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Primary Interactive SVG Graph Stage -->
+                            <div id="primaryAnalyticsCanvas" class="bento-chart-canvas bento-chart-canvas--primary"></div>
+
+                            <!-- Integrated Collapsible Analytics Explorer (Structured Query Builder) -->
+                            <div id="analyticsExplorer" class="analytics-explorer">
+                                <button type="button" id="explorerToggleBtn" class="explorer-header-btn" aria-expanded="true" aria-controls="explorerBody">
+                                    <span class="explorer-header-left">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        <span>Analytics Explorer &mdash; query live metrics</span>
+                                    </span>
+                                    <svg class="explorer-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                                </button>
+                                <div id="explorerBody" class="explorer-body">
+                                    <div class="explorer-chips" role="group" aria-label="Suggested analytics queries">
+                                        <button type="button" class="explorer-chip is-active" data-preset="department_attendance">/dept-attendance</button>
+                                        <button type="button" class="explorer-chip" data-preset="department_payroll_expenditure">/payroll-by-dept</button>
+                                        <button type="button" class="explorer-chip" data-preset="workforce_growth">/workforce-growth</button>
+                                        <button type="button" class="explorer-chip" data-preset="employee_retention_attrition">/retention</button>
+                                        <button type="button" class="explorer-chip" data-preset="organization_hierarchy">/org-hierarchy</button>
+                                        <button type="button" class="explorer-chip" data-preset="employee_relationship_graph">/relationship-graph</button>
+                                        <button type="button" class="explorer-chip" data-preset="employee_comparison">/compare-employees</button>
+                                    </div>
+                                    <form id="explorerQueryForm" class="explorer-controls">
+                                        <div class="explorer-field">
+                                            <label for="explorerMetricSelect" class="sr-only">Metric</label>
+                                            <select id="explorerMetricSelect" class="explorer-select" aria-label="Analytics metric"></select>
+                                        </div>
+                                        <div id="explorerDeptWrap" class="explorer-field hidden">
+                                            <label for="explorerDeptSelect" class="sr-only">Department</label>
+                                            <select id="explorerDeptSelect" class="explorer-select" aria-label="Department filter">
+                                                <option value="">All Departments</option>
+                                            </select>
+                                        </div>
+                                        <div id="explorerEmpWrap" class="explorer-field hidden">
+                                            <label for="explorerEmpSelect" class="sr-only">Employee</label>
+                                            <select id="explorerEmpSelect" class="explorer-select" aria-label="Employee selector"></select>
+                                        </div>
+                                        <div id="explorerCompareWrap" class="explorer-field explorer-field--wide hidden">
+                                            <label for="explorerCompareSelect" class="sr-only">Employees to compare</label>
+                                            <select id="explorerCompareSelect" class="explorer-select" multiple size="2" aria-label="Select employees to compare"></select>
+                                        </div>
+                                        <div class="explorer-field explorer-field--compact">
+                                            <label for="explorerChartSelect" class="sr-only">Chart type</label>
+                                            <select id="explorerChartSelect" class="explorer-select" aria-label="Chart type">
+                                                <option value="">Auto chart</option>
+                                                <option value="zentra_bar">Striped Bar</option>
+                                                <option value="bar">Bar</option>
+                                                <option value="stacked_bar">Stacked Bar</option>
+                                                <option value="line">Line</option>
+                                                <option value="step">Step</option>
+                                                <option value="doughnut">Doughnut</option>
+                                                <option value="pie">Pie</option>
+                                                <option value="scatter">Scatter</option>
+                                                <option value="hierarchy_tree">Hierarchy Tree</option>
+                                                <option value="node_edge_graph">Node-Edge Graph</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" id="explorerRunBtn" class="btn btn--primary btn--sm explorer-run-btn">Generate</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 1 RIGHT (4 cols): Workforce Summary Card (Gross Volume Inspired) -->
+                    <div id="hrVolumeCard" class="card dash-span-4 bento-widget bento-summary-card" data-widget-id="workforce_summary">
                         <div class="card__body">
-                            <div class="z-card-head">
-                                <h3>Approvals Queue</h3>
+                            <div class="bento-card-head">
+                                <h3>Workforce Summary</h3>
+                                <button type="button" class="z-more-btn" aria-label="Manage employees" title="Manage employees" onclick="showSection('employees')">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                </button>
+                            </div>
+                            <div id="workforceSummaryBody"></div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2 LEFT (3 cols): Employee Retention & Headcount Step Chart (Zentra Pink Style) -->
+                    <div id="bentoRetentionCard" class="card dash-span-3 bento-widget bento-retention-card" data-widget-id="retention_step">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Retention</h3>
+                                    <p id="retentionSubtitle" class="card-subtitle">Active share by period</p>
+                                </div>
+                                <button type="button" class="z-more-btn" aria-label="Explore retention" title="Inspect retention in explorer" data-explore-metric="employee_retention_attrition">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                </button>
+                            </div>
+                            <div id="retentionStepCanvas" class="bento-chart-canvas bento-chart-canvas--step"></div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2 MIDDLE (5 cols): Attendance & Onboarding Dot-Matrix Microcharts -->
+                    <div id="hrKpiGrid" class="dash-span-5 bento-widget bento-dotmatrix-stack" data-widget-id="dotmatrix_microcharts">
+                        <div class="card bento-micro-card" id="microAttendanceCard">
+                            <div class="card__body">
+                                <div class="bento-card-head">
+                                    <h3>Attendance Activity</h3>
+                                    <button type="button" class="z-more-btn" aria-label="Explore attendance" title="Explore attendance" data-explore-metric="department_attendance">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                    </button>
+                                </div>
+                                <div id="microAttendanceBody" class="bento-micro-body"></div>
+                            </div>
+                        </div>
+                        <div class="card bento-micro-card" id="microGrowthCard">
+                            <div class="card__body">
+                                <div class="bento-card-head">
+                                    <h3>Onboarding &amp; Headcount</h3>
+                                    <button type="button" class="z-more-btn" aria-label="Explore onboarding" title="Explore joining trends" data-explore-metric="employee_joining_trends">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                    </button>
+                                </div>
+                                <div id="microGrowthBody" class="bento-micro-body"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2 RIGHT (4 cols): Single Distinctive Premium Workforce Insights Card -->
+                    <div id="hrInsightCard" class="card dash-span-4 bento-widget premium-insight-card" data-widget-id="premium_insights">
+                        <div class="card__body" id="premiumInsightBody"></div>
+                    </div>
+
+                    <!-- ROW 3: Department Distribution (3), Leave Overview (3), Payroll Distribution (3), Recent Activity (3) -->
+                    <div id="bentoDeptDistCard" class="card dash-span-3 bento-widget" data-widget-id="dept_distribution">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Departments</h3>
+                                    <p class="card-subtitle">Active employee distribution</p>
+                                </div>
+                                <button type="button" class="z-more-btn" aria-label="Open directory" title="Open employee directory" onclick="showSection('employees')">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                </button>
+                            </div>
+                            <div id="deptDistributionCanvas" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+
+                    <div id="bentoLeaveOverviewCard" class="card dash-span-3 bento-widget" data-widget-id="leave_overview">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Leave &amp; Approvals</h3>
+                                    <p class="card-subtitle">Pending workflow queue</p>
+                                </div>
                                 <button type="button" class="z-more-btn" aria-label="Open leave queue" title="Open leave queue" onclick="showSection('leave')">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                                 </button>
                             </div>
-                            <div id="hrEmployeeSummary" class="z-step-wrap"></div>
+                            <div id="hrEmployeeSummary" class="leave-mini-summary"></div>
                             <div id="hrApprovalSummary" class="approval-hub-list"></div>
                         </div>
                     </div>
-                    <div id="hrKpiGrid" class="dash-span-4 z-stacked-metrics"></div>
-                    <div id="hrInsightCard" class="card dash-span-4 insight-card"></div>
+
+                    <div id="bentoPayrollDistCard" class="card dash-span-3 bento-widget" data-widget-id="payroll_distribution">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Payroll Spend</h3>
+                                    <p class="card-subtitle">Expenditure by department (INR)</p>
+                                </div>
+                                <button type="button" class="z-more-btn" aria-label="Open payroll" title="Open payroll" onclick="showSection('payroll')">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                </button>
+                            </div>
+                            <div id="payrollDistributionCanvas" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+
+                    <div id="bentoRecentActivityCard" class="card dash-span-3 bento-widget" data-widget-id="recent_activity">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Employee Pulse</h3>
+                                    <p class="card-subtitle">Inspect individual analytics</p>
+                                </div>
+                                <button type="button" class="z-more-btn" aria-label="Open directory" title="Open directory" onclick="showSection('employees')">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                </button>
+                            </div>
+                            <div id="recentActivityList" class="recent-activity-list"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Shared Upcoming Meetings Timeline -->
@@ -514,12 +841,12 @@
                 </div>
             </section>
 
-            <!-- Employee Management Section -->
+            <!-- Employee Management Section (Section 1 Overhaul) -->
             <section id="employeesSection" class="content-section">
-                <div class="section-header">
+                <div class="section-header section-header--editorial">
                     <div class="section-heading">
                         <h2>Employee Directory</h2>
-                        <p class="section-subtitle">Manage directory profiles, roles, departments, and company credentials.</p>
+                        <p class="section-subtitle">Manage directory profiles, departments, employment status, and company credentials.</p>
                     </div>
                     <div class="section-actions">
                         <button type="button" id="addDepartmentBtn" class="btn btn--outline admin-only hidden">Add Department</button>
@@ -529,7 +856,32 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Directory Filter, Search & View Switcher Bar -->
+                <div class="card dir-toolbar-card">
+                    <div class="card__body dir-toolbar">
+                        <div class="search-field dir-search">
+                            <svg class="search-field__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="search" id="dirSearchInput" class="form-control" placeholder="Search by name, email, code, or role..." aria-label="Search employees">
+                        </div>
+                        <select id="dirDeptFilter" class="form-control dir-filter-select" aria-label="Filter by department">
+                            <option value="">All Departments</option>
+                        </select>
+                        <select id="dirStatusFilter" class="form-control dir-filter-select" aria-label="Filter by employment status">
+                            <option value="">All Statuses</option>
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                            <option value="TERMINATED">Terminated</option>
+                        </select>
+                        <div class="segmented-control dir-view-toggle" role="group" aria-label="Switch directory view">
+                            <button type="button" id="dirViewTableBtn" class="btn btn--sm active" aria-pressed="true">Table</button>
+                            <button type="button" id="dirViewCardsBtn" class="btn btn--sm" aria-pressed="false">Cards</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="employeesList" class="employees-grid"></div>
+                <div id="dirPagination" class="pagination hidden" aria-label="Employee directory pagination"></div>
             </section>
 
             <!-- Timesheet Section -->
@@ -570,6 +922,33 @@
 
                 <div class="timesheet-summary">
                     <div id="timesheetSummary" class="summary-grid"></div>
+                </div>
+
+                <!-- Phase 3 Attendance Analytics Strip (Dot-Matrix + Hours Graph) -->
+                <div id="timesheetAnalyticsBento" class="dash-bento module-analytics-bento">
+                    <div class="card dash-span-8">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Logged Hours by Day</h3>
+                                    <p class="card-subtitle">Verified attendance sessions in the selected period (missing days shown as gaps)</p>
+                                </div>
+                                <span id="timesheetChartBadge" class="badge">Period</span>
+                            </div>
+                            <div id="timesheetHoursChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+                    <div class="card dash-span-4">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Daily Activity Matrix</h3>
+                                    <p class="card-subtitle">Session intensity across days</p>
+                                </div>
+                            </div>
+                            <div id="timesheetDotMatrix"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="card">
@@ -685,6 +1064,33 @@
                     </div>
                 </div>
 
+                <!-- Phase 3 Leave Analytics Bento -->
+                <div id="leaveAnalyticsBento" class="dash-bento module-analytics-bento">
+                    <div class="card dash-span-7">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Leave Status &amp; Category Mix</h3>
+                                    <p class="card-subtitle">Proportions across actual recorded leave requests</p>
+                                </div>
+                                <span id="leaveTotalBadge" class="badge">0</span>
+                            </div>
+                            <div id="leaveProgressBars"></div>
+                        </div>
+                    </div>
+                    <div class="card dash-span-5">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Leave Balance &amp; Policy Note</h3>
+                                    <p class="card-subtitle">Schema-verified utilization breakdown</p>
+                                </div>
+                            </div>
+                            <div id="leaveCategoryChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="leaveRequestsList" class="requests-list"></div>
             </section>
 
@@ -703,6 +1109,43 @@
                         <button type="button" id="calculatePayrollBtn" class="btn btn--primary admin-only hidden">Calculate Payroll</button>
                     </div>
                 </div>
+                <!-- Phase 3 Financial Payroll Analytics Bento -->
+                <div id="payrollAnalyticsBento" class="dash-bento module-analytics-bento">
+                    <div class="card dash-span-4">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Payroll Totals</h3>
+                                    <p class="card-subtitle">Verified recorded runs (INR)</p>
+                                </div>
+                            </div>
+                            <div id="payrollFinancialSummary"></div>
+                        </div>
+                    </div>
+                    <div class="card dash-span-5">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3 id="payrollPrimaryChartTitle">Payroll Distribution</h3>
+                                    <p class="card-subtitle">Authorized compensation history</p>
+                                </div>
+                            </div>
+                            <div id="payrollPrimaryChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+                    <div class="card dash-span-3">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Component Mix</h3>
+                                    <p class="card-subtitle">Regular vs Overtime</p>
+                                </div>
+                            </div>
+                            <div id="payrollBreakdownChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="payrollData" class="payroll-grid"></div>
             </section>
 
@@ -784,6 +1227,222 @@
                     </div>
                 </div>
                 <div id="recruitmentContent" class="recruitment-content"></div>
+            </section>
+
+            <!-- Performance Management Section (Section 6) -->
+            <section id="performanceSection" class="content-section">
+                <div class="section-header section-header--editorial">
+                    <div class="section-heading">
+                        <h2>Performance</h2>
+                        <p class="section-subtitle">Recorded goals, task completion progress, and training development milestones.</p>
+                    </div>
+                    <div class="section-actions">
+                        <button type="button" id="perfAddGoalBtn" class="btn btn--primary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>Add Goal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dash-bento module-analytics-bento">
+                    <div class="card dash-span-8">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3 id="perfPrimaryChartTitle">Performance &amp; Goal Progress</h3>
+                                    <p class="card-subtitle">Computed strictly from recorded goals and training enrollments</p>
+                                </div>
+                                <span class="badge">Live Data</span>
+                            </div>
+                            <div id="perfPrimaryChart" class="bento-chart-canvas"></div>
+                        </div>
+                    </div>
+                    <div class="card dash-span-4">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Goal Completion Breakdown</h3>
+                                    <p class="card-subtitle">Status distribution</p>
+                                </div>
+                            </div>
+                            <div id="perfBreakdownChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <div class="card-title-row">
+                            <div>
+                                <span class="editorial-card-kicker">Objectives &amp; Milestones</span>
+                                <h3>Active Goals</h3>
+                            </div>
+                        </div>
+                        <div id="perfGoalsList" class="goals-list goals-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Organizational Hierarchy Section (Section 7 — Architectural Canvas, HR/Admin Only) -->
+            <section id="hierarchySection" class="content-section">
+                <div class="section-header section-header--editorial">
+                    <div class="section-heading">
+                        <h2>Organizational Hierarchy</h2>
+                        <p class="section-subtitle">Verified organization, department, and employee structure from live Supabase records.</p>
+                    </div>
+                    <div class="section-actions">
+                        <div class="segmented-control" role="group" aria-label="Switch hierarchy view">
+                            <button type="button" id="hierViewTreeBtn" class="btn btn--sm active" aria-pressed="true">Structure Tree</button>
+                            <button type="button" id="hierViewGraphBtn" class="btn btn--sm" aria-pressed="false">Relationship Graph</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dir-toolbar-card">
+                    <div class="card__body dir-toolbar">
+                        <div class="search-field dir-search">
+                            <svg class="search-field__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="search" id="hierSearchInput" class="form-control" placeholder="Highlight employee or department..." aria-label="Search hierarchy">
+                        </div>
+                        <select id="hierDeptFilter" class="form-control dir-filter-select" aria-label="Filter hierarchy by department">
+                            <option value="">All Departments</option>
+                        </select>
+                        <div class="hier-zoom-controls" role="group" aria-label="Zoom and expand controls">
+                            <button type="button" id="hierZoomOutBtn" class="icon-btn icon-btn--sm" aria-label="Zoom out" title="Zoom out">&minus;</button>
+                            <span id="hierZoomLabel" class="hier-zoom-label">100%</span>
+                            <button type="button" id="hierZoomInBtn" class="icon-btn icon-btn--sm" aria-label="Zoom in" title="Zoom in">+</button>
+                            <button type="button" id="hierResetViewBtn" class="btn btn--outline btn--sm">Reset</button>
+                            <button type="button" id="hierToggleExpandBtn" class="btn btn--outline btn--sm">Collapse All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card hier-stage-card arch-grid-bg">
+                    <div class="card__body">
+                        <div id="hierSchemaBanner" class="viz-schema-note" style="margin-top:0;margin-bottom:16px;"></div>
+                        <div id="hierViewport" class="hier-viewport">
+                            <div id="hierCanvas" class="hier-canvas"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dedicated Reports & Analytics Studio Section (Section 8) -->
+            <section id="reportsSection" class="content-section">
+                <div class="section-header section-header--editorial">
+                    <div class="section-heading">
+                        <h2>Reports &amp; Analytics</h2>
+                        <p class="section-subtitle">Central editorial visualization workspace powered by the whitelisted dynamic analytics engine.</p>
+                    </div>
+                    <div class="section-actions">
+                        <button type="button" id="reportExportCsvBtn" class="btn btn--outline" disabled>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Export Dataset CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 01. Editorial Report Parameters -->
+                <div class="card report-studio-card">
+                    <div class="card__body">
+                        <div class="editorial-section-head">
+                            <span class="editorial-index">01</span>
+                            <span class="editorial-rule" aria-hidden="true"></span>
+                            <span class="editorial-section-label">Query Parameters</span>
+                        </div>
+                        <form id="reportBuilderForm" class="report-builder-grid">
+                            <div class="form-group">
+                                <label for="repMetricSelect" class="form-label form-label--required">Analytics Metric</label>
+                                <select id="repMetricSelect" class="form-control" required></select>
+                            </div>
+                            <div class="form-group" id="repDeptGroup">
+                                <label for="repDeptSelect" class="form-label">Department</label>
+                                <select id="repDeptSelect" class="form-control">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="form-group hidden" id="repEmpGroup">
+                                <label for="repEmpSelect" class="form-label">Employee</label>
+                                <select id="repEmpSelect" class="form-control"></select>
+                            </div>
+                            <div class="form-group hidden" id="repCompareGroup">
+                                <label for="repCompareSelect" class="form-label">Compare Employees (Ctrl/Cmd click)</label>
+                                <select id="repCompareSelect" class="form-control" multiple size="3"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="repStartDate" class="form-label form-label--required">Start Date</label>
+                                <input type="date" id="repStartDate" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="repEndDate" class="form-label form-label--required">End Date</label>
+                                <input type="date" id="repEndDate" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="repIntervalSelect" class="form-label">Interval</label>
+                                <select id="repIntervalSelect" class="form-control">
+                                    <option value="day">Daily</option>
+                                    <option value="week">Weekly</option>
+                                    <option value="month" selected>Monthly</option>
+                                    <option value="quarter">Quarterly</option>
+                                    <option value="year">Yearly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="repChartTypeSelect" class="form-label">Chart Type</label>
+                                <select id="repChartTypeSelect" class="form-control">
+                                    <option value="">Auto-Select</option>
+                                    <option value="zentra_bar">Striped Columns</option>
+                                    <option value="bar">Bar Chart</option>
+                                    <option value="stacked_bar">Stacked Bar</option>
+                                    <option value="line">Line Chart</option>
+                                    <option value="area">Area Chart</option>
+                                    <option value="step">Step Chart</option>
+                                    <option value="doughnut">Doughnut Chart</option>
+                                    <option value="pie">Pie Chart</option>
+                                    <option value="scatter">Scatter Plot</option>
+                                    <option value="hierarchy_tree">Hierarchy Tree</option>
+                                    <option value="node_edge_graph">Node-Edge Graph</option>
+                                </select>
+                            </div>
+                            <div class="form-group report-submit-col">
+                                <button type="submit" id="repGenerateBtn" class="btn btn--primary btn--full-width">Generate Report</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 02 & 03. Editorial Generated Report Canvas + Statistical Summary -->
+                <div class="dash-bento report-output-grid">
+                    <div class="card dash-span-8">
+                        <div class="card__body">
+                            <div class="editorial-section-head">
+                                <span class="editorial-index">02</span>
+                                <span class="editorial-rule" aria-hidden="true"></span>
+                                <span class="editorial-section-label">Generated Visualization</span>
+                            </div>
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3 id="reportOutputTitle">Select a metric to generate a live report</h3>
+                                    <p id="reportOutputMeta" class="card-subtitle">Authorized Supabase analytics response</p>
+                                </div>
+                                <span id="reportAvailabilityBadge" class="badge">Ready</span>
+                            </div>
+                            <div id="reportChartCanvas" class="bento-chart-canvas bento-chart-canvas--primary"></div>
+                        </div>
+                    </div>
+                    <div class="card dash-span-4 editorial-info-card">
+                        <div class="card__body">
+                            <div class="editorial-section-head">
+                                <span class="editorial-index">03</span>
+                                <span class="editorial-rule" aria-hidden="true"></span>
+                                <span class="editorial-section-label">Statistical Summary</span>
+                            </div>
+                            <div id="reportStatsPanel" class="report-stats-panel">
+                                <p class="card-subtitle">Run a report query to inspect verified totals, peaks, averages, and metadata.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- Settings Section -->
@@ -1039,11 +1698,96 @@
         <div id="uiDrawerFooter" class="drawer-footer hidden"></div>
     </aside>
 
+    <!-- Dashboard Widget Customization Modal (Stores Non-Sensitive Layout Prefs Only) -->
+    <div id="widgetManagerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="widgetManagerTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span class="editorial-card-kicker">Dashboard Layout</span>
+                    <h3 id="widgetManagerTitle">Customize Dashboard Widgets</h3>
+                    <p class="modal-subtitle">Show, hide, or reorder analytical panels. Only layout preferences are stored locally.</p>
+                </div>
+                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="widgetManagerList" class="widget-manager-list"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="resetWidgetLayoutBtn" class="btn btn--ghost">Reset Defaults</button>
+                <button type="button" class="modal-close btn btn--primary">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee-Specific Editorial Profile & Dynamic Analytics Slide-Over Drawer (Section 2 & 10) -->
+    <div id="empAnalyticsBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <aside id="empAnalyticsDrawer" class="drawer drawer--wide hidden" role="dialog" aria-modal="true" aria-labelledby="empAnalyticsDrawerTitle">
+        <div class="drawer-header emp-profile-header arch-grid-bg">
+            <div class="emp-profile-identity">
+                <div id="empProfileAvatar" class="emp-profile-avatar" aria-hidden="true">KH</div>
+                <div class="emp-drawer-title-group">
+                    <span class="editorial-card-kicker">Employee Editorial Profile</span>
+                    <h3 id="empAnalyticsDrawerTitle">Employee Analytics</h3>
+                    <p id="empAnalyticsSubtitle" class="modal-subtitle">Live authorized metrics from Supabase</p>
+                    <div id="empProfileBadges" class="emp-profile-badges"></div>
+                </div>
+            </div>
+            <div class="emp-profile-header-actions">
+                <div id="empProfileQuickActions" class="cell-actions"></div>
+                <button type="button" id="empAnalyticsCloseBtn" class="icon-btn icon-btn--sm" aria-label="Close employee profile" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        <div class="emp-drawer-toolbar">
+            <div class="emp-drawer-switcher">
+                <label for="empDrawerSelect" class="form-label">Employee</label>
+                <select id="empDrawerSelect" class="form-control"></select>
+            </div>
+            <div class="emp-drawer-range">
+                <label for="empDrawerRange" class="form-label">Period</label>
+                <select id="empDrawerRange" class="form-control">
+                    <option value="30d">Last 30 days</option>
+                    <option value="90d" selected>Last 90 days</option>
+                    <option value="6m">Last 6 months</option>
+                    <option value="12m">Last 12 months</option>
+                </select>
+            </div>
+            <div class="emp-drawer-interval">
+                <label for="empDrawerInterval" class="form-label">Interval</label>
+                <select id="empDrawerInterval" class="form-control">
+                    <option value="day">Daily</option>
+                    <option value="week">Weekly</option>
+                    <option value="month" selected>Monthly</option>
+                    <option value="quarter">Quarterly</option>
+                </select>
+            </div>
+        </div>
+        <div class="drawer-body emp-drawer-body">
+            <div id="empDrawerKpis" class="emp-drawer-kpis"></div>
+            <div class="tabs emp-drawer-tabs" role="tablist" aria-label="Employee profile and analytics categories">
+                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-emp-tab="profile">Profile Overview</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-emp-tab="attendance">Attendance</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-emp-tab="hours">Hours &amp; Overtime</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-emp-tab="leave">Leave</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-emp-tab="payroll">Payroll</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-emp-tab="performance">Performance</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-emp-tab="relationships">Relationships</button>
+            </div>
+            <div id="empDrawerCharts" class="emp-drawer-charts"></div>
+        </div>
+    </aside>
+
     <!-- Accessible Toast Notification Stack -->
     <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
 
     <script src="config.js"></script>
     <script src="app.js"></script>
     <script src="ui-shell.js"></script>
+    <script src="charts-engine.js"></script>
+    <script src="dashboard-analytics.js"></script>
+    <script src="modules-overhaul.js"></script>
 </body>
 </html>

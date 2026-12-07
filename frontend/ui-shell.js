@@ -18,7 +18,10 @@
         training:     { index: '08', group: 'Organization',        label: 'Training & Learning',  keywords: 'courses modules progress development', inMore: true },
         meetings:     { index: '09', group: 'Organization',        label: 'Meetings & Events',    keywords: 'calendar call join link schedule', inMore: true },
         recruitment:  { index: '10', group: 'People & Operations', label: 'Recruitment',          keywords: 'hiring jobs candidates applications pipeline', hrOnly: true, inMore: true },
-        settings:     { index: '11', group: 'Account',             label: 'Settings',             keywords: 'theme dark mode appearance profile account' }
+        performance:  { index: '11', group: 'People & Operations', label: 'Performance',          keywords: 'goals reviews progress tasks milestones performance', inMore: true },
+        hierarchy:    { index: '12', group: 'Organization',        label: 'Org Hierarchy',        keywords: 'org chart structure departments reporting hierarchy graph', hrOnly: true, inMore: true },
+        reports:      { index: '13', group: 'Analytics',           label: 'Reports & Analytics',  keywords: 'reports analytics chart builder export csv metrics studio', inMore: true },
+        settings:     { index: '14', group: 'Account',             label: 'Settings',             keywords: 'theme dark mode appearance profile account' }
     };
 
     const THEME_KEY = 'kanishk_hrm_theme';
