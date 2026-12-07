@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HR Management System</title>
+    <title>Kanishk Services &mdash; Human Resource Management</title>
     <script>
         (function () {
             try {
@@ -13,85 +13,264 @@
             } catch (_) {}
         })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Login Screen -->
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- =====================================================================
+         Editorial Architectural Sign-In Screen (Clerk Authentication)
+         ===================================================================== -->
     <div id="loginScreen" class="login-screen">
-        <div class="login-container">
-            <div class="login-header">
-                <div class="brand-mark brand-mark--lg" aria-hidden="true">KH</div>
-                <h1>Kanishk HRM</h1>
-                <p>Sign in with your company email and password issued by HR.</p>
+        <div class="login-shell">
+            <!-- Top Architectural Hairline Bar -->
+            <div class="login-topbar">
+                <div class="login-brand-lockup">
+                    <span class="brand-mark brand-mark--svg" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
+                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                            <line x1="9" y1="7" x2="9" y2="17"></line>
+                            <polyline points="15 7 10 12 15 17"></polyline>
+                        </svg>
+                    </span>
+                    <span class="login-brand-name">Kanishk Services</span>
+                    <span class="login-brand-tag">HRM Platform</span>
+                </div>
+                <div class="login-topbar-meta">
+                    <span class="login-status-pill">
+                        <span class="status-dot status-dot--success" aria-hidden="true"></span>
+                        <span>Clerk Enterprise Auth</span>
+                    </span>
+                    <button type="button" id="loginThemeToggle" class="icon-btn icon-btn--sm" aria-label="Toggle color theme" title="Toggle light or dark mode" data-tooltip="Toggle theme" data-tooltip-pos="bottom-end">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line></svg>
+                    </button>
+                </div>
             </div>
-            <form id="loginForm" class="login-form">
-                <div class="form-group">
-                    <label for="email" class="form-label">Company Email</label>
-                    <input type="email" id="email" class="form-control" placeholder="name@kanishkservices.com" autocomplete="username" required>
+
+            <!-- Two-Column Architectural Grid -->
+            <div class="login-grid">
+                <!-- Left Editorial Column -->
+                <div class="login-editorial">
+                    <div class="login-editorial-top">
+                        <div class="editorial-kicker">
+                            <span class="editorial-index">01</span>
+                            <span class="editorial-rule" aria-hidden="true"></span>
+                            <span>Workforce Operations</span>
+                        </div>
+                        <h1 class="login-hero-title">
+                            People operations,<br>
+                            <span class="editorial-serif">structured with clarity.</span>
+                        </h1>
+                        <p class="login-hero-copy">
+                            Unified attendance tracking, timesheets, payroll runs, leave workflows, learning programs, and hiring pipelines for Kanishk Services teams.
+                        </p>
+                    </div>
+
+                    <div class="login-spec-grid" aria-label="Platform capabilities">
+                        <div class="login-spec-cell">
+                            <span class="login-spec-label">Identity</span>
+                            <span class="login-spec-value">Company-issued credentials via Clerk RS256</span>
+                        </div>
+                        <div class="login-spec-cell">
+                            <span class="login-spec-label">Access Model</span>
+                            <span class="login-spec-value">Role-scoped views for Employee, HR, and Admin</span>
+                        </div>
+                        <div class="login-spec-cell">
+                            <span class="login-spec-label">Core Modules</span>
+                            <span class="login-spec-value">Attendance, Timesheets, Leave, Payroll, Hiring</span>
+                        </div>
+                        <div class="login-spec-cell">
+                            <span class="login-spec-label">Data Integrity</span>
+                            <span class="login-spec-value">Live PostgreSQL records, zero cached stubs</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+
+                <!-- Right Sign-In Form Card -->
+                <div class="login-form-column">
+                    <div class="login-container">
+                        <div class="login-header">
+                            <span class="login-card-eyebrow">Workspace Sign In</span>
+                            <h2>Sign in to Kanishk HRM</h2>
+                            <p>Use the company email and password issued by your HR administrator.</p>
+                        </div>
+                        <form id="loginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="email" class="form-label">Company Email</label>
+                                <input type="email" id="email" class="form-control" placeholder="name@kanishkservices.com" autocomplete="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-with-action">
+                                    <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                                    <button type="button" id="togglePasswordBtn" class="input-action-btn" aria-label="Show password" aria-pressed="false" title="Show password">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" id="loginSubmitBtn" class="btn btn--primary btn--full-width btn--lg">Sign In</button>
+                        </form>
+                        <p id="loginError" class="login-error" role="alert"></p>
+                        <div class="login-card-footer">
+                            <span>Protected workspace</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>Contact HR for account provisioning</span>
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" id="loginSubmitBtn" class="btn btn--primary btn--full-width">Sign In</button>
-            </form>
-            <p id="loginError" class="login-error" role="alert"></p>
+            </div>
         </div>
     </div>
 
-    <!-- Main Application -->
+    <!-- =====================================================================
+         Main Application Shell
+         ===================================================================== -->
     <div id="appContainer" class="app-container hidden">
-        <!-- Top Navigation Bar (Desktop pill nav + Mobile drawer trigger) -->
+        <!-- Top Navigation Bar (Desktop horizontal pill nav + Right utilities + Mobile trigger) -->
         <header class="app-header">
             <div class="header-left">
                 <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation" title="Open navigation" data-tooltip="Open menu" data-tooltip-pos="bottom-start" aria-controls="sidebar" aria-expanded="false">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <a href="#" class="header-brand-link" onclick="showSection('dashboard'); return false;">
-                    <div class="brand-mark brand-mark--amber" aria-hidden="true">KH</div>
-                    <span class="app-title">Kanishk HRM</span>
+                    <span class="brand-mark brand-mark--svg" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
+                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                            <line x1="9" y1="7" x2="9" y2="17"></line>
+                            <polyline points="15 7 10 12 15 17"></polyline>
+                        </svg>
+                    </span>
+                    <span class="app-title">Kanishk</span>
+                    <span class="brand-badge-pill">HRM</span>
                 </a>
             </div>
 
             <nav class="topnav-pills" aria-label="Primary navigation">
                 <a href="#" data-section="dashboard" class="nav-link active" aria-current="page">Overview</a>
+                <a href="#" data-section="employees" class="nav-link hr-only">Employees</a>
                 <a href="#" data-section="timetracking" class="nav-link">Time</a>
                 <a href="#" data-section="timesheet" class="nav-link">Timesheets</a>
-                <a href="#" data-section="employees" class="nav-link hr-only">Employees</a>
                 <a href="#" data-section="leave" class="nav-link">Leave</a>
                 <a href="#" data-section="payroll" class="nav-link">Payroll</a>
-                <a href="#" data-section="calendar" class="nav-link">Calendar</a>
-                <a href="#" data-section="training" class="nav-link">Training</a>
-                <a href="#" data-section="meetings" class="nav-link">Meetings</a>
-                <a href="#" data-section="recruitment" class="nav-link hr-only">Hiring</a>
+                <div class="topnav-more-wrap" id="moreNavWrap">
+                    <button type="button" id="moreNavTrigger" class="topnav-more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="moreNavMenu">
+                        <span>More</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div id="moreNavMenu" class="dropdown-menu topnav-more-menu hidden" role="menu" aria-label="Additional modules">
+                        <div class="dropdown-section-label">Organization &amp; Growth</div>
+                        <a href="#" data-section="calendar" class="nav-link dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>Office Calendar</span>
+                        </a>
+                        <a href="#" data-section="training" class="nav-link dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg>
+                            <span>Training</span>
+                        </a>
+                        <a href="#" data-section="meetings" class="nav-link dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+                            <span>Meetings</span>
+                        </a>
+                        <a href="#" data-section="recruitment" class="nav-link dropdown-item hr-only" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+                            <span>Recruitment</span>
+                        </a>
+                    </div>
+                </div>
             </nav>
 
             <div class="header-right">
+                <!-- Global Quick Search -->
+                <button type="button" id="globalSearchBtn" class="header-search-trigger" aria-label="Search workspace (Ctrl+K)" title="Search workspace (Ctrl+K)" data-tooltip="Search (Ctrl+K)" data-tooltip-pos="bottom-end">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span class="header-search-label">Search</span>
+                    <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+                </button>
+
+                <!-- Notifications Popover Trigger -->
+                <div class="popover-anchor" id="notificationsAnchor">
+                    <button type="button" id="notificationsBtn" class="header-icon-btn" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="notificationsPopover" title="Notifications" data-tooltip="Notifications" data-tooltip-pos="bottom-end">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span id="notificationsDot" class="header-notify-dot hidden" aria-hidden="true"></span>
+                    </button>
+                    <div id="notificationsPopover" class="dropdown-menu popover-panel popover-panel--notifications hidden" role="dialog" aria-label="Workspace notifications">
+                        <div class="popover-header">
+                            <div>
+                                <h4 class="popover-title">Notifications</h4>
+                                <p class="popover-subtitle">Live items from your workspace</p>
+                            </div>
+                            <span id="notificationsCountPill" class="badge">0</span>
+                        </div>
+                        <div id="notificationsList" class="popover-body">
+                            <div class="popover-empty">All caught up. No pending alerts right now.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Shortcut -->
                 <button type="button" id="headerSettingsBtn" class="header-icon-btn" aria-label="Settings" title="Settings" data-tooltip="Settings" data-tooltip-pos="bottom-end" onclick="showSection('settings')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                 </button>
-                <button type="button" id="headerLogoutBtn" class="header-icon-btn" aria-label="Logout" title="Logout" data-tooltip="Logout" data-tooltip-pos="bottom-end">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                </button>
-                <button type="button" id="headerProfileBtn" class="header-avatar-btn" aria-label="Edit profile" title="Edit profile" data-tooltip="Edit Profile" data-tooltip-pos="bottom-end">
-                    <span id="headerUserAvatar" class="header-avatar-initials">KH</span>
-                </button>
+
+                <!-- Profile Menu Dropdown -->
+                <div class="popover-anchor" id="profileMenuAnchor">
+                    <button type="button" id="profileMenuBtn" class="header-avatar-btn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenuPopover" title="Account menu">
+                        <span id="headerUserAvatar" class="header-avatar-initials">KH</span>
+                    </button>
+                    <div id="profileMenuPopover" class="dropdown-menu popover-panel popover-panel--profile hidden" role="menu" aria-label="User account menu">
+                        <div class="profile-menu-identity">
+                            <div id="profileMenuName" class="profile-menu-name">Signed-in User</div>
+                            <div id="profileMenuEmail" class="profile-menu-email">&mdash;</div>
+                            <span id="profileMenuRole" class="profile-menu-role">Member</span>
+                        </div>
+                        <div class="dropdown-divider" role="separator"></div>
+                        <button type="button" id="headerProfileBtn" class="dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Edit Profile</span>
+                        </button>
+                        <button type="button" id="profileMenuThemeBtn" class="dropdown-item" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                            <span id="profileMenuThemeLabel">Switch to Dark Mode</span>
+                        </button>
+                        <button type="button" class="dropdown-item" role="menuitem" onclick="showSection('settings')">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            <span>Workspace Settings</span>
+                        </button>
+                        <div class="dropdown-divider" role="separator"></div>
+                        <button type="button" id="headerLogoutBtn" class="dropdown-item dropdown-item--danger" role="menuitem">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </header>
 
         <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
 
-        <!-- Compact Workspace Sidebar -->
-        <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <!-- Compact Responsive Mobile / Tablet Navigation Drawer -->
+        <aside id="sidebar" class="sidebar" aria-label="Mobile workspace navigation">
             <div class="sidebar-brand">
                 <div class="sidebar-brand-lockup">
-                    <div class="brand-mark" aria-hidden="true">KH</div>
+                    <span class="brand-mark brand-mark--svg" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
+                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                            <line x1="9" y1="7" x2="9" y2="17"></line>
+                            <polyline points="15 7 10 12 15 17"></polyline>
+                        </svg>
+                    </span>
                     <div class="brand-text">
-                        <h1 class="app-title">Kanishk HRM</h1>
-                        <span class="brand-subtitle">Workforce Analytics</span>
+                        <span class="app-title">Kanishk HRM</span>
+                        <span class="brand-subtitle">Workforce Operations</span>
                     </div>
                 </div>
-                <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close navigation" title="Close navigation" data-tooltip="Close" data-tooltip-pos="bottom-end">&times;</button>
+                <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close navigation" title="Close navigation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
 
             <nav class="sidebar-nav" aria-label="Workspace sections">
@@ -100,20 +279,20 @@
                     <ul class="nav-menu">
                         <li>
                             <a href="#" data-section="dashboard" class="nav-link active" aria-current="page">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
-                                <span>Dashboard</span>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+                                <span>Overview</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="timetracking" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
                                 <span>Time Tracking</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="timesheet" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
-                                <span>Timesheet</span>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                                <span>Timesheets</span>
                             </a>
                         </li>
                     </ul>
@@ -124,25 +303,25 @@
                     <ul class="nav-menu">
                         <li class="hr-only">
                             <a href="#" data-section="employees" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                                 <span>Employee Management</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="leave" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>
                                 <span>Leave Management</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="payroll" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                                 <span>Payroll</span>
                             </a>
                         </li>
                         <li class="hr-only">
                             <a href="#" data-section="recruitment" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
                                 <span>Recruitment</span>
                             </a>
                         </li>
@@ -154,25 +333,25 @@
                     <ul class="nav-menu">
                         <li>
                             <a href="#" data-section="calendar" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                 <span>Office Calendar</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="training" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg>
                                 <span>Training</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="meetings" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
                                 <span>Meetings</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" data-section="settings" class="nav-link">
-                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                                 <span>Settings</span>
                             </a>
                         </li>
@@ -190,19 +369,38 @@
                 </div>
                 <div class="sidebar-user-actions">
                     <button type="button" id="editProfileBtn" class="btn btn--outline btn--sm">Edit Profile</button>
-                    <button type="button" id="logoutBtn" class="btn btn--secondary btn--sm">Logout</button>
+                    <button type="button" id="logoutBtn" class="btn btn--secondary btn--sm">Sign Out</button>
                 </div>
             </div>
         </aside>
 
         <!-- Main Content Area -->
-        <main class="main-content">
+        <main id="mainContent" class="main-content" tabindex="-1">
+            <!-- Contextual Breadcrumbs & Editorial Section Index -->
+            <nav class="breadcrumbs-bar" aria-label="Breadcrumb">
+                <ol class="breadcrumbs">
+                    <li>
+                        <a href="#" onclick="showSection('dashboard'); return false;">Kanishk HRM</a>
+                    </li>
+                    <li aria-hidden="true" class="breadcrumb-sep">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </li>
+                    <li><span id="breadcrumbGroup" class="breadcrumb-group">Workspace</span></li>
+                    <li aria-hidden="true" class="breadcrumb-sep">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </li>
+                    <li aria-current="page"><span id="breadcrumbCurrent" class="breadcrumb-current">Overview</span></li>
+                </ol>
+                <span id="sectionEditorialIndex" class="editorial-section-tag">01 / Overview</span>
+            </nav>
+
             <div id="appNotice" class="app-notice" role="alert"></div>
+
             <!-- Dashboard Section -->
             <section id="dashboardSection" class="content-section active">
                 <div class="dashboard-header section-header">
                     <div class="section-heading">
-                        <h2>Dashboard</h2>
+                        <h2>Overview</h2>
                         <p class="current-date section-subtitle"></p>
                     </div>
                     <div class="section-actions" id="dashboardHeaderActions">
@@ -213,7 +411,6 @@
 
                 <!-- Employee Dashboard -->
                 <div id="employeeDashboard" class="dash-bento">
-                    <!-- Top "Today" Overview Banner -->
                     <div class="card dash-span-12 today-card">
                         <div class="card__body today-banner">
                             <div class="today-main">
@@ -257,13 +454,11 @@
                         </div>
                     </div>
 
-                    <!-- Compact Row of 4 Employee Metric Cards (API-driven only) -->
                     <div id="empMetricGoals" class="card dash-span-3 kpi-card"></div>
                     <div id="empMetricLeave" class="card dash-span-3 kpi-card"></div>
                     <div id="empMetricMeetings" class="card dash-span-3 kpi-card"></div>
                     <div id="empMetricTraining" class="card dash-span-3 kpi-card"></div>
 
-                    <!-- My Goals Card -->
                     <div class="card dash-span-12 goals-card">
                         <div class="card__body">
                             <div class="card-title-row">
@@ -271,39 +466,33 @@
                                     <h3>My Goals</h3>
                                     <p class="card-subtitle">Active objectives, completion progress, and upcoming deadlines.</p>
                                 </div>
-                                <button type="button" id="addGoalBtn" class="btn btn--outline btn--sm">+ Add Goal</button>
+                                <button type="button" id="addGoalBtn" class="btn btn--outline btn--sm">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    <span>Add Goal</span>
+                                </button>
                             </div>
-                            <div id="employeeGoals" class="goals-list goals-grid">
-                                <!-- Goals populated by JavaScript -->
-                            </div>
+                            <div id="employeeGoals" class="goals-list goals-grid"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- HR / Admin Executive Dashboard (Zentra-inspired Bento Analytics) -->
+                <!-- HR / Admin Executive Dashboard (Existing Phase 0 widgets harmonized onto Phase 1 tokens) -->
                 <div id="hrDashboard" class="dash-bento hidden">
-                    <!-- Top Row Left (8 cols): Cobalt Striped Workforce & Operations Funnel -->
                     <div id="hrFunnelCard" class="card dash-span-8 z-funnel-card"></div>
-
-                    <!-- Top Row Right (4 cols): Headcount Volume & Striped Breakdown Bars -->
                     <div id="hrVolumeCard" class="card dash-span-4 z-volume-card"></div>
-
-                    <!-- Bottom Row Left (4 cols): Approvals & Step Distribution Card -->
                     <div class="card dash-span-4 z-retention-card">
                         <div class="card__body">
                             <div class="z-card-head">
                                 <h3>Approvals Queue</h3>
-                                <button type="button" class="z-more-btn" aria-label="Open leave queue" title="Open leave queue" onclick="showSection('leave')">&middot;&middot;&middot;</button>
+                                <button type="button" class="z-more-btn" aria-label="Open leave queue" title="Open leave queue" onclick="showSection('leave')">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                </button>
                             </div>
                             <div id="hrEmployeeSummary" class="z-step-wrap"></div>
                             <div id="hrApprovalSummary" class="approval-hub-list"></div>
                         </div>
                     </div>
-
-                    <!-- Bottom Row Middle (4 cols): Dual Stacked Dot-Matrix Metric Cards -->
                     <div id="hrKpiGrid" class="dash-span-4 z-stacked-metrics"></div>
-
-                    <!-- Bottom Row Right (4 cols): Atmospheric Mesh Gradient Insights Card -->
                     <div id="hrInsightCard" class="card dash-span-4 insight-card"></div>
                 </div>
 
@@ -329,12 +518,15 @@
             <section id="employeesSection" class="content-section">
                 <div class="section-header">
                     <div class="section-heading">
-                        <h2>Employee Management</h2>
+                        <h2>Employee Directory</h2>
                         <p class="section-subtitle">Manage directory profiles, roles, departments, and company credentials.</p>
                     </div>
                     <div class="section-actions">
                         <button type="button" id="addDepartmentBtn" class="btn btn--outline admin-only hidden">Add Department</button>
-                        <button type="button" id="addEmployeeBtn" class="btn btn--primary">Add New Employee</button>
+                        <button type="button" id="addEmployeeBtn" class="btn btn--primary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>Add New Employee</span>
+                        </button>
                     </div>
                 </div>
                 <div id="employeesList" class="employees-grid"></div>
@@ -342,13 +534,16 @@
 
             <!-- Timesheet Section -->
             <section id="timesheetSection" class="content-section">
-                <div class="section-header">
+                <div class="section-header section-header--editorial">
                     <div class="section-heading">
-                        <h2>Timesheet Management</h2>
+                        <h2>Timesheets</h2>
                         <p class="section-subtitle">Review worked hours, submit periods for approval, and export CSV reports.</p>
                     </div>
                     <div class="section-actions">
-                        <button type="button" id="exportTimesheetBtn" class="btn btn--secondary">Export CSV</button>
+                        <button type="button" id="exportTimesheetBtn" class="btn btn--outline">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Export CSV</span>
+                        </button>
                     </div>
                 </div>
 
@@ -374,9 +569,7 @@
                 </div>
 
                 <div class="timesheet-summary">
-                    <div id="timesheetSummary" class="summary-grid">
-                        <!-- Summary populated by JavaScript -->
-                    </div>
+                    <div id="timesheetSummary" class="summary-grid"></div>
                 </div>
 
                 <div class="card">
@@ -387,9 +580,7 @@
                                 <p class="card-subtitle">Session-level attendance logs and submitted timesheets for the selected period.</p>
                             </div>
                         </div>
-                        <div id="timesheetRecords" class="timesheet-records">
-                            <!-- Records populated by JavaScript -->
-                        </div>
+                        <div id="timesheetRecords" class="timesheet-records"></div>
                     </div>
                 </div>
             </section>
@@ -418,7 +609,7 @@
                             </div>
                             <div class="work-location-toggle">
                                 <div id="workLocationLabel" class="form-label">Work Location</div>
-                                <div class="location-buttons" role="group" aria-labelledby="workLocationLabel">
+                                <div class="location-buttons segmented-control" role="group" aria-labelledby="workLocationLabel">
                                     <button type="button" id="remoteBtn" class="btn btn--outline location-btn">Remote</button>
                                     <button type="button" id="onsiteBtn" class="btn btn--outline location-btn">On-site</button>
                                 </div>
@@ -446,14 +637,21 @@
                         <p class="section-subtitle">Submit time-off requests and track approval status across the team.</p>
                     </div>
                     <div class="section-actions">
-                        <button type="button" id="newLeaveRequestBtn" class="btn btn--primary">New Leave Request</button>
+                        <button type="button" id="newLeaveRequestBtn" class="btn btn--primary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>New Leave Request</span>
+                        </button>
                     </div>
                 </div>
-                
-                <!-- Leave Request Form -->
+
                 <div id="leaveRequestForm" class="card hidden">
                     <div class="card__body">
-                        <h3>Submit Leave Request</h3>
+                        <div class="card-title-row">
+                            <div>
+                                <h3>Submit Leave Request</h3>
+                                <p class="card-subtitle">Select leave type, date range, and a brief note for your reviewer.</p>
+                            </div>
+                        </div>
                         <form id="leaveForm">
                             <div class="form-row">
                                 <div class="form-group">
@@ -480,22 +678,21 @@
                                 <textarea id="leaveReason" class="form-control" rows="3" required></textarea>
                             </div>
                             <div class="form-actions">
-                                <button type="submit" class="btn btn--primary">Submit Request</button>
                                 <button type="button" id="cancelLeaveForm" class="btn btn--secondary">Cancel</button>
+                                <button type="submit" class="btn btn--primary">Submit Request</button>
                             </div>
                         </form>
                     </div>
                 </div>
 
-                <!-- Leave Requests List -->
                 <div id="leaveRequestsList" class="requests-list"></div>
             </section>
 
             <!-- Payroll Section -->
             <section id="payrollSection" class="content-section">
-                <div class="section-header">
+                <div class="section-header section-header--editorial">
                     <div class="section-heading">
-                        <h2>Payroll Management</h2>
+                        <h2>Payroll</h2>
                         <p class="section-subtitle">Inspect pay periods, regular and overtime breakdowns, and approval status.</p>
                     </div>
                     <div class="payroll-controls section-actions">
@@ -511,7 +708,7 @@
 
             <!-- Office Calendar Section -->
             <section id="calendarSection" class="content-section">
-                <div class="section-header">
+                <div class="section-header section-header--editorial">
                     <div class="section-heading">
                         <h2>Office Calendar</h2>
                         <p class="section-subtitle">Company operating hours, scheduled holidays, and upcoming workplace events.</p>
@@ -521,32 +718,26 @@
                         <button type="button" id="addCalendarEventBtn" class="btn btn--primary">Add Event / Holiday</button>
                     </div>
                 </div>
-                
+
                 <div class="calendar-content">
                     <div class="card">
                         <div class="card__body">
                             <h3>Office Hours</h3>
-                            <div id="officeHours" class="office-hours">
-                                <!-- Office hours will be populated by JavaScript -->
-                            </div>
+                            <div id="officeHours" class="office-hours"></div>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="card__body">
                             <h3>Company Holidays</h3>
-                            <div id="companyHolidays" class="holidays-list">
-                                <!-- Holidays will be populated by JavaScript -->
-                            </div>
+                            <div id="companyHolidays" class="holidays-list"></div>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="card__body">
                             <h3>Special Events</h3>
-                            <div id="specialEvents" class="events-list">
-                                <!-- Events will be populated by JavaScript -->
-                            </div>
+                            <div id="specialEvents" class="events-list"></div>
                         </div>
                     </div>
                 </div>
@@ -597,10 +788,10 @@
 
             <!-- Settings Section -->
             <section id="settingsSection" class="content-section">
-                <div class="section-header">
+                <div class="section-header section-header--editorial">
                     <div class="section-heading">
                         <h2>Settings</h2>
-                        <p class="section-subtitle">Customize workspace appearance and review your account preferences.</p>
+                        <p class="section-subtitle">Customize workspace appearance and review your verified Clerk identity.</p>
                     </div>
                 </div>
                 <div class="settings-stack">
@@ -609,13 +800,13 @@
                             <div class="card-title-row">
                                 <div>
                                     <h3>Appearance</h3>
-                                    <p class="card-subtitle">Choose between the warm light analytics theme and the classic dark charcoal-and-teal palette.</p>
+                                    <p class="card-subtitle">Switch between the warm editorial light canvas and refined dark mode.</p>
                                 </div>
                             </div>
                             <div class="settings-row">
                                 <div class="settings-row-info">
                                     <span id="darkModeLabel" class="settings-row-title">Dark Mode</span>
-                                    <p class="settings-row-desc">Enable the classic dark charcoal and teal theme across all screens. Saved automatically in this browser.</p>
+                                    <p class="settings-row-desc">Applies high-contrast dark surfaces across every screen and saves automatically in this browser.</p>
                                 </div>
                                 <button type="button" id="darkModeToggle" class="theme-switch" role="switch" aria-checked="false" aria-labelledby="darkModeLabel">
                                     <span class="theme-switch-track" aria-hidden="true">
@@ -627,16 +818,17 @@
                         </div>
                     </div>
 
-                    <div class="card">
+                    <div class="card editorial-info-card">
                         <div class="card__body">
                             <div class="card-title-row">
                                 <div>
+                                    <span class="editorial-card-kicker">Verified Identity</span>
                                     <h3>Account Overview</h3>
-                                    <p class="card-subtitle">Signed-in Clerk identity and workspace role.</p>
+                                    <p class="card-subtitle">Signed-in Clerk identity and assigned workspace permissions.</p>
                                 </div>
                                 <button type="button" id="settingsEditProfileBtn" class="btn btn--outline btn--sm">Edit Profile</button>
                             </div>
-                            <div class="settings-account-grid">
+                            <div class="settings-account-grid editorial-hairline-grid">
                                 <div class="settings-meta-tile">
                                     <span class="label">Full Name</span>
                                     <span id="settingsUserName" class="value">&mdash;</span>
@@ -661,15 +853,41 @@
         </main>
     </div>
 
-    <!-- Profile Edit Modal -->
+    <!-- =====================================================================
+         Global Command Search Dialog (Ctrl+K)
+         ===================================================================== -->
+    <div id="globalSearchModal" class="modal modal--command hidden" role="dialog" aria-modal="true" aria-labelledby="globalSearchTitle">
+        <div class="modal-content modal-content--command">
+            <h3 id="globalSearchTitle" class="sr-only">Search Workspace</h3>
+            <div class="command-search-header">
+                <svg class="command-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="globalSearchInput" class="command-search-input" placeholder="Jump to a module or search actions..." autocomplete="off" aria-label="Search modules and actions">
+                <button type="button" class="modal-close icon-btn icon-btn--sm" aria-label="Close search" title="Close search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div id="globalSearchResults" class="command-search-results" role="listbox" aria-label="Search results"></div>
+            <div class="command-search-footer">
+                <span><kbd>Enter</kbd> to open</span>
+                <span><kbd>Esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         Profile Edit Modal (Editorial Info Header)
+         ===================================================================== -->
     <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <div>
+                    <span class="editorial-card-kicker">Employee Profile</span>
                     <h3 id="profileModalTitle">Edit Profile</h3>
                     <p class="modal-subtitle">Update your personal details. Company login email is managed by Admin.</p>
                 </div>
-                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">&times;</button>
+                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
             <div class="modal-body">
                 <form id="profileForm">
@@ -711,7 +929,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="goalModalTitle">Update Goal Progress</h3>
-                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">&times;</button>
+                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
             <div class="modal-body">
                 <div id="goalModalContent">
@@ -744,7 +964,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="trainingModalTitle">Training Module</h3>
-                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">&times;</button>
+                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
             <div class="modal-body">
                 <div id="trainingModalContent"></div>
@@ -767,7 +989,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="actionModalTitle">Action</h3>
-                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">&times;</button>
+                <button type="button" class="modal-close" aria-label="Close modal" title="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
             <div class="modal-body">
                 <form id="actionModalForm"></form>
@@ -780,7 +1004,46 @@
         </div>
     </div>
 
+    <!-- Accessible Confirmation Dialog -->
+    <div id="confirmModal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc">
+        <div class="modal-content modal-content--compact">
+            <div class="modal-header">
+                <h3 id="confirmModalTitle">Confirm Action</h3>
+                <button type="button" class="modal-close" aria-label="Close dialog" title="Close dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalDesc" class="confirm-modal-desc">Are you sure you want to continue?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmModalCancel" class="btn btn--secondary">Cancel</button>
+                <button type="button" id="confirmModalAccept" class="btn btn--primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Slide-Over Detail Drawer -->
+    <div id="uiDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <aside id="uiDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="uiDrawerTitle">
+        <div class="drawer-header">
+            <div>
+                <span id="uiDrawerKicker" class="editorial-card-kicker">Details</span>
+                <h3 id="uiDrawerTitle">Panel</h3>
+            </div>
+            <button type="button" id="uiDrawerClose" class="icon-btn icon-btn--sm" aria-label="Close drawer" title="Close drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div id="uiDrawerBody" class="drawer-body"></div>
+        <div id="uiDrawerFooter" class="drawer-footer hidden"></div>
+    </aside>
+
+    <!-- Accessible Toast Notification Stack -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
     <script src="config.js"></script>
     <script src="app.js"></script>
+    <script src="ui-shell.js"></script>
 </body>
 </html>

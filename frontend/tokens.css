@@ -1,0 +1,375 @@
+/* ==========================================================================
+   Kanishk Services HRM — Centralized Design Token System (Phase 1)
+   Warm neutral off-white canvas, elevated paper cards, disciplined tabular
+   typography, selective editorial/architectural warm accents, and WCAG AA
+   verified light & dark themes.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     1. Core Surface Palette (Exact Phase 1 Tokens)
+     ------------------------------------------------------------------------ */
+  --bg-app: #F0F0EE;
+  --bg-card: #FAFAF9;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F5F5F3;
+  --bg-muted: #E9E9E6;
+  --bg-hover: #E5E5E1;
+  --bg-active: #DCDBD6;
+
+  /* ------------------------------------------------------------------------
+     2. Typography Ink Palette
+     ------------------------------------------------------------------------ */
+  --text-primary: #111111;
+  --text-secondary: #737373;
+  --text-muted: #A3A3A3;
+  /* WCAG AA accessible tertiary for small interactive/meta labels on #FAFAF9/#FFFFFF */
+  --text-meta: #666666;
+
+  /* ------------------------------------------------------------------------
+     3. Borders & Architectural Hairlines
+     ------------------------------------------------------------------------ */
+  --border-default: #E3E3E3;
+  --border-subtle: #ECECE9;
+  --border-strong: #CECEC9;
+  --border-hairline: #DCDCD7;
+
+  /* ------------------------------------------------------------------------
+     4. Brand, Interactive & Editorial Accent Palette
+     ------------------------------------------------------------------------ */
+  --accent-ink: #111111;
+  --accent-ink-hover: #262626;
+  --accent-ink-active: #000000;
+  --accent-ink-contrast: #FFFFFF;
+  --accent-ink-soft: rgba(17, 17, 17, 0.06);
+
+  /* Semantic Data & Action Accents */
+  --accent-blue: #2563EB;
+  --accent-blue-hover: #1D4ED8;
+  --accent-blue-soft: rgba(37, 99, 235, 0.09);
+  --accent-blue-border: rgba(37, 99, 235, 0.24);
+
+  --accent-green: #16A34A;
+  --accent-green-text: #15803D;
+  --accent-green-soft: rgba(22, 163, 74, 0.10);
+  --accent-green-border: rgba(22, 163, 74, 0.26);
+
+  --accent-pink: #EC4899;
+  --accent-pink-soft: rgba(236, 72, 153, 0.10);
+  --accent-pink-border: rgba(236, 72, 153, 0.26);
+
+  /* Selective Editorial / Architectural Warm Accents */
+  --accent-editorial: #C56A24;
+  --accent-editorial-hover: #A8571B;
+  --accent-warm-brown: #784019;
+  --accent-editorial-soft: rgba(197, 106, 36, 0.10);
+  --accent-editorial-border: rgba(197, 106, 36, 0.28);
+
+  /* Semantic Status Tokens (WCAG AA contrast >= 4.5:1) */
+  --status-success-fg: #15803D;
+  --status-success-dot: #16A34A;
+  --status-success-bg: #ECFDF3;
+  --status-success-border: #BBF7D0;
+
+  --status-info-fg: #1D4ED8;
+  --status-info-dot: #2563EB;
+  --status-info-bg: #EFF6FF;
+  --status-info-border: #BFDBFE;
+
+  --status-warning-fg: #9A4D12;
+  --status-warning-dot: #C56A24;
+  --status-warning-bg: #FDF5EE;
+  --status-warning-border: #F2D0B6;
+
+  --status-error-fg: #BE123C;
+  --status-error-dot: #E11D48;
+  --status-error-bg: #FFF1F2;
+  --status-error-border: #FECDD3;
+
+  --status-neutral-fg: #525252;
+  --status-neutral-dot: #737373;
+  --status-neutral-bg: #F4F4F2;
+  --status-neutral-border: #E3E3E3;
+
+  /* ------------------------------------------------------------------------
+     5. Chart & Data Visualization Palette Tokens
+     ------------------------------------------------------------------------ */
+  --chart-series-1: #2563EB;
+  --chart-series-2: #16A34A;
+  --chart-series-3: #EC4899;
+  --chart-series-4: #C56A24;
+  --chart-series-5: #784019;
+  --chart-series-6: #111111;
+  --chart-gridline: #E3E3E3;
+  --chart-axis-text: #737373;
+  --chart-tooltip-bg: #111111;
+  --chart-tooltip-fg: #FFFFFF;
+
+  /* ------------------------------------------------------------------------
+     6. Typography System (Max 2 Font Families: Inter + Instrument Serif)
+     ------------------------------------------------------------------------ */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Disciplined Editorial & SaaS Type Scale */
+  --text-display-hero: clamp(2.5rem, 4.4vw, 3.5rem);     /* 40px - 56px */
+  --text-display-page: clamp(2.125rem, 3.2vw, 3rem);     /* 34px - 48px */
+  --text-display-metric: clamp(2.25rem, 3.4vw, 3.5rem);  /* 36px - 56px */
+  --text-heading-section: clamp(1.375rem, 1.8vw, 1.75rem); /* 22px - 28px */
+  --text-heading-card: 1.125rem;                          /* 18px */
+  --text-heading-card-lg: 1.25rem;                        /* 20px */
+  --text-body-lg: 1rem;                                   /* 16px */
+  --text-body: 0.875rem;                                  /* 14px */
+  --text-meta-size: 0.8125rem;                            /* 13px */
+  --text-caption: 0.75rem;                                /* 12px */
+  --text-micro: 0.6875rem;                                /* 11px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --leading-display: 1.06;
+  --leading-tight: 1.22;
+  --leading-snug: 1.38;
+  --leading-normal: 1.5;
+
+  --tracking-display: -0.035em;
+  --tracking-tight: -0.022em;
+  --tracking-normal: -0.005em;
+  --tracking-label: 0.04em;
+  --tracking-editorial: 0.09em;
+
+  /* ------------------------------------------------------------------------
+     7. Spacing Scale (4px / 8px Base Grid)
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+
+  /* ------------------------------------------------------------------------
+     8. Border Radius Scale
+     ------------------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-control: 8px;
+  --radius-input: 10px;
+  --radius-button: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-modal: 24px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     9. Restrained Elevation & Focus Tokens (No Glows / No Heavy Drop Shadows)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.04),
+    0 2px 8px rgba(17, 17, 17, 0.025);
+  --shadow-md: 0 4px 16px -4px rgba(17, 17, 17, 0.07),
+    0 1px 3px rgba(17, 17, 17, 0.04);
+  --shadow-lg: 0 12px 32px -8px rgba(17, 17, 17, 0.12),
+    0 2px 8px rgba(17, 17, 17, 0.05);
+  --shadow-popover: 0 10px 28px -6px rgba(17, 17, 17, 0.12),
+    0 2px 6px rgba(17, 17, 17, 0.04);
+
+  --focus-ring-color: rgba(17, 17, 17, 0.22);
+  --focus-outline: 2px solid var(--accent-ink);
+  --focus-shadow: 0 0 0 3px var(--focus-ring-color);
+
+  /* ------------------------------------------------------------------------
+     10. Layout & Motion System (150ms - 300ms)
+     ------------------------------------------------------------------------ */
+  --header-height: 72px;
+  --sidebar-width: 288px;
+  --content-max-width: 1380px;
+
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-modal: 260ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* ------------------------------------------------------------------------
+     11. Legacy Token Aliases (Preserve 100% Compatibility with Existing Modules)
+     ------------------------------------------------------------------------ */
+  --color-bg: var(--bg-app);
+  --color-background: var(--bg-app);
+  --color-surface: var(--bg-elevated);
+  --color-surface-card: var(--bg-card);
+  --color-surface-subtle: var(--bg-card);
+  --color-surface-muted: var(--bg-muted);
+  --color-surface-hover: var(--bg-hover);
+  --color-surface-active: var(--bg-active);
+
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-card-border: var(--border-default);
+  --color-card-border-inner: var(--border-subtle);
+
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-meta);
+
+  --color-accent: var(--accent-ink);
+  --color-accent-hover: var(--accent-ink-hover);
+  --color-accent-active: var(--accent-ink-active);
+  --color-accent-contrast: var(--accent-ink-contrast);
+  --color-accent-soft: var(--accent-ink-soft);
+  --color-focus-ring: var(--focus-ring-color);
+
+  --color-primary: var(--accent-ink);
+  --color-primary-hover: var(--accent-ink-hover);
+  --color-primary-active: var(--accent-ink-active);
+  --color-btn-primary-text: var(--accent-ink-contrast);
+  --color-secondary: var(--bg-muted);
+  --color-secondary-hover: var(--bg-hover);
+  --color-secondary-active: var(--bg-active);
+
+  --color-success: var(--status-success-fg);
+  --color-success-bg: var(--status-success-bg);
+  --color-success-border: var(--status-success-border);
+
+  --color-info: var(--status-info-fg);
+  --color-info-bg: var(--status-info-bg);
+  --color-info-border: var(--status-info-border);
+
+  --color-warning: var(--status-warning-fg);
+  --color-warning-bg: var(--status-warning-bg);
+  --color-warning-border: var(--status-warning-border);
+
+  --color-error: var(--status-error-fg);
+  --color-error-bg: var(--status-error-bg);
+  --color-error-border: var(--status-error-border);
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 28px;
+  --font-weight-normal: 400;
+  --line-height-tight: var(--leading-tight);
+  --line-height-normal: var(--leading-normal);
+  --letter-spacing-tight: var(--tracking-tight);
+  --letter-spacing-label: var(--tracking-label);
+  --radius-sm: var(--radius-control);
+  --radius-base: var(--radius-input);
+}
+
+/* ==========================================================================
+   Dark Mode Theme Overrides
+   Preserves existing localStorage['kanishk_hrm_theme'] + [data-color-scheme="dark"]
+   ========================================================================== */
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #141413;
+  --bg-card: #1C1C1B;
+  --bg-elevated: #222220;
+  --bg-subtle: #191918;
+  --bg-muted: #2A2A28;
+  --bg-hover: #32322F;
+  --bg-active: #3B3B37;
+
+  --text-primary: #F4F4F2;
+  --text-secondary: #A6A6A2;
+  --text-muted: #787874;
+  --text-meta: #9A9A95;
+
+  --border-default: #2E2E2B;
+  --border-subtle: #252522;
+  --border-strong: #3E3E3A;
+  --border-hairline: #33332F;
+
+  --accent-ink: #F4F4F2;
+  --accent-ink-hover: #E2E2DE;
+  --accent-ink-active: #D4D4CF;
+  --accent-ink-contrast: #111111;
+  --accent-ink-soft: rgba(244, 244, 242, 0.10);
+
+  --accent-blue: #60A5FA;
+  --accent-blue-hover: #93C5FD;
+  --accent-blue-soft: rgba(96, 165, 250, 0.14);
+  --accent-blue-border: rgba(96, 165, 250, 0.30);
+
+  --accent-green: #4ADE80;
+  --accent-green-text: #4ADE80;
+  --accent-green-soft: rgba(74, 222, 128, 0.14);
+  --accent-green-border: rgba(74, 222, 128, 0.30);
+
+  --accent-pink: #F472B6;
+  --accent-pink-soft: rgba(244, 114, 182, 0.14);
+  --accent-pink-border: rgba(244, 114, 182, 0.30);
+
+  --accent-editorial: #E08A48;
+  --accent-editorial-hover: #EB9E62;
+  --accent-warm-brown: #C48A5A;
+  --accent-editorial-soft: rgba(224, 138, 72, 0.15);
+  --accent-editorial-border: rgba(224, 138, 72, 0.34);
+
+  --status-success-fg: #4ADE80;
+  --status-success-dot: #22C55E;
+  --status-success-bg: rgba(34, 197, 94, 0.14);
+  --status-success-border: rgba(34, 197, 94, 0.32);
+
+  --status-info-fg: #60A5FA;
+  --status-info-dot: #3B82F6;
+  --status-info-bg: rgba(59, 130, 246, 0.14);
+  --status-info-border: rgba(59, 130, 246, 0.32);
+
+  --status-warning-fg: #E08A48;
+  --status-warning-dot: #E08A48;
+  --status-warning-bg: rgba(224, 138, 72, 0.15);
+  --status-warning-border: rgba(224, 138, 72, 0.34);
+
+  --status-error-fg: #FB7185;
+  --status-error-dot: #F43F5E;
+  --status-error-bg: rgba(244, 63, 94, 0.15);
+  --status-error-border: rgba(244, 63, 94, 0.34);
+
+  --status-neutral-fg: #B8B8B3;
+  --status-neutral-dot: #8C8C87;
+  --status-neutral-bg: rgba(244, 244, 242, 0.08);
+  --status-neutral-border: #383834;
+
+  --chart-gridline: #2E2E2B;
+  --chart-axis-text: #9A9A95;
+  --chart-tooltip-bg: #F4F4F2;
+  --chart-tooltip-fg: #111111;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 16px 38px -10px rgba(0, 0, 0, 0.62);
+  --shadow-popover: 0 12px 30px -6px rgba(0, 0, 0, 0.56);
+
+  --focus-ring-color: rgba(244, 244, 242, 0.28);
+
+  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A6A6A2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
