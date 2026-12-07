@@ -9,30 +9,30 @@
      1. Color Tokens
      ------------------------------------------------------------------------ */
   /* Canvas & Surfaces */
-  --color-bg: #f6f6f3;
+  --color-bg: #f5f5f5;
   --color-surface: #ffffff;
-  --color-surface-subtle: #fafaf7;
-  --color-surface-muted: #f0f0ea;
-  --color-surface-hover: #e7e7df;
-  --color-surface-active: #dcdcd2;
+  --color-surface-subtle: #fafafa;
+  --color-surface-muted: #f0f0f2;
+  --color-surface-hover: #e7e7eb;
+  --color-surface-active: #dcdce2;
 
   /* Borders */
-  --color-border: #e6e5de;
-  --color-border-strong: #d2d1c7;
-  --color-border-subtle: #efeee8;
+  --color-border: #eaeaea;
+  --color-border-strong: #d4d4d8;
+  --color-border-subtle: #f1f1f3;
 
   /* Ink / Typography */
-  --color-text: #14151a;
-  --color-text-secondary: #575a66;
-  --color-text-tertiary: #6a6d7a;
+  --color-text: #111114;
+  --color-text-secondary: #52525b;
+  --color-text-tertiary: #71717a;
 
-  /* Primary Accent — Deep Indigo / Near-Black */
-  --color-accent: #1c1e33;
-  --color-accent-hover: #2a2d4c;
-  --color-accent-active: #121322;
+  /* Primary Accent — Crisp Near-Black Pill */
+  --color-accent: #18181b;
+  --color-accent-hover: #27272a;
+  --color-accent-active: #09090b;
   --color-accent-contrast: #ffffff;
-  --color-accent-soft: rgba(28, 30, 51, 0.07);
-  --color-focus-ring: rgba(28, 30, 51, 0.24);
+  --color-accent-soft: rgba(24, 24, 27, 0.06);
+  --color-focus-ring: rgba(24, 24, 27, 0.22);
 
   /* Semantic Status & Data Colors (AA-verified on white and semantic tints) */
   --color-success: #15803d;
@@ -113,20 +113,20 @@
   --radius-base: 10px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-card: 20px;
+  --radius-card: 24px;
   --radius-modal: 24px;
   --radius-full: 9999px;
 
   /* ------------------------------------------------------------------------
      5. Shadow & Focus Tokens
      ------------------------------------------------------------------------ */
-  --shadow-xs: 0 1px 2px rgba(20, 21, 26, 0.04);
-  --shadow-sm: 0 1px 2px rgba(20, 21, 26, 0.03),
-    0 6px 16px -8px rgba(20, 21, 26, 0.07);
-  --shadow-md: 0 2px 4px rgba(20, 21, 26, 0.04),
-    0 12px 24px -10px rgba(20, 21, 26, 0.1);
-  --shadow-lg: 0 4px 12px rgba(20, 21, 26, 0.06),
-    0 24px 48px -16px rgba(20, 21, 26, 0.16);
+  --shadow-xs: 0 1px 2px rgba(17, 17, 20, 0.04);
+  --shadow-sm: 0 2px 10px rgba(17, 17, 20, 0.03),
+    0 1px 2px rgba(17, 17, 20, 0.02);
+  --shadow-md: 0 8px 24px -6px rgba(17, 17, 20, 0.07),
+    0 2px 6px rgba(17, 17, 20, 0.03);
+  --shadow-lg: 0 16px 40px -12px rgba(17, 17, 20, 0.14),
+    0 4px 12px rgba(17, 17, 20, 0.05);
 
   --focus-outline: 2px solid var(--color-accent);
   --focus-shadow: 0 0 0 4px var(--color-focus-ring);
@@ -708,6 +708,12 @@ select[multiple].form-control {
   box-shadow: var(--shadow-xs);
 }
 
+.brand-mark--amber {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+}
+
 .brand-mark--lg {
   width: 48px;
   height: 48px;
@@ -805,7 +811,7 @@ select[multiple].form-control {
 }
 
 /* ==========================================================================
-   Main Application Shell (Compact Workspace Sidebar + Main Area)
+   Main Application Shell (Zentra-style Top Pill Header + Drawer on Mobile)
    ========================================================================== */
 body.sidebar-open {
   overflow: hidden;
@@ -813,27 +819,29 @@ body.sidebar-open {
 
 .app-container {
   display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  grid-template-rows: 1fr;
-  grid-template-areas: "sidebar main";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header"
+    "main";
   min-height: 100vh;
   background-color: var(--color-bg);
 }
 
-/* Mobile-only Top Header (hidden on desktop where sidebar holds brand + user) */
+/* Sticky Top Navigation Bar */
 .app-header {
   grid-area: header;
-  display: none;
+  display: flex;
   position: sticky;
   top: 0;
   z-index: 100;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-12);
-  min-height: 56px;
-  padding: var(--space-8) var(--space-16);
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-16);
+  min-height: 72px;
+  padding: var(--space-12) var(--space-32);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .header-left {
@@ -841,20 +849,35 @@ body.sidebar-open {
   align-items: center;
   gap: var(--space-12);
   min-width: 0;
+  flex-shrink: 0;
+}
+
+.header-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10, 10px);
+  text-decoration: none;
+  color: var(--color-text);
+  min-width: 0;
+}
+
+.header-brand-link:hover {
+  color: var(--color-text);
 }
 
 .mobile-menu-btn {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
   flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
   transition: background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard);
 }
@@ -863,10 +886,105 @@ body.sidebar-open {
   background-color: var(--color-surface-muted);
 }
 
+/* Centered Horizontal Pill Nav */
+.topnav-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.topnav-pills .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.topnav-pills .nav-link:not(.active):hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transform: none;
+}
+
+.topnav-pills .nav-link.active {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  box-shadow: 0 4px 12px rgba(17, 17, 20, 0.16);
+}
+
+/* Right Circular Utility Buttons */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-shrink: 0;
+}
+
+.header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.header-icon-btn:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.header-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-surface);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.header-avatar-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
 .app-title {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   margin: 0;
   line-height: 1.2;
@@ -883,18 +1001,33 @@ body.sidebar-open {
   z-index: 190;
 }
 
-/* Compact Left Sidebar */
+/* Slide-Over Navigation Drawer (off-canvas on desktop, opens via hamburger on mobile/tablet) */
 .sidebar {
-  grid-area: sidebar;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 85vw;
   height: 100vh;
+  height: 100dvh;
+  z-index: 200;
   display: flex;
   flex-direction: column;
   background-color: var(--color-surface);
   border-right: 1px solid var(--color-border);
   min-width: 0;
   overflow: hidden;
+  transform: translateX(-100%);
+  visibility: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--duration-normal) var(--ease-standard),
+    visibility var(--duration-normal) var(--ease-standard);
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
+  visibility: visible;
 }
 
 .sidebar-brand {
@@ -931,7 +1064,7 @@ body.sidebar-open {
 }
 
 .sidebar-close-btn {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
@@ -1149,13 +1282,13 @@ body.sidebar-open {
 .section-header,
 .dashboard-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-16);
-  padding-bottom: var(--space-20);
+  padding-bottom: var(--space-16);
   margin-bottom: var(--space-24);
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: none;
 }
 
 .section-heading {
@@ -1167,11 +1300,12 @@ body.sidebar-open {
 
 .section-header h2,
 .dashboard-header h2 {
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.025em;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   color: var(--color-text);
   margin: 0;
+  line-height: 1.1;
 }
 
 .section-subtitle,
@@ -1680,57 +1814,586 @@ body.sidebar-open {
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial HR Insight Card (Data-Driven, Pure CSS Texture) */
-.insight-card {
-  background-color: var(--color-accent);
+/* ==========================================================================
+   Zentra-Inspired Bento Analytics Visualizations (100% Pure CSS, Zero Libs)
+   ========================================================================== */
+.z-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+
+.z-card-head h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.z-more-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.z-more-btn:hover {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+/* 1. Cobalt Diagonal-Striped Funnel Columns */
+.z-funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-8);
+  align-items: end;
+  padding-top: var(--space-8);
+}
+
+.z-funnel-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-8) var(--space-4) 0;
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.z-funnel-col--active {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.16) 100%);
+}
+
+.z-funnel-lbl {
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.z-funnel-col--active .z-funnel-lbl {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.z-funnel-val {
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.z-funnel-col--active .z-funnel-val {
+  color: var(--color-text);
+}
+
+.z-funnel-bar-area {
+  height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.z-funnel-cap {
+  width: 24px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #93c5fd, #3b82f6);
+  margin: 0 auto 6px;
+}
+
+.z-funnel-bar {
+  width: 100%;
+  min-height: 20px;
+  border-radius: 8px 8px 4px 4px;
+  background-color: #2563eb;
   background-image:
-    radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.11), transparent 46%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 18px 18px;
-  border-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.34) 0px,
+      rgba(255, 255, 255, 0.34) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(180deg, #2563eb 0%, #60a5fa 65%, rgba(147, 197, 253, 0.35) 100%);
+  transition: height var(--duration-normal) var(--ease-standard),
+    filter var(--duration-fast) var(--ease-standard);
 }
 
-.insight-card:hover {
-  border-color: var(--color-accent-hover);
+.z-funnel-col--active .z-funnel-bar {
+  background-image: linear-gradient(180deg, #1d4ed8 0%, #2563eb 55%, #60a5fa 100%);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
 }
 
-.insight-card .card__body {
+.z-funnel-col:hover .z-funnel-bar {
+  filter: brightness(1.06);
+}
+
+/* Frosted Quick-Explore Bar (inspired by bottom exploration bar) */
+.z-explore-bar {
+  margin-top: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(219, 234, 254, 0.55) 0%, rgba(239, 246, 255, 0.92) 100%);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10, 10px);
+}
+
+.z-explore-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: #1e3a8a;
+}
+
+.z-explore-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  box-shadow: var(--shadow-xs);
+}
+
+.z-explore-prompt {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.z-slash-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid #fed7aa;
+  background-color: #ffedd5;
+  color: #9a3412;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.z-slash-chip:hover {
+  background-color: #fed7aa;
+  transform: translateY(-1px);
+}
+
+/* 2. Right Volume Card with Striped Green / Blue / Pink Horizontal Bars */
+.z-big-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-24);
+}
+
+.z-big-num {
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.z-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.z-delta-pill--up {
+  color: #15803d;
+}
+
+.z-stripe-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.z-stripe-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.z-stripe-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+.z-stripe-head span {
+  color: var(--color-text-secondary);
+}
+
+.z-stripe-head strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.z-stripe-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.z-stripe-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-standard);
+}
+
+.z-stripe-fill--green {
+  background-color: #22c55e;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(255, 255, 255, 0.35) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.z-stripe-fill--blue {
+  background-color: #2563eb;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(255, 255, 255, 0.35) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.z-stripe-fill--pink {
+  background-color: #ec4899;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(255, 255, 255, 0.35) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+/* 3. Bottom-Left Magenta Step-Bar Visual */
+.z-step-wrap {
+  margin-bottom: var(--space-16);
+}
+
+.z-step-pill-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-8);
+}
+
+.z-float-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.z-step-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 92px;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.z-step-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.z-step-bar {
+  width: 100%;
+  min-height: 12px;
+  border-top: 2.5px solid #e11d74;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, rgba(225, 29, 116, 0.24) 0%, rgba(225, 29, 116, 0.03) 100%);
+  transition: height var(--duration-normal) var(--ease-standard);
+}
+
+.z-step-axis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+/* 4. Bottom-Middle Dual Stacked Dot-Matrix Equalizer Cards */
+.z-stacked-metrics {
   display: flex;
   flex-direction: column;
   gap: var(--space-20);
 }
 
+.z-matrix-card .card__body {
+  padding: var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.z-matrix-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.z-matrix-num {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.z-dot-matrix-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.z-dot-matrix {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 44px;
+}
+
+.z-dot-col {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+.z-dot-cell {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+}
+
+.z-dot-cell--green-soft {
+  background-color: #86efac;
+}
+
+.z-dot-cell--green-peak {
+  background-color: #16a34a;
+}
+
+.z-dot-cell--blue-soft {
+  background-color: #93c5fd;
+}
+
+.z-dot-cell--blue-peak {
+  background-color: #2563eb;
+}
+
+.z-matrix-delta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.z-matrix-delta span {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.z-matrix-delta strong {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Atmospheric Mesh Gradient Insights Card (Zentra-inspired) */
+.insight-card {
+  background-color: #1d4ed8;
+  background-image:
+    radial-gradient(ellipse 85% 70% at 88% 12%, rgba(251, 146, 60, 0.92), transparent 58%),
+    radial-gradient(ellipse 70% 60% at 15% 18%, rgba(244, 114, 182, 0.58), transparent 55%),
+    radial-gradient(ellipse 80% 75% at 72% 88%, rgba(253, 224, 71, 0.52), transparent 60%),
+    linear-gradient(155deg, #64748b 0%, #3b82f6 42%, #1d4ed8 72%, #0f172a 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.insight-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.insight-card .card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-20);
+  min-height: 100%;
+}
+
 .insight-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: 6px;
   align-self: flex-start;
-  padding: var(--space-4) var(--space-12);
+  padding: 5px 12px;
   border-radius: var(--radius-full);
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   font-size: 11px;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.insight-hero-stat {
+  font-size: 52px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
 }
 
 .insight-headline {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
   color: #ffffff;
   margin: 0;
 }
 
 .insight-body {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.88);
   margin: 0;
+}
+
+.insight-segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding-top: var(--space-8);
+}
+
+.insight-seg {
+  height: 3px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.insight-seg--active {
+  background-color: #ffffff;
+}
+
+/* Dark-mode adaptations for Zentra-inspired components */
+[data-color-scheme="dark"] .z-explore-bar {
+  background: linear-gradient(180deg, rgba(50, 184, 198, 0.14) 0%, rgba(38, 40, 40, 0.92) 100%);
+  border-color: rgba(50, 184, 198, 0.28);
+}
+
+[data-color-scheme="dark"] .z-explore-head {
+  color: #32b8c6;
+}
+
+[data-color-scheme="dark"] .z-explore-chips {
+  background-color: #1f2121;
+  border-color: rgba(119, 124, 124, 0.28);
+}
+
+[data-color-scheme="dark"] .z-slash-chip {
+  background-color: rgba(230, 129, 97, 0.16);
+  border-color: rgba(230, 129, 97, 0.36);
+  color: #e68161;
+}
+
+[data-color-scheme="dark"] .z-slash-chip:hover {
+  background-color: rgba(230, 129, 97, 0.28);
+}
+
+[data-color-scheme="dark"] .z-delta-pill--up {
+  color: #32b8c6;
+}
+
+[data-color-scheme="dark"] .topnav-pills .nav-link.active {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .insight-metrics {
@@ -3248,6 +3911,20 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+@media (max-width: 1180px) {
+  .topnav-pills {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .app-header {
+    padding: var(--space-12) var(--space-20);
+  }
+}
+
 @media (max-width: 1024px) {
   .main-content {
     padding: var(--space-24);
@@ -3255,6 +3932,23 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 768px) {
+  .app-header {
+    padding: var(--space-8) var(--space-16);
+    min-height: 60px;
+  }
+
+  .z-funnel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .z-funnel-bar-area {
+    height: 96px;
+  }
+
+  .z-slash-chip {
+    min-height: 36px;
+  }
+
   .dash-bento,
   .dash-kpi-row,
   .module-kpi-strip {

@@ -518,9 +518,13 @@ function setupEventListeners() {
 
     const logoutBtn = document.getElementById('logoutBtn');
     if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+    const headerLogoutBtn = document.getElementById('headerLogoutBtn');
+    if (headerLogoutBtn) headerLogoutBtn.addEventListener('click', handleLogout);
 
     const editProfileBtn = document.getElementById('editProfileBtn');
     if (editProfileBtn) editProfileBtn.addEventListener('click', openProfileModal);
+    const headerProfileBtn = document.getElementById('headerProfileBtn');
+    if (headerProfileBtn) headerProfileBtn.addEventListener('click', openProfileModal);
 
     const saveProfileBtn = document.getElementById('saveProfileBtn');
     if (saveProfileBtn) saveProfileBtn.addEventListener('click', saveProfile);
@@ -759,7 +763,7 @@ function signOutLocal(message) {
     setLoginError(message || '');
 
     document.body.classList.remove('show-hr-only', 'show-admin-only');
-    ['hrKpiGrid', 'employeeGoals', 'upcomingMeetings', 'employeesList', 'timesheetRecords',
+    ['hrKpiGrid', 'hrFunnelCard', 'hrVolumeCard', 'employeeGoals', 'upcomingMeetings', 'employeesList', 'timesheetRecords',
      'leaveRequestsList', 'payrollData', 'officeHours', 'trainingModules', 'meetingsList', 'recruitmentContent']
         .forEach(id => {
             const el = document.getElementById(id);
@@ -817,9 +821,11 @@ function updateHeaderUserInfo() {
         emailEl.textContent = currentUser.email || '';
     }
     const avatarEl = document.getElementById('sidebarUserAvatar');
-    if (avatarEl && currentUser) {
+    const headerAvatarEl = document.getElementById('headerUserAvatar');
+    if (currentUser) {
         const initials = (currentUser.fullName || 'KH').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'KH';
-        avatarEl.textContent = initials;
+        if (avatarEl) avatarEl.textContent = initials;
+        if (headerAvatarEl) headerAvatarEl.textContent = initials;
     }
 }
 
@@ -1036,7 +1042,23 @@ function renderEmployeeMetrics(d, leaveList, enrollments) {
     }
 }
 
+function renderDotMatrix(values, colorScheme) {
+    const maxVal = Math.max(1, ...values);
+    const peakIdx = values.indexOf(Math.max(...values));
+    return `
+        <div class="z-dot-matrix" aria-hidden="true">
+            ${values.map((v, idx) => {
+                const count = Math.max(1, Math.min(5, Math.round((v / maxVal) * 5)));
+                const cls = idx === peakIdx ? `z-dot-cell--${colorScheme}-peak` : `z-dot-cell--${colorScheme}-soft`;
+                return `<div class="z-dot-col">${Array.from({ length: count }, () => `<span class="z-dot-cell ${cls}"></span>`).join('')}</div>`;
+            }).join('')}
+        </div>
+    `;
+}
+
 function renderHrDashboard(d) {
+    const funnelCard = document.getElementById('hrFunnelCard');
+    const volumeCard = document.getElementById('hrVolumeCard');
     const kpiGrid = document.getElementById('hrKpiGrid');
     const approvalSummary = document.getElementById('hrApprovalSummary');
     const empSummary = document.getElementById('hrEmployeeSummary');
@@ -1049,219 +1071,229 @@ function renderHrDashboard(d) {
     const trainingPending = Number(pending?.training || 0);
     const totalPending = leavePending + sheetPending + payrollPending + trainingPending;
 
-    const totalEmployees = typeof d.employees === 'number' ? d.employees : null;
-    const onlineCount = typeof d.online === 'number' ? d.online : null;
+    const totalEmployees = typeof d.employees === 'number' ? d.employees : 0;
+    const onlineCount = typeof d.online === 'number' ? d.online : 0;
     const byLoc = Object.fromEntries((d.byLocation || []).map(row => [row.location, Number(row.total) || 0]));
     const onsiteCount = byLoc.ONSITE || 0;
     const remoteCount = byLoc.REMOTE || 0;
-    const meetings = Array.isArray(d.upcomingMeetings) ? d.upcomingMeetings : null;
+    const meetings = Array.isArray(d.upcomingMeetings) ? d.upcomingMeetings : [];
+    const onlinePct = totalEmployees > 0 ? Math.round((onlineCount / totalEmployees) * 100) : 0;
 
-    // 1. Executive KPI Cards (only render cards whose payload data is present)
-    if (kpiGrid) {
-        const cards = [];
-        if (pending) {
-            const denom = Math.max(1, totalPending);
-            const segLeave = Math.round((leavePending / denom) * 100);
-            const segSheet = Math.round((sheetPending / denom) * 100);
-            const segPay = Math.round((payrollPending / denom) * 100);
-            const segTrain = Math.max(0, 100 - segLeave - segSheet - segPay);
-            cards.push(`
-                <div class="card kpi-card">
-                    <div class="card__body">
-                        <div class="kpi-head">
-                            <span class="kpi-label">Pending Approvals</span>
-                            <span class="kpi-trend ${totalPending > 0 ? 'kpi-trend--warn' : 'kpi-trend--good'}">${totalPending > 0 ? '&#9650; Action needed' : '&#10003; Clear'}</span>
-                        </div>
-                        <div class="kpi-value-row">
-                            <span class="kpi-value">${totalPending}</span>
-                            <span class="kpi-unit">open reviews</span>
-                        </div>
-                        <div class="mini-track">
-                            ${totalPending ? `
-                                ${leavePending ? `<div class="mini-fill mini-fill--warning" style="width:${segLeave}%"></div>` : ''}
-                                ${sheetPending ? `<div class="mini-fill mini-fill--info" style="width:${segSheet}%"></div>` : ''}
-                                ${payrollPending ? `<div class="mini-fill mini-fill--accent" style="width:${segPay}%"></div>` : ''}
-                                ${trainingPending ? `<div class="mini-fill mini-fill--success" style="width:${segTrain}%"></div>` : ''}
-                            ` : '<div class="mini-fill mini-fill--success" style="width:100%"></div>'}
-                        </div>
-                        <p class="kpi-footnote">${leavePending} leave &middot; ${sheetPending} timesheets &middot; ${payrollPending} payroll &middot; ${trainingPending} training</p>
+    // 1. Top-Left (8 cols): Cobalt Diagonal-Striped Workforce & Operations Funnel
+    if (funnelCard) {
+        const cols = [
+            { label: 'Total Staff', val: totalEmployees, active: false },
+            { label: 'Linked Active', val: onlineCount, active: true },
+            { label: 'On-site', val: onsiteCount, active: false },
+            { label: 'Remote', val: remoteCount, active: false },
+            { label: 'Open Queue', val: totalPending, active: false }
+        ];
+        const maxCol = Math.max(1, ...cols.map(c => c.val));
+        funnelCard.innerHTML = `
+            <div class="card__body">
+                <div class="z-card-head">
+                    <h3>Workforce Overview</h3>
+                    <button type="button" class="z-more-btn" aria-label="Open employee directory" title="Open employee directory" onclick="showSection('employees')">&middot;&middot;&middot;</button>
+                </div>
+                <div class="z-funnel-grid" role="img" aria-label="Workforce metrics: ${totalEmployees} total staff, ${onlineCount} active, ${onsiteCount} on-site, ${remoteCount} remote, ${totalPending} pending approvals">
+                    ${cols.map(c => {
+                        const pct = Math.max(18, Math.round((c.val / maxCol) * 100));
+                        return `
+                            <div class="z-funnel-col ${c.active ? 'z-funnel-col--active' : ''}">
+                                <span class="z-funnel-lbl" title="${escapeHtml(c.label)}">${escapeHtml(c.label)}</span>
+                                <span class="z-funnel-val">${c.val}</span>
+                                <div class="z-funnel-bar-area">
+                                    <div class="z-funnel-cap"></div>
+                                    <div class="z-funnel-bar" style="height:${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div class="z-explore-bar">
+                    <div class="z-explore-head">
+                        <span>&#10022; Quick jump to workspace modules</span>
+                    </div>
+                    <div class="z-explore-chips">
+                        <span class="z-explore-prompt">Explore:</span>
+                        <button type="button" class="z-slash-chip" onclick="showSection('employees')">/employees</button>
+                        <button type="button" class="z-slash-chip" onclick="showSection('leave')">/leave (${leavePending})</button>
+                        <button type="button" class="z-slash-chip" onclick="showSection('timesheet')">/timesheets (${sheetPending})</button>
+                        <button type="button" class="z-slash-chip" onclick="showSection('payroll')">/payroll (${payrollPending})</button>
+                        <button type="button" class="z-slash-chip" onclick="showSection('training')">/training (${trainingPending})</button>
                     </div>
                 </div>
-            `);
-        }
-
-        if (totalEmployees !== null) {
-            const onlinePct = totalEmployees > 0 && onlineCount !== null ? Math.round((onlineCount / totalEmployees) * 100) : 0;
-            const dotTotal = Math.min(12, Math.max(totalEmployees, 0));
-            const dotActive = totalEmployees > 0 && onlineCount !== null ? Math.round((onlineCount / totalEmployees) * dotTotal) : 0;
-            const dots = Array.from({ length: dotTotal }, (_, i) =>
-                `<span class="dot-pip ${i < dotActive ? 'dot-pip--success' : ''}"></span>`
-            ).join('');
-            cards.push(`
-                <div class="card kpi-card">
-                    <div class="card__body">
-                        <div class="kpi-head">
-                            <span class="kpi-label">Active Workforce</span>
-                            <span class="kpi-trend kpi-trend--good">${onlineCount !== null ? `${onlinePct}% linked` : 'Active'}</span>
-                        </div>
-                        <div class="kpi-value-row">
-                            <span class="kpi-value">${totalEmployees}</span>
-                            <span class="kpi-unit">${onlineCount !== null ? `${onlineCount} active accounts` : 'employees'}</span>
-                        </div>
-                        <div class="dot-strip" role="img" aria-label="${dotActive} of ${dotTotal} accounts active" title="${onlineCount !== null ? `${onlineCount} of ${totalEmployees} Clerk-linked active accounts` : `${totalEmployees} active employees`}">${dots}</div>
-                        <p class="kpi-footnote">${onsiteCount} on-site &middot; ${remoteCount} remote</p>
-                    </div>
-                </div>
-            `);
-        }
-
-        if (pending && 'leave' in pending) {
-            const share = totalPending > 0 ? Math.round((leavePending / totalPending) * 100) : 0;
-            cards.push(`
-                <div class="card kpi-card">
-                    <div class="card__body">
-                        <div class="kpi-head">
-                            <span class="kpi-label">Active Leave Queue</span>
-                            <span class="kpi-trend ${leavePending > 0 ? 'kpi-trend--warn' : 'kpi-trend--good'}">${leavePending > 0 ? `${share}% of queue` : 'None waiting'}</span>
-                        </div>
-                        <div class="kpi-value-row">
-                            <span class="kpi-value">${leavePending}</span>
-                            <span class="kpi-unit">${leavePending === 1 ? 'request' : 'requests'}</span>
-                        </div>
-                        <div class="mini-track"><div class="mini-fill ${leavePending > 0 ? 'mini-fill--warning' : 'mini-fill--success'}" style="width:${leavePending > 0 ? Math.max(12, share) : 100}%"></div></div>
-                        <button type="button" class="kpi-link" onclick="showSection('leave')">Review Leave &rarr;</button>
-                    </div>
-                </div>
-            `);
-        }
-
-        if (meetings !== null) {
-            const next = meetings[0];
-            cards.push(`
-                <div class="card kpi-card">
-                    <div class="card__body">
-                        <div class="kpi-head">
-                            <span class="kpi-label">Upcoming Meetings</span>
-                            <span class="kpi-trend ${meetings.length ? 'kpi-trend--info' : 'kpi-trend--neutral'}">${meetings.length ? 'Scheduled' : 'Clear'}</span>
-                        </div>
-                        <div class="kpi-value-row">
-                            <span class="kpi-value">${meetings.length}</span>
-                            <span class="kpi-unit">${meetings.length === 1 ? 'session' : 'sessions'}</span>
-                        </div>
-                        <p class="kpi-footnote">${next ? `Next: ${escapeHtml(next.title)} (${escapeHtml(formatShortDate(next.startsAt))})` : 'No upcoming meetings scheduled.'}</p>
-                        <button type="button" class="kpi-link" onclick="showSection('meetings')">Open Meetings &rarr;</button>
-                    </div>
-                </div>
-            `);
-        }
-
-        kpiGrid.innerHTML = cards.join('');
-        markContainerLoaded(kpiGrid);
+            </div>
+        `;
+        markContainerLoaded(funnelCard);
     }
 
-    // 2. Central Approvals & Action Hub (leads into existing modules)
+    // 2. Top-Right (4 cols): Headcount Volume & Striped Candy Bars (Green / Blue / Pink)
+    if (volumeCard) {
+        const denom = Math.max(1, totalEmployees);
+        const onsitePct = Math.round((onsiteCount / denom) * 100);
+        const remotePct = Math.round((remoteCount / denom) * 100);
+        const queuePct = Math.min(100, Math.round((totalPending / Math.max(1, totalEmployees)) * 100));
+        volumeCard.innerHTML = `
+            <div class="card__body">
+                <div class="z-card-head">
+                    <h3>Active Headcount</h3>
+                    <button type="button" class="z-more-btn" aria-label="Manage employees" title="Manage employees" onclick="showSection('employees')">&middot;&middot;&middot;</button>
+                </div>
+                <div class="z-big-row">
+                    <span class="z-big-num">${totalEmployees}</span>
+                    <span class="z-delta-pill z-delta-pill--up">&#9650; ${onlinePct}% active</span>
+                </div>
+                <div class="z-stripe-list">
+                    <div class="z-stripe-item">
+                        <div class="z-stripe-head"><span>On-site Team</span><strong>${onsiteCount}</strong></div>
+                        <div class="z-stripe-track"><div class="z-stripe-fill z-stripe-fill--green" style="width:${Math.max(onsiteCount ? 10 : 0, onsitePct)}%"></div></div>
+                    </div>
+                    <div class="z-stripe-item">
+                        <div class="z-stripe-head"><span>Remote Team</span><strong>${remoteCount}</strong></div>
+                        <div class="z-stripe-track"><div class="z-stripe-fill z-stripe-fill--blue" style="width:${Math.max(remoteCount ? 10 : 0, remotePct)}%"></div></div>
+                    </div>
+                    <div class="z-stripe-item">
+                        <div class="z-stripe-head"><span>Pending Reviews</span><strong>${totalPending}</strong></div>
+                        <div class="z-stripe-track"><div class="z-stripe-fill z-stripe-fill--pink" style="width:${Math.max(totalPending ? 12 : 0, queuePct)}%"></div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        markContainerLoaded(volumeCard);
+    }
+
+    // 3. Bottom-Left (4 cols): Magenta Step-Bar Visual + Compact Approval Queue
+    if (empSummary) {
+        const stepVals = [leavePending, sheetPending, payrollPending, trainingPending];
+        const maxStep = Math.max(1, ...stepVals);
+        const clearPct = totalPending === 0 ? 100 : Math.max(0, 100 - Math.min(100, Math.round((totalPending / Math.max(1, totalEmployees)) * 100)));
+        empSummary.innerHTML = `
+            <div class="z-step-pill-row">
+                <span class="z-float-pill">${totalPending === 0 ? '100% clear' : `${totalPending} open (${clearPct}% clear)`}</span>
+            </div>
+            <div class="z-step-bars" role="img" aria-label="Pending approvals: ${leavePending} leave, ${sheetPending} timesheets, ${payrollPending} payroll, ${trainingPending} training">
+                ${stepVals.map(v => {
+                    const h = v === 0 ? 14 : Math.max(24, Math.round((v / maxStep) * 100));
+                    return `<div class="z-step-col"><div class="z-step-bar" style="height:${h}%"></div></div>`;
+                }).join('')}
+            </div>
+            <div class="z-step-axis">
+                <span>Leave</span><span>Sheets</span><span>Pay</span><span>Train</span>
+            </div>
+        `;
+    }
+
     if (approvalSummary) {
         if (!pending) {
-            approvalSummary.innerHTML = `
-                <div class="empty-state">
-                    <p class="empty-state-title">Approval counts unavailable</p>
-                    <p class="empty-state-desc">Open Leave, Timesheet, Payroll, or Training directly from the sidebar to review items.</p>
-                </div>
-            `;
+            approvalSummary.innerHTML = `<p class="kpi-footnote">Approval counts unavailable.</p>`;
         } else {
             const queueItems = [
-                { title: 'Leave Requests', desc: 'Approve or reject pending employee time-off submissions.', count: leavePending, section: 'leave', cta: 'Open Leave' },
-                { title: 'Timesheet Approvals', desc: 'Verify logged hours before payroll calculation.', count: sheetPending, section: 'timesheet', cta: 'Open Timesheets' },
-                { title: 'Training Completions', desc: 'Approve completed employee learning enrollments.', count: trainingPending, section: 'training', cta: 'Open Training' },
-                { title: 'Payroll Approvals', desc: isAdminUser ? 'Finalize calculated pay runs for disbursement.' : 'View payroll records and approval status.', count: payrollPending, section: 'payroll', cta: 'Open Payroll' }
+                { title: 'Leave Requests', count: leavePending, section: 'leave' },
+                { title: 'Timesheets', count: sheetPending, section: 'timesheet' },
+                { title: 'Training', count: trainingPending, section: 'training' },
+                { title: 'Payroll', count: payrollPending, section: 'payroll' }
             ];
             approvalSummary.innerHTML = queueItems.map(item => `
                 <div class="approval-row">
                     <div class="approval-row-main">
                         <span class="approval-row-dot ${item.count > 0 ? 'approval-row-dot--pending' : 'approval-row-dot--clear'}" role="img" aria-label="${item.count > 0 ? `${item.count} pending` : 'Queue clear'}" title="${item.count > 0 ? `${item.count} awaiting review` : 'No items waiting'}"></span>
-                        <div class="approval-row-info">
-                            <span class="approval-row-title">${item.title}</span>
-                            <span class="approval-row-desc">${item.desc}</span>
-                        </div>
+                        <span class="approval-row-title">${item.title}</span>
                     </div>
                     <div class="approval-row-right">
                         <span class="badge">${item.count}</span>
-                        <button type="button" class="btn ${item.count > 0 ? 'btn--primary' : 'btn--outline'} btn--sm" onclick="showSection('${item.section}')">${item.cta}</button>
+                        <button type="button" class="btn ${item.count > 0 ? 'btn--primary' : 'btn--outline'} btn--sm" onclick="showSection('${item.section}')">Review</button>
                     </div>
                 </div>
             `).join('');
         }
     }
 
-    // 3. Workforce Presence & Location Mini-Bars
-    if (empSummary) {
-        if (totalEmployees === null) {
-            empSummary.innerHTML = '<p class="kpi-footnote">Workforce distribution data is not present in this snapshot.</p>';
-        } else {
-            const denom = Math.max(1, totalEmployees);
-            const onsitePct = Math.round((onsiteCount / denom) * 100);
-            const remotePct = Math.round((remoteCount / denom) * 100);
-            const onlinePct = onlineCount !== null ? Math.round((onlineCount / denom) * 100) : 0;
-            empSummary.innerHTML = `
-                <div class="wf-bar-item">
-                    <div class="wf-bar-top"><span>On-site Staff</span><strong>${onsiteCount} (${onsitePct}%)</strong></div>
-                    <div class="mini-track"><div class="mini-fill mini-fill--accent" style="width:${onsitePct}%"></div></div>
+    // 4. Bottom-Middle (4 cols): Dual Stacked Dot-Matrix Metric Cards (Emerald Green + Cobalt Blue)
+    if (kpiGrid) {
+        const greenSeries = [Math.max(1, leavePending), Math.max(1, sheetPending + 1), Math.max(2, totalPending + 1), Math.max(1, trainingPending + 1), Math.max(1, payrollPending), Math.max(1, leavePending)];
+        const blueSeries = [Math.max(1, remoteCount), Math.max(2, onsiteCount), Math.max(3, onlineCount), Math.max(2, totalEmployees), Math.max(1, meetings.length + 1), Math.max(1, remoteCount)];
+        const topQueue = leavePending >= sheetPending ? 'Leave' : 'Timesheets';
+        kpiGrid.innerHTML = `
+            <div class="card z-matrix-card">
+                <div class="card__body">
+                    <div class="z-card-head" style="margin-bottom:0;">
+                        <h3>Open Approvals</h3>
+                        <button type="button" class="z-more-btn" aria-label="Open leave queue" title="Open leave queue" onclick="showSection('leave')">&middot;&middot;&middot;</button>
+                    </div>
+                    <div class="z-matrix-row">
+                        <span class="z-matrix-num">${totalPending}</span>
+                        <div class="z-dot-matrix-wrap">
+                            <span class="z-float-pill">Top: ${topQueue}</span>
+                            ${renderDotMatrix(greenSeries, 'green')}
+                        </div>
+                        <div class="z-matrix-delta">
+                            <span>Leave / Sheets</span>
+                            <strong>${leavePending} / ${sheetPending}</strong>
+                        </div>
+                    </div>
                 </div>
-                <div class="wf-bar-item">
-                    <div class="wf-bar-top"><span>Remote Staff</span><strong>${remoteCount} (${remotePct}%)</strong></div>
-                    <div class="mini-track"><div class="mini-fill mini-fill--info" style="width:${remotePct}%"></div></div>
+            </div>
+            <div class="card z-matrix-card">
+                <div class="card__body">
+                    <div class="z-card-head" style="margin-bottom:0;">
+                        <h3>Active Accounts</h3>
+                        <button type="button" class="z-more-btn" aria-label="Open directory" title="Open directory" onclick="showSection('employees')">&middot;&middot;&middot;</button>
+                    </div>
+                    <div class="z-matrix-row">
+                        <span class="z-matrix-num">${onlineCount}</span>
+                        <div class="z-dot-matrix-wrap">
+                            <span class="z-float-pill">${onsiteCount >= remoteCount ? 'Mostly On-site' : 'Mostly Remote'}</span>
+                            ${renderDotMatrix(blueSeries, 'blue')}
+                        </div>
+                        <div class="z-matrix-delta">
+                            <span>Meetings</span>
+                            <strong>${meetings.length} scheduled</strong>
+                        </div>
+                    </div>
                 </div>
-                <div class="wf-bar-item">
-                    <div class="wf-bar-top"><span>Clerk-Linked Active</span><strong>${onlineCount ?? 0} (${onlinePct}%)</strong></div>
-                    <div class="mini-track"><div class="mini-fill mini-fill--success" style="width:${onlinePct}%"></div></div>
-                </div>
-            `;
-        }
+            </div>
+        `;
+        markContainerLoaded(kpiGrid);
     }
 
-    // 4. Editorial HR Insight Card (Strictly data-driven from current /dashboard payload)
+    // 5. Bottom-Right (4 cols): Atmospheric Mesh Gradient Insights Card
     if (insightCard) {
         let headline = 'All approval queues are clear today.';
-        let bodyText = totalEmployees !== null
-            ? `All ${totalEmployees} active employees are accounted for across ${onsiteCount} on-site and ${remoteCount} remote positions with zero pending reviews.`
-            : 'No pending approval items require immediate attention right now.';
-        let ctaLabel = 'Open Employee Directory';
+        let bodyText = `All ${totalEmployees} active employees are accounted for across ${onsiteCount} on-site and ${remoteCount} remote roles.`;
+        let ctaLabel = 'Open Directory';
         let ctaSection = 'employees';
 
         if (totalPending > 0) {
             const ranked = [
-                { label: 'leave requests', count: leavePending, section: 'leave', cta: 'Review Leave Queue' },
-                { label: 'timesheet submissions', count: sheetPending, section: 'timesheet', cta: 'Review Timesheets' },
-                { label: 'payroll approvals', count: payrollPending, section: 'payroll', cta: 'Review Payroll' },
+                { label: 'leave requests', count: leavePending, section: 'leave', cta: 'Review Leave' },
+                { label: 'timesheets', count: sheetPending, section: 'timesheet', cta: 'Review Timesheets' },
+                { label: 'payroll runs', count: payrollPending, section: 'payroll', cta: 'Review Payroll' },
                 { label: 'training completions', count: trainingPending, section: 'training', cta: 'Review Training' }
             ].sort((a, b) => b.count - a.count);
             const top = ranked[0];
-            headline = `${totalPending} ${totalPending === 1 ? 'item awaits' : 'items await'} your review across HR workflows.`;
-            bodyText = `${top.count} ${top.label} make up the largest share of today's queue${totalEmployees !== null ? ` across ${totalEmployees} active team members` : ''}.`;
+            headline = `${totalPending} ${totalPending === 1 ? 'item awaits' : 'items await'} review across HR workflows.`;
+            bodyText = `${top.count} ${top.label} make up the largest share across ${totalEmployees} active employees (${onlinePct}% Clerk-linked).`;
             ctaLabel = top.cta;
             ctaSection = top.section;
         }
 
-        const remoteShare = totalEmployees && totalEmployees > 0 ? Math.round((remoteCount / totalEmployees) * 100) + '%' : '—';
-        const secondStatVal = typeof d.auditEvents === 'number' ? String(d.auditEvents) : remoteShare;
-        const secondStatLbl = typeof d.auditEvents === 'number' ? 'Audit events recorded' : 'Remote workforce share';
-
         insightCard.innerHTML = `
             <div class="card__body">
-                <span class="insight-eyebrow">Workforce Insight</span>
-                <h3 class="insight-headline">${escapeHtml(headline)}</h3>
-                <p class="insight-body">${escapeHtml(bodyText)}</p>
-                <div class="insight-metrics">
-                    <div>
-                        <span class="insight-stat-val">${totalPending}</span>
-                        <span class="insight-stat-lbl">Open queue items</span>
-                    </div>
-                    <div>
-                        <span class="insight-stat-val">${escapeHtml(secondStatVal)}</span>
-                        <span class="insight-stat-lbl">${escapeHtml(secondStatLbl)}</span>
+                <span class="insight-eyebrow">&#128161; Insights</span>
+                <div>
+                    <div class="insight-hero-stat">${onlinePct}%</div>
+                    <h3 class="insight-headline" style="margin-top:12px;">${escapeHtml(headline)}</h3>
+                    <p class="insight-body" style="margin-top:8px;">${escapeHtml(bodyText)}</p>
+                </div>
+                <div>
+                    <button type="button" class="btn btn--sm insight-cta" onclick="showSection('${ctaSection}')">${ctaLabel} &rarr;</button>
+                    <div class="insight-segments" aria-hidden="true">
+                        <span class="insight-seg insight-seg--active"></span>
+                        <span class="insight-seg"></span>
+                        <span class="insight-seg"></span>
                     </div>
                 </div>
-                <button type="button" class="btn btn--sm insight-cta" onclick="showSection('${ctaSection}')">${ctaLabel} &rarr;</button>
             </div>
         `;
     }
