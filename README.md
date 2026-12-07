@@ -9,7 +9,7 @@ System design diagrams live in `design/` ([class diagram](design/HRM_Class_Diagr
 - **Authentication (100% Clerk)** — Public self-sign-up is disabled (`sign_up_mode: restricted`). Employees sign in using company-issued email and password credentials provisioned by HR. No local passwords or session tokens are stored in the database.
 - **Database (Supabase PostgreSQL)** — 21 normalized `public.hr_*` tables (`supabase/schema.sql`) with Row Level Security enabled and `anon`/`authenticated` Data API access revoked. Every employee account in `hr_user` links directly to Clerk via `clerk_user_id`.
 - **API** — Served via the Supabase Edge Function (`api`) for GitHub Pages and mirrored by the Spring Boot 2.7.18 service (`src/main/java/com/kanishk/hrm/`). Both verify Clerk RS256 JWTs against Clerk's JWKS endpoint and sync HR account operations (create user, reset password, update email/role, deactivate/ban, session revocation) directly to the Clerk Backend API.
-- **Frontend** — Static single-page app (`src/main/resources/static/hrm/`) using `@clerk/clerk-js@6` headless email/password sign-in.
+- **Frontend** — Static single-page app (`frontend/`) using `@clerk/clerk-js@6` headless email/password sign-in. Packaged automatically into `static/hrm/` by Maven (`pom.xml`) and served directly by GitHub Pages.
 
 ## Implemented Modules
 
@@ -27,27 +27,38 @@ System design diagrams live in `design/` ([class diagram](design/HRM_Class_Diagr
 ## Folder Structure
 
 ```text
-Backend/
-├── design/                     # StarUML model and exported diagrams
-├── integration/
-│   ├── API.md                  # API contract for frontend integration
-│   └── hrm-client.mjs          # Fetch helper using Clerk Bearer tokens
-├── supabase/
-│   ├── schema.sql              # Full 21-table PostgreSQL schema + RLS hardening
-│   └── migrate_existing.sql    # Non-destructive upgrade script
+Kanishk-HRM/
+├── frontend/                   # Production web UI (single source of truth)
+│   ├── index.html
+│   ├── style.css
+│   ├── app.js
+│   └── config.js
 ├── src/
 │   ├── main/java/com/kanishk/hrm/
 │   ├── main/resources/
 │   │   ├── application.yml
 │   │   ├── application-prod.yml
-│   │   ├── schema.sql
-│   │   └── static/hrm/         # Production web UI served on GitHub Pages
+│   │   └── schema.sql
 │   ├── test/                   # JUnit 5 workflow & schema tests (signed RS256 JWTs)
 │   └── postgres-test/          # Embedded PostgreSQL tests
+├── supabase/
+│   ├── schema.sql              # Full 21-table PostgreSQL schema + RLS hardening
+│   └── migrate_existing.sql    # Non-destructive upgrade script
+├── integration/
+│   ├── API.md                  # API contract for frontend integration
+│   └── hrm-client.mjs          # Fetch helper using Clerk Bearer tokens
+├── design/                     # StarUML model and exported diagrams
+├── .github/workflows/          # GitHub Pages workflow
+├── index.html                  # GitHub Pages entry redirect -> ./frontend/index.html
 ├── .env.example
 ├── render.yaml
-└── pom.xml
+└── pom.xml                     # Packages frontend/ -> static/hrm/ automatically
 ```
+
+## Branches
+
+- **`main`** — Production branch deployed to GitHub Pages (`frontend/` holds the original UI).
+- **`new-ui`** — Redesigned Kanishk HRM Analytics UI in `frontend/` (isolated branch for review/testing without modifying `main`).
 
 ## Running the Spring Boot Backend
 
@@ -90,6 +101,6 @@ java -jar target\hrm-backend-0.0.1-SNAPSHOT.jar
 
 ## Deployment
 
-- **GitHub Pages** serves `src/main/resources/static/hrm/` via `.github/workflows/deploy-pages.yml` and connects to the live Supabase Edge Function (`api`) configured in `config.js`.
+- **GitHub Pages** serves `frontend/` (via root `index.html` and `.github/workflows/deploy-pages.yml`) and connects to the live Supabase Edge Function (`api`) configured in `frontend/config.js`.
 - **Supabase Edge Function Secrets**: Add `CLERK_SECRET_KEY` in **Supabase Dashboard -> Project Settings -> Edge Functions -> Secrets** so HR account creation, password resets, email updates, and deactivation sync directly to Clerk.
 - **Render (optional Spring Boot host)**: [Dockerfile](Dockerfile) and [render.yaml](render.yaml) are ready if you want to host the Spring Boot service directly against Supabase PostgreSQL.
