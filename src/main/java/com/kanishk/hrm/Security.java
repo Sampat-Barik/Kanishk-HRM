@@ -110,11 +110,15 @@ class Security {
     }
 
     static class ClerkJwtVerifier {
+        private static final int MAX_JWT_LENGTH = 8192;
+        private static final long JWKS_REFRESH_COOLDOWN_SECONDS = 60L;
+
         private final String issuer;
         private final String audience;
         private final ObjectMapper json;
         private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         private final Map<String, PublicKey> keys = new ConcurrentHashMap<>();
+        private volatile long lastJwksRefreshEpochSec = 0L;
 
         ClerkJwtVerifier(String issuer, String audience, ObjectMapper json) {
             this.issuer = issuer;
@@ -128,8 +132,9 @@ class Security {
 
         Map<String, String> verify(String jwt) {
             try {
-                String[] parts = jwt.split("\\.");
-                if (parts.length != 3) return null;
+                if (jwt == null || jwt.isBlank() || jwt.length() > MAX_JWT_LENGTH) return null;
+                String[] parts = jwt.split("\\.", -1);
+                if (parts.length != 3 || parts[0].isBlank() || parts[1].isBlank() || parts[2].isBlank()) return null;
                 Base64.Decoder urlDecoder = Base64.getUrlDecoder();
                 JsonNode header = json.readTree(urlDecoder.decode(parts[0]));
                 JsonNode payload = json.readTree(urlDecoder.decode(parts[1]));
@@ -141,6 +146,7 @@ class Security {
                 if (payload.has("nbf") && payload.path("nbf").asLong(0) > now + 5) return null;
 
                 String kid = header.path("kid").asText("");
+                if (kid.isBlank()) return null;
                 PublicKey key = keys.get(kid);
                 if (key == null) {
                     refreshJwks();
@@ -153,8 +159,10 @@ class Security {
                 sig.update((parts[0] + "." + parts[1]).getBytes(StandardCharsets.US_ASCII));
                 if (!sig.verify(urlDecoder.decode(parts[2]))) return null;
 
+                String sub = payload.path("sub").asText("");
+                if (sub.isBlank()) return null;
                 Map<String, String> out = new HashMap<>();
-                out.put("sub", payload.path("sub").asText(""));
+                out.put("sub", sub);
                 if (payload.hasNonNull("email")) out.put("email", payload.path("email").asText(""));
                 if (payload.hasNonNull("external_id")) out.put("external_id", payload.path("external_id").asText(""));
                 return out;
@@ -176,6 +184,11 @@ class Security {
 
         private synchronized void refreshJwks() throws Exception {
             if (issuer.isBlank()) return;
+            long now = Instant.now().getEpochSecond();
+            if (now - lastJwksRefreshEpochSec < JWKS_REFRESH_COOLDOWN_SECONDS) {
+                return;
+            }
+            lastJwksRefreshEpochSec = now;
             HttpRequest req = HttpRequest.newBuilder(URI.create(issuer + "/.well-known/jwks.json"))
                     .timeout(Duration.ofSeconds(5)).GET().build();
             HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());

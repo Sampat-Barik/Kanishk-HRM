@@ -104,3 +104,12 @@ java -jar target\hrm-backend-0.0.1-SNAPSHOT.jar
 - **GitHub Pages** serves `frontend/` (via root `index.html` and `.github/workflows/deploy-pages.yml`) and connects to the live Supabase Edge Function (`api`) configured in `frontend/config.js`.
 - **Supabase Edge Function Secrets**: Add `CLERK_SECRET_KEY` in **Supabase Dashboard -> Project Settings -> Edge Functions -> Secrets** so HR account creation, password resets, email updates, and deactivation sync directly to Clerk.
 - **Render (optional Spring Boot host)**: [Dockerfile](Dockerfile) and [render.yaml](render.yaml) are ready if you want to host the Spring Boot service directly against Supabase PostgreSQL.
+
+
+## Dynamic Employee Analytics & Graphify
+
+- **Analytics Package:** `src/main/java/com/kanishk/hrm/analytics/` (`controller`, `service`, `repository`, `dto`, `mapper`, `validator`, `security`, `exception`, `utils`) provides on-demand, Clerk-authorized, Supabase-backed chart JSON endpoints under `/api/analytics/**` (see [integration/API.md](integration/API.md)).
+- **Analytics Indexes (Supabase SQL Editor):** Run [supabase/migrations/20261207_analytics_indexes.sql](supabase/migrations/20261207_analytics_indexes.sql) to add non-destructive composite indexes for analytics range queries.
+- **Graphify Codebase Graph (dev-only, never a runtime dependency):**
+  - Exclusions for `.env*`, secrets, tokens, and HR/payroll exports are configured in [.graphifyignore](.graphifyignore).
+  - Regenerate after backend changes: `graphify update .` (outputs `graphify-out/graph.html`, `graphify-out/GRAPH_REPORT.md`, and `graphify-out/graph.json`, ignored by git).

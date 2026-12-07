@@ -1,0 +1,84 @@
+# =============================================================================
+# Graphify Indexing Exclusions — Kanishk Services HRM Backend
+# Standard .gitignore syntax (precedence over .gitignore when running Graphify)
+# Prevents indexing of secrets, auth tokens, HR/payroll data, and build noise.
+# =============================================================================
+
+# 1. Environment files & confidential configuration
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+application-secret*.yml
+*confidential*
+
+# 2. Credentials, secrets, keys & certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+*secret*
+*credential*
+*password*
+
+# 3. Clerk authentication tokens & Supabase credentials
+*token*
+*jwt*
+*clerk*key*
+*supabase*key*
+*service_role*
+
+# 4. Production employee records, payroll exports & local databases
+data/
+exports/
+dumps/
+backups/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.sqlite
+*.db
+*.dump
+*employee*record*
+*employee*export*
+*payroll*export*
+*salary*export*
+
+# 5. Build artifacts & compiler output
+target/
+build/
+dist/
+out/
+.mvn/
+*.class
+*.jar
+*.war
+*.ear
+
+# 6. Temporary, log, cache & IDE files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+tmp/
+temp/
+.cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 7. Graphify self-output, Supabase local temp & agent skill docs
+graphify-out/
+.agents/
+supabase/.temp/
+*.sql.bak
