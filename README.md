@@ -55,10 +55,10 @@ Kanishk-HRM/
 └── pom.xml                     # Packages frontend/ -> static/hrm/ automatically
 ```
 
-## Branches
+## Appearance & Theme
 
-- **`main`** — Production branch deployed to GitHub Pages (`frontend/` holds the original UI).
-- **`new-ui`** — Redesigned Kanishk HRM Analytics UI in `frontend/` (isolated branch for review/testing without modifying `main`).
+- **Light Mode (default):** Kanishk HRM Analytics warm-neutral theme.
+- **Dark Mode:** Classic charcoal-and-teal dark palette, toggleable from the **Settings** tab (saved per browser in `localStorage`).
 
 ## Running the Spring Boot Backend
 

@@ -354,6 +354,46 @@ function toggleMobileSidebar(forceOpen) {
     }
 }
 
+const THEME_STORAGE_KEY = 'kanishk_hrm_theme';
+
+function applyTheme(theme, persist = false) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+        document.documentElement.setAttribute('data-color-scheme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-color-scheme');
+    }
+    if (persist) {
+        try {
+            localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+        } catch (_) {}
+    }
+    const toggleBtn = document.getElementById('darkModeToggle');
+    const stateText = document.getElementById('darkModeStateText');
+    if (toggleBtn) toggleBtn.setAttribute('aria-checked', String(isDark));
+    if (stateText) stateText.textContent = isDark ? 'On' : 'Off';
+}
+
+function initTheme() {
+    let saved = 'light';
+    try {
+        if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') saved = 'dark';
+    } catch (_) {}
+    applyTheme(saved, false);
+}
+
+function loadSettings() {
+    initTheme();
+    const nameEl = document.getElementById('settingsUserName');
+    const emailEl = document.getElementById('settingsUserEmail');
+    const roleEl = document.getElementById('settingsUserRole');
+    const deptEl = document.getElementById('settingsUserDept');
+    if (nameEl) nameEl.textContent = currentUser?.fullName || '—';
+    if (emailEl) emailEl.textContent = currentUser?.email || '—';
+    if (roleEl) roleEl.textContent = isAdminUser ? 'Admin' : (isHRUser ? 'HR' : 'Employee');
+    if (deptEl) deptEl.textContent = currentUser?.department || '—';
+}
+
 // Global Navigation Function
 window.showSection = async function (sectionName) {
     if (!isHRUser && ['employees', 'recruitment'].includes(sectionName)) return;
@@ -386,6 +426,7 @@ window.showSection = async function (sectionName) {
             case 'training': await loadTraining(); break;
             case 'meetings': await loadMeetings(); break;
             case 'recruitment': await loadRecruitment(); break;
+            case 'settings': loadSettings(); break;
         }
     } catch (err) {
         if (targetSection) {
@@ -402,6 +443,7 @@ window.showSection = async function (sectionName) {
 
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     setupEventListeners();
     clerkReadyPromise = initClerk();
     updateCurrentTime();
@@ -592,6 +634,17 @@ function setupEventListeners() {
     if (postJobBtn) postJobBtn.addEventListener('click', openPostJobModal);
     const addApplicationBtn = document.getElementById('addApplicationBtn');
     if (addApplicationBtn) addApplicationBtn.addEventListener('click', openAddApplicationModal);
+
+    // Settings & Theme Toggle
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-color-scheme') === 'dark';
+            applyTheme(isDark ? 'light' : 'dark', true);
+        });
+    }
+    const settingsEditProfileBtn = document.getElementById('settingsEditProfileBtn');
+    if (settingsEditProfileBtn) settingsEditProfileBtn.addEventListener('click', openProfileModal);
 
     // Generic action modal form submit
     const actionModalForm = document.getElementById('actionModalForm');

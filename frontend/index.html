@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Management System</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('kanishk_hrm_theme') === 'dark') {
+                    document.documentElement.setAttribute('data-color-scheme', 'dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -132,6 +141,12 @@
                             <a href="#" data-section="meetings" class="nav-link">
                                 <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
                                 <span>Meetings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-section="settings" class="nav-link">
+                                <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                <span>Settings</span>
                             </a>
                         </li>
                     </ul>
@@ -554,6 +569,70 @@
                     </div>
                 </div>
                 <div id="recruitmentContent" class="recruitment-content"></div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section">
+                <div class="section-header">
+                    <div class="section-heading">
+                        <h2>Settings</h2>
+                        <p class="section-subtitle">Customize workspace appearance and review your account preferences.</p>
+                    </div>
+                </div>
+                <div class="settings-stack">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="card-title-row">
+                                <div>
+                                    <h3>Appearance</h3>
+                                    <p class="card-subtitle">Choose between the warm light analytics theme and the classic dark charcoal-and-teal palette.</p>
+                                </div>
+                            </div>
+                            <div class="settings-row">
+                                <div class="settings-row-info">
+                                    <span id="darkModeLabel" class="settings-row-title">Dark Mode</span>
+                                    <p class="settings-row-desc">Enable the classic dark charcoal and teal theme across all screens. Saved automatically in this browser.</p>
+                                </div>
+                                <button type="button" id="darkModeToggle" class="theme-switch" role="switch" aria-checked="false" aria-labelledby="darkModeLabel">
+                                    <span class="theme-switch-track" aria-hidden="true">
+                                        <span class="theme-switch-thumb"></span>
+                                    </span>
+                                    <span id="darkModeStateText" class="theme-switch-label">Off</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="card-title-row">
+                                <div>
+                                    <h3>Account Overview</h3>
+                                    <p class="card-subtitle">Signed-in Clerk identity and workspace role.</p>
+                                </div>
+                                <button type="button" id="settingsEditProfileBtn" class="btn btn--outline btn--sm">Edit Profile</button>
+                            </div>
+                            <div class="settings-account-grid">
+                                <div class="settings-meta-tile">
+                                    <span class="label">Full Name</span>
+                                    <span id="settingsUserName" class="value">&mdash;</span>
+                                </div>
+                                <div class="settings-meta-tile">
+                                    <span class="label">Company Email</span>
+                                    <span id="settingsUserEmail" class="value">&mdash;</span>
+                                </div>
+                                <div class="settings-meta-tile">
+                                    <span class="label">Role</span>
+                                    <span id="settingsUserRole" class="value">&mdash;</span>
+                                </div>
+                                <div class="settings-meta-tile">
+                                    <span class="label">Department</span>
+                                    <span id="settingsUserDept" class="value">&mdash;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
     </div>
