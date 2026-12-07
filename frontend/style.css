@@ -5746,6 +5746,7 @@ kbd {
   font-size: 13.5px;
   font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .chart-state-desc {
@@ -5754,6 +5755,7 @@ kbd {
   font-size: 12px;
   line-height: 1.45;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .chart-skeleton-bars {

@@ -291,8 +291,8 @@
             state.compareMode === 'previous'
                 ? analyticsFetch(`/analytics/organization/overview?${prevQs}`, { signal })
                 : Promise.resolve(null),
-            analyticsFetch('/employees', { signal }),
-            analyticsFetch('/departments', { signal })
+            apiRequest('/employees'),
+            apiRequest('/departments')
         ]);
 
         if (signal.aborted) return;
@@ -1077,7 +1077,7 @@
 
         // Populate switcher if empty
         if (!state.employees.length) {
-            try { state.employees = await analyticsFetch('/employees'); } catch (_) {}
+            try { state.employees = await apiRequest('/employees'); } catch (_) {}
         }
         const select = document.getElementById('empDrawerSelect');
         if (select) {
