@@ -20,6 +20,27 @@ let currentTrainingEnrollment = null;
 let currentTrainingModule = null;
 let lastTimesheetReport = null;
 let actionModalHandler = null;
+let lastFocusedBeforeModal = null;
+
+function getFocusableElements(container) {
+    if (!container) return [];
+    return Array.from(container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => !el.classList.contains('hidden') && el.offsetParent !== null);
+}
+
+function openModalElement(modal) {
+    if (!modal) return;
+    if (document.activeElement && !modal.contains(document.activeElement)) {
+        lastFocusedBeforeModal = document.activeElement;
+    }
+    modal.classList.remove('hidden');
+    const focusables = getFocusableElements(modal);
+    const preferred = focusables.find(el => !el.classList.contains('modal-close')) || focusables[0];
+    if (preferred && typeof preferred.focus === 'function') {
+        preferred.focus();
+    }
+}
 
 // API Helper (always authenticates via Clerk RS256 session JWT)
 async function apiRequest(path, { method = 'GET', body } = {}) {
@@ -127,9 +148,49 @@ function formatMoney(minorUnits, currencyCode) {
 
 function statusClass(status) {
     const s = String(status || '').toUpperCase();
-    if (['APPROVED', 'PUBLISHED', 'ACTIVE', 'HIRED', 'COMPLETED'].includes(s)) return 'status--success';
-    if (['REJECTED', 'CANCELLED', 'CLOSED', 'TERMINATED', 'INACTIVE'].includes(s)) return 'status--error';
+    if (['APPROVED', 'PUBLISHED', 'ACTIVE', 'HIRED', 'COMPLETED', 'ONLINE', 'OPEN', 'CLOCKED_IN'].includes(s)) return 'status--success';
+    if (['REJECTED', 'CANCELLED', 'CLOSED', 'TERMINATED', 'INACTIVE', 'OFFLINE'].includes(s)) return 'status--error';
+    if (['IN_PROGRESS', 'INTERVIEW', 'OFFERED', 'REMOTE', 'EVENT'].includes(s)) return 'status--info';
     return 'status--warning';
+}
+
+function renderStatusPill(status, labelOverride) {
+    const cls = statusClass(status);
+    const symbol = cls === 'status--success' ? '&#10003;' : (cls === 'status--error' ? '&#10005;' : (cls === 'status--info' ? '&#9679;' : '&#9675;'));
+    const raw = labelOverride || String(status || '').replace(/_/g, ' ').toLowerCase();
+    return `<span class="status ${cls}" title="Status: ${escapeHtml(raw)}"><span class="status-symbol" aria-hidden="true">${symbol}</span>${escapeHtml(raw)}</span>`;
+}
+
+function renderSkeletonRows(container, count = 3, label = 'Loading content') {
+    if (!container || container.dataset.loaded === 'true') return;
+    container.setAttribute('aria-busy', 'true');
+    const items = Array.from({ length: count }, () => `
+        <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-line skeleton-line--full"></div>
+            <div class="skeleton-line skeleton-line--mid"></div>
+        </div>
+    `).join('');
+    container.innerHTML = `<span class="sr-only">${escapeHtml(label)}</span>${items}`;
+}
+
+function renderSkeletonKpis(container, count = 4) {
+    if (!container || container.dataset.loaded === 'true') return;
+    container.setAttribute('aria-busy', 'true');
+    const items = Array.from({ length: count }, () => `
+        <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-line skeleton-line--value"></div>
+            <div class="skeleton-line skeleton-line--full"></div>
+        </div>
+    `).join('');
+    container.innerHTML = `<span class="sr-only">Loading metrics</span>${items}`;
+}
+
+function markContainerLoaded(container) {
+    if (!container) return;
+    container.dataset.loaded = 'true';
+    container.removeAttribute('aria-busy');
 }
 
 function getPeriodRange(anchorDate) {
@@ -194,6 +255,22 @@ function openActionModal(title, fields, onSubmit) {
         label.className = 'form-label';
         label.textContent = field.label;
         label.htmlFor = 'action_field_' + field.name;
+        if (field.type === 'checkbox') {
+            const row = document.createElement('div');
+            row.className = 'form-checkbox-row';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = 'action_field_' + field.name;
+            checkbox.name = field.name;
+            checkbox.checked = Boolean(field.value);
+            if (field.required) checkbox.required = true;
+            row.appendChild(checkbox);
+            row.appendChild(label);
+            group.appendChild(row);
+            form.appendChild(group);
+            continue;
+        }
+
         group.appendChild(label);
 
         let input;
@@ -213,11 +290,6 @@ function openActionModal(title, fields, onSubmit) {
             input.className = 'form-control';
             input.rows = 3;
             if (field.value != null) input.value = field.value;
-        } else if (field.type === 'checkbox') {
-            input = document.createElement('input');
-            input.type = 'checkbox';
-            input.checked = Boolean(field.value);
-            input.style.marginLeft = '8px';
         } else {
             input = document.createElement('input');
             input.type = field.type || 'text';
@@ -260,18 +332,26 @@ function openActionModal(title, fields, onSubmit) {
         }
     };
 
-    modal.classList.remove('hidden');
+    openModalElement(modal);
 }
 
 function toggleMobileSidebar(forceOpen) {
     const sidebar = document.getElementById('sidebar');
     const backdrop = document.getElementById('sidebarBackdrop');
     const btn = document.getElementById('mobileMenuBtn');
+    const closeBtn = document.getElementById('sidebarCloseBtn');
     if (!sidebar || !backdrop) return;
-    const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !sidebar.classList.contains('is-open');
+    const wasOpen = sidebar.classList.contains('is-open');
+    const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : !wasOpen;
     sidebar.classList.toggle('is-open', shouldOpen);
     backdrop.classList.toggle('hidden', !shouldOpen);
+    document.body.classList.toggle('sidebar-open', shouldOpen);
     if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+    if (shouldOpen && !wasOpen && closeBtn && typeof closeBtn.focus === 'function') {
+        closeBtn.focus();
+    } else if (!shouldOpen && wasOpen && btn && sidebar.contains(document.activeElement) && typeof btn.focus === 'function') {
+        btn.focus();
+    }
 }
 
 // Global Navigation Function
@@ -288,7 +368,10 @@ window.showSection = async function (sectionName) {
     if (targetSection) targetSection.classList.add('active');
 
     document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.toggle('active', link.dataset.section === sectionName);
+        const isCurrent = link.dataset.section === sectionName;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
     });
 
     try {
@@ -305,6 +388,14 @@ window.showSection = async function (sectionName) {
             case 'recruitment': await loadRecruitment(); break;
         }
     } catch (err) {
+        if (targetSection) {
+            targetSection.querySelectorAll('[aria-busy="true"]').forEach(el => {
+                el.removeAttribute('aria-busy');
+                if (el.dataset.loaded !== 'true') {
+                    el.innerHTML = `<div class="empty-state">${escapeHtml(err.message || 'Unable to load data right now.')}</div>`;
+                }
+            });
+        }
         setNotice(err.message);
     }
 };
@@ -512,6 +603,8 @@ function setupEventListeners() {
 
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileSidebar());
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', () => toggleMobileSidebar(false));
     const sidebarBackdrop = document.getElementById('sidebarBackdrop');
     if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => toggleMobileSidebar(false));
 
@@ -528,6 +621,22 @@ function setupEventListeners() {
         if (e.key === 'Escape') {
             closeModal();
             toggleMobileSidebar(false);
+            return;
+        }
+        if (e.key === 'Tab') {
+            const activeModal = Array.from(document.querySelectorAll('.modal')).find(m => !m.classList.contains('hidden'));
+            if (!activeModal) return;
+            const focusables = getFocusableElements(activeModal);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
 }
@@ -597,6 +706,12 @@ function signOutLocal(message) {
     setLoginError(message || '');
 
     document.body.classList.remove('show-hr-only', 'show-admin-only');
+    ['hrKpiGrid', 'employeeGoals', 'upcomingMeetings', 'employeesList', 'timesheetRecords',
+     'leaveRequestsList', 'payrollData', 'officeHours', 'trainingModules', 'meetingsList', 'recruitmentContent']
+        .forEach(id => {
+            const el = document.getElementById(id);
+            if (el) { delete el.dataset.loaded; el.removeAttribute('aria-busy'); }
+        });
     const loginScreen = document.getElementById('loginScreen');
     const appContainer = document.getElementById('appContainer');
     if (loginScreen) loginScreen.classList.remove('hidden');
@@ -644,6 +759,15 @@ function updateHeaderUserInfo() {
         const roleLabel = isAdminUser ? 'Admin' : (isHRUser ? 'HR' : 'Employee');
         userInfo.textContent = `${currentUser.fullName} (${roleLabel})`;
     }
+    const emailEl = document.getElementById('sidebarUserEmail');
+    if (emailEl && currentUser) {
+        emailEl.textContent = currentUser.email || '';
+    }
+    const avatarEl = document.getElementById('sidebarUserAvatar');
+    if (avatarEl && currentUser) {
+        const initials = (currentUser.fullName || 'KH').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'KH';
+        avatarEl.textContent = initials;
+    }
 }
 
 // Profile Management
@@ -657,7 +781,7 @@ function openProfileModal() {
     document.getElementById('profilePhone').value = currentUser.phone || '';
     document.getElementById('profileAddress').value = currentUser.address || '';
     document.getElementById('profileEmergency').value = currentUser.emergencyContact || '';
-    document.getElementById('profileModal').classList.remove('hidden');
+    openModalElement(document.getElementById('profileModal'));
 }
 
 async function saveProfile() {
@@ -683,13 +807,17 @@ async function saveProfile() {
 
 // Dashboard
 async function loadDashboard() {
+    if (isHRUser) renderSkeletonKpis(document.getElementById('hrKpiGrid'), 4);
+    else renderSkeletonRows(document.getElementById('employeeGoals'), 2, 'Loading goals');
+    renderSkeletonRows(document.getElementById('upcomingMeetings'), 2, 'Loading upcoming meetings');
+
     const d = await apiRequest('/dashboard');
     currentDashboard = d;
 
     const dateEl = document.querySelector('.current-date');
     if (dateEl) dateEl.textContent = 'Today is ' + formatDate(d.date);
 
-    // Employee Status & Clock
+    // Employee "Today" Status, Worked Hours & Clock Action
     const statusEl = document.querySelector('#employeeStatus .status');
     if (statusEl) {
         statusEl.textContent = d.myStatus.online ? 'Online' : 'Offline';
@@ -702,6 +830,22 @@ async function loadDashboard() {
     const clockStatusEl = document.getElementById('clockStatus');
     if (clockStatusEl) clockStatusEl.textContent = clockedIn ? 'Clocked In' : 'Not Clocked In';
 
+    const hoursToday = (Number(d.todaySeconds) || 0) / 3600;
+    const hoursEl = document.getElementById('empTodayHours');
+    if (hoursEl) hoursEl.textContent = hoursToday.toFixed(2) + 'h';
+    const sessionsEl = document.getElementById('empTodaySessions');
+    if (sessionsEl) sessionsEl.textContent = String((d.sessions || []).length);
+    const pctDay = Math.min(100, Math.round((hoursToday / 8) * 100));
+    const progressEl = document.getElementById('empTodayProgress');
+    if (progressEl) {
+        progressEl.style.width = pctDay + '%';
+        progressEl.classList.toggle('today-progress-fill--complete', pctDay >= 100);
+    }
+    const targetLabelEl = document.getElementById('empTodayTargetLabel');
+    if (targetLabelEl) {
+        targetLabelEl.textContent = `${pctDay}% of 8h standard day`;
+    }
+
     const clockInOutBtn = document.getElementById('clockInOutBtn');
     if (clockInOutBtn) {
         clockInOutBtn.textContent = clockedIn ? 'Clock Out' : 'Clock In';
@@ -709,62 +853,407 @@ async function loadDashboard() {
         clockInOutBtn.classList.toggle('btn--secondary', clockedIn);
     }
 
-    // HR Summary
-    if (isHRUser && d.pending) {
-        const approvalSummary = document.getElementById('hrApprovalSummary');
-        if (approvalSummary) {
-            approvalSummary.innerHTML = `
-                <p>Leave Requests: <span class="badge">${d.pending.leave || 0}</span></p>
-                <p>Payroll Approvals: <span class="badge">${d.pending.payroll || 0}</span></p>
-                <p>Training Completions: <span class="badge">${d.pending.training || 0}</span></p>
-                <p>Timesheet Approvals: <span class="badge">${d.pending.timesheets || 0}</span></p>
-            `;
-        }
-        const byLoc = Object.fromEntries((d.byLocation || []).map(row => [row.location, row.total]));
-        const empSummary = document.getElementById('hrEmployeeSummary');
-        if (empSummary) {
-            empSummary.innerHTML = `
-                <p>Total Employees: <span class="highlight">${d.employees || 0}</span></p>
-                <p>Online: <span class="status status--success">${d.online || 0}</span></p>
-                <p>On-site: <span class="highlight">${byLoc.ONSITE || 0}</span></p>
-                <p>Remote: <span class="highlight">${byLoc.REMOTE || 0}</span></p>
-            `;
-        }
+    // Employee Metric Cards (strictly from available API data; non-blocking auxiliary reads)
+    if (!isHRUser) {
+        const [leaveRes, trainRes] = await Promise.allSettled([
+            apiRequest('/leave-requests'),
+            apiRequest('/training-enrollments')
+        ]);
+        const myLeave = leaveRes.status === 'fulfilled' && Array.isArray(leaveRes.value) ? leaveRes.value : null;
+        const myEnrollments = trainRes.status === 'fulfilled' && Array.isArray(trainRes.value) ? trainRes.value : null;
+        renderEmployeeMetrics(d, myLeave, myEnrollments);
+    }
+
+    // HR / Admin Executive Dashboard (rendered strictly from /dashboard payload)
+    if (isHRUser) {
+        renderHrDashboard(d);
     }
 
     renderGoals(d.goals || []);
     renderUpcomingMeetings(d.upcomingMeetings || []);
 }
 
+function renderEmployeeMetrics(d, leaveList, enrollments) {
+    const goals = d.goals || [];
+    const goalsEl = document.getElementById('empMetricGoals');
+    if (goalsEl) {
+        const total = goals.length;
+        const avg = total ? Math.round(goals.reduce((sum, g) => sum + (Number(g.progressPercent) || 0), 0) / total) : 0;
+        const done = goals.filter(g => (Number(g.progressPercent) || 0) >= 100).length;
+        goalsEl.innerHTML = `
+            <div class="card__body">
+                <div class="kpi-head">
+                    <span class="kpi-label">Goals Progress</span>
+                    <span class="kpi-trend ${done === total && total > 0 ? 'kpi-trend--good' : 'kpi-trend--neutral'}">${total ? `${done}/${total} done` : 'No goals'}</span>
+                </div>
+                <div class="kpi-value-row">
+                    <span class="kpi-value">${total ? avg + '%' : '0%'}</span>
+                    <span class="kpi-unit">${total === 1 ? '1 active goal' : `${total} active goals`}</span>
+                </div>
+                <div class="mini-track"><div class="mini-fill mini-fill--success" style="width:${avg}%"></div></div>
+                <p class="kpi-footnote">${total ? 'Average completion across your assigned objectives.' : 'Add your first objective in My Goals below.'}</p>
+            </div>
+        `;
+    }
+
+    const leaveEl = document.getElementById('empMetricLeave');
+    if (leaveEl) {
+        if (leaveList === null) {
+            leaveEl.innerHTML = `
+                <div class="card__body">
+                    <div class="kpi-head"><span class="kpi-label">Leave Requests</span><span class="kpi-trend kpi-trend--neutral">Unavailable</span></div>
+                    <div class="kpi-value-row"><span class="kpi-value">&mdash;</span></div>
+                    <p class="kpi-footnote">Open Leave Management to view or submit requests.</p>
+                    <button type="button" class="kpi-link" onclick="showSection('leave')">Open Leave &rarr;</button>
+                </div>
+            `;
+        } else {
+            const pending = leaveList.filter(r => r.status === 'PENDING').length;
+            const approved = leaveList.filter(r => r.status === 'APPROVED').length;
+            const dots = leaveList.slice(0, 10).map(r => {
+                const cls = r.status === 'APPROVED' ? 'dot-pip--success' : (r.status === 'PENDING' ? 'dot-pip--warning' : 'dot-pip--error');
+                return `<span class="dot-pip ${cls}" title="${escapeHtml(r.status)}"></span>`;
+            }).join('');
+            leaveEl.innerHTML = `
+                <div class="card__body">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Leave Requests</span>
+                        <span class="kpi-trend ${pending > 0 ? 'kpi-trend--warn' : 'kpi-trend--good'}">${pending > 0 ? `${pending} pending` : 'Up to date'}</span>
+                    </div>
+                    <div class="kpi-value-row">
+                        <span class="kpi-value">${leaveList.length}</span>
+                        <span class="kpi-unit">${approved} approved</span>
+                    </div>
+                    <div class="dot-strip">${dots || '<span class="kpi-footnote">No requests submitted yet.</span>'}</div>
+                    <button type="button" class="kpi-link" onclick="showSection('leave')">Manage Leave &rarr;</button>
+                </div>
+            `;
+        }
+    }
+
+    const meetEl = document.getElementById('empMetricMeetings');
+    if (meetEl) {
+        const meetings = d.upcomingMeetings || [];
+        const next = meetings[0];
+        meetEl.innerHTML = `
+            <div class="card__body">
+                <div class="kpi-head">
+                    <span class="kpi-label">Upcoming Meetings</span>
+                    <span class="kpi-trend ${meetings.length ? 'kpi-trend--info' : 'kpi-trend--neutral'}">${meetings.length ? 'Scheduled' : 'Clear'}</span>
+                </div>
+                <div class="kpi-value-row">
+                    <span class="kpi-value">${meetings.length}</span>
+                    <span class="kpi-unit">${meetings.length === 1 ? 'session' : 'sessions'}</span>
+                </div>
+                <p class="kpi-footnote">${next ? `Next: ${escapeHtml(next.title)} (${escapeHtml(formatDateTime(next.startsAt))})` : 'No upcoming meetings on your calendar.'}</p>
+                <button type="button" class="kpi-link" onclick="showSection('meetings')">View Schedule &rarr;</button>
+            </div>
+        `;
+    }
+
+    const trainEl = document.getElementById('empMetricTraining');
+    if (trainEl) {
+        if (enrollments === null) {
+            trainEl.innerHTML = `
+                <div class="card__body">
+                    <div class="kpi-head"><span class="kpi-label">Training Progress</span><span class="kpi-trend kpi-trend--neutral">Unavailable</span></div>
+                    <div class="kpi-value-row"><span class="kpi-value">&mdash;</span></div>
+                    <button type="button" class="kpi-link" onclick="showSection('training')">Open Training &rarr;</button>
+                </div>
+            `;
+        } else {
+            const total = enrollments.length;
+            const completed = enrollments.filter(e => e.status === 'COMPLETED' || e.status === 'APPROVED').length;
+            const avg = total ? Math.round(enrollments.reduce((sum, e) => sum + (Number(e.completionPercent) || 0), 0) / total) : 0;
+            trainEl.innerHTML = `
+                <div class="card__body">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Training Progress</span>
+                        <span class="kpi-trend ${total && completed === total ? 'kpi-trend--good' : 'kpi-trend--info'}">${total ? `${completed}/${total} done` : 'Not enrolled'}</span>
+                    </div>
+                    <div class="kpi-value-row">
+                        <span class="kpi-value">${total ? avg + '%' : '0%'}</span>
+                        <span class="kpi-unit">${total ? 'avg completion' : 'assigned'}</span>
+                    </div>
+                    <div class="mini-track"><div class="mini-fill mini-fill--info" style="width:${avg}%"></div></div>
+                    <button type="button" class="kpi-link" onclick="showSection('training')">Continue Learning &rarr;</button>
+                </div>
+            `;
+        }
+    }
+}
+
+function renderHrDashboard(d) {
+    const kpiGrid = document.getElementById('hrKpiGrid');
+    const approvalSummary = document.getElementById('hrApprovalSummary');
+    const empSummary = document.getElementById('hrEmployeeSummary');
+    const insightCard = document.getElementById('hrInsightCard');
+
+    const pending = d.pending || null;
+    const leavePending = Number(pending?.leave || 0);
+    const sheetPending = Number(pending?.timesheets || 0);
+    const payrollPending = Number(pending?.payroll || 0);
+    const trainingPending = Number(pending?.training || 0);
+    const totalPending = leavePending + sheetPending + payrollPending + trainingPending;
+
+    const totalEmployees = typeof d.employees === 'number' ? d.employees : null;
+    const onlineCount = typeof d.online === 'number' ? d.online : null;
+    const byLoc = Object.fromEntries((d.byLocation || []).map(row => [row.location, Number(row.total) || 0]));
+    const onsiteCount = byLoc.ONSITE || 0;
+    const remoteCount = byLoc.REMOTE || 0;
+    const meetings = Array.isArray(d.upcomingMeetings) ? d.upcomingMeetings : null;
+
+    // 1. Executive KPI Cards (only render cards whose payload data is present)
+    if (kpiGrid) {
+        const cards = [];
+        if (pending) {
+            const denom = Math.max(1, totalPending);
+            const segLeave = Math.round((leavePending / denom) * 100);
+            const segSheet = Math.round((sheetPending / denom) * 100);
+            const segPay = Math.round((payrollPending / denom) * 100);
+            const segTrain = Math.max(0, 100 - segLeave - segSheet - segPay);
+            cards.push(`
+                <div class="card kpi-card">
+                    <div class="card__body">
+                        <div class="kpi-head">
+                            <span class="kpi-label">Pending Approvals</span>
+                            <span class="kpi-trend ${totalPending > 0 ? 'kpi-trend--warn' : 'kpi-trend--good'}">${totalPending > 0 ? '&#9650; Action needed' : '&#10003; Clear'}</span>
+                        </div>
+                        <div class="kpi-value-row">
+                            <span class="kpi-value">${totalPending}</span>
+                            <span class="kpi-unit">open reviews</span>
+                        </div>
+                        <div class="mini-track">
+                            ${totalPending ? `
+                                ${leavePending ? `<div class="mini-fill mini-fill--warning" style="width:${segLeave}%"></div>` : ''}
+                                ${sheetPending ? `<div class="mini-fill mini-fill--info" style="width:${segSheet}%"></div>` : ''}
+                                ${payrollPending ? `<div class="mini-fill mini-fill--accent" style="width:${segPay}%"></div>` : ''}
+                                ${trainingPending ? `<div class="mini-fill mini-fill--success" style="width:${segTrain}%"></div>` : ''}
+                            ` : '<div class="mini-fill mini-fill--success" style="width:100%"></div>'}
+                        </div>
+                        <p class="kpi-footnote">${leavePending} leave &middot; ${sheetPending} timesheets &middot; ${payrollPending} payroll &middot; ${trainingPending} training</p>
+                    </div>
+                </div>
+            `);
+        }
+
+        if (totalEmployees !== null) {
+            const onlinePct = totalEmployees > 0 && onlineCount !== null ? Math.round((onlineCount / totalEmployees) * 100) : 0;
+            const dotTotal = Math.min(12, Math.max(totalEmployees, 0));
+            const dotActive = totalEmployees > 0 && onlineCount !== null ? Math.round((onlineCount / totalEmployees) * dotTotal) : 0;
+            const dots = Array.from({ length: dotTotal }, (_, i) =>
+                `<span class="dot-pip ${i < dotActive ? 'dot-pip--success' : ''}"></span>`
+            ).join('');
+            cards.push(`
+                <div class="card kpi-card">
+                    <div class="card__body">
+                        <div class="kpi-head">
+                            <span class="kpi-label">Active Workforce</span>
+                            <span class="kpi-trend kpi-trend--good">${onlineCount !== null ? `${onlinePct}% linked` : 'Active'}</span>
+                        </div>
+                        <div class="kpi-value-row">
+                            <span class="kpi-value">${totalEmployees}</span>
+                            <span class="kpi-unit">${onlineCount !== null ? `${onlineCount} active accounts` : 'employees'}</span>
+                        </div>
+                        <div class="dot-strip" role="img" aria-label="${dotActive} of ${dotTotal} accounts active" title="${onlineCount !== null ? `${onlineCount} of ${totalEmployees} Clerk-linked active accounts` : `${totalEmployees} active employees`}">${dots}</div>
+                        <p class="kpi-footnote">${onsiteCount} on-site &middot; ${remoteCount} remote</p>
+                    </div>
+                </div>
+            `);
+        }
+
+        if (pending && 'leave' in pending) {
+            const share = totalPending > 0 ? Math.round((leavePending / totalPending) * 100) : 0;
+            cards.push(`
+                <div class="card kpi-card">
+                    <div class="card__body">
+                        <div class="kpi-head">
+                            <span class="kpi-label">Active Leave Queue</span>
+                            <span class="kpi-trend ${leavePending > 0 ? 'kpi-trend--warn' : 'kpi-trend--good'}">${leavePending > 0 ? `${share}% of queue` : 'None waiting'}</span>
+                        </div>
+                        <div class="kpi-value-row">
+                            <span class="kpi-value">${leavePending}</span>
+                            <span class="kpi-unit">${leavePending === 1 ? 'request' : 'requests'}</span>
+                        </div>
+                        <div class="mini-track"><div class="mini-fill ${leavePending > 0 ? 'mini-fill--warning' : 'mini-fill--success'}" style="width:${leavePending > 0 ? Math.max(12, share) : 100}%"></div></div>
+                        <button type="button" class="kpi-link" onclick="showSection('leave')">Review Leave &rarr;</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        if (meetings !== null) {
+            const next = meetings[0];
+            cards.push(`
+                <div class="card kpi-card">
+                    <div class="card__body">
+                        <div class="kpi-head">
+                            <span class="kpi-label">Upcoming Meetings</span>
+                            <span class="kpi-trend ${meetings.length ? 'kpi-trend--info' : 'kpi-trend--neutral'}">${meetings.length ? 'Scheduled' : 'Clear'}</span>
+                        </div>
+                        <div class="kpi-value-row">
+                            <span class="kpi-value">${meetings.length}</span>
+                            <span class="kpi-unit">${meetings.length === 1 ? 'session' : 'sessions'}</span>
+                        </div>
+                        <p class="kpi-footnote">${next ? `Next: ${escapeHtml(next.title)} (${escapeHtml(formatShortDate(next.startsAt))})` : 'No upcoming meetings scheduled.'}</p>
+                        <button type="button" class="kpi-link" onclick="showSection('meetings')">Open Meetings &rarr;</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        kpiGrid.innerHTML = cards.join('');
+        markContainerLoaded(kpiGrid);
+    }
+
+    // 2. Central Approvals & Action Hub (leads into existing modules)
+    if (approvalSummary) {
+        if (!pending) {
+            approvalSummary.innerHTML = `
+                <div class="empty-state">
+                    <p class="empty-state-title">Approval counts unavailable</p>
+                    <p class="empty-state-desc">Open Leave, Timesheet, Payroll, or Training directly from the sidebar to review items.</p>
+                </div>
+            `;
+        } else {
+            const queueItems = [
+                { title: 'Leave Requests', desc: 'Approve or reject pending employee time-off submissions.', count: leavePending, section: 'leave', cta: 'Open Leave' },
+                { title: 'Timesheet Approvals', desc: 'Verify logged hours before payroll calculation.', count: sheetPending, section: 'timesheet', cta: 'Open Timesheets' },
+                { title: 'Training Completions', desc: 'Approve completed employee learning enrollments.', count: trainingPending, section: 'training', cta: 'Open Training' },
+                { title: 'Payroll Approvals', desc: isAdminUser ? 'Finalize calculated pay runs for disbursement.' : 'View payroll records and approval status.', count: payrollPending, section: 'payroll', cta: 'Open Payroll' }
+            ];
+            approvalSummary.innerHTML = queueItems.map(item => `
+                <div class="approval-row">
+                    <div class="approval-row-main">
+                        <span class="approval-row-dot ${item.count > 0 ? 'approval-row-dot--pending' : 'approval-row-dot--clear'}" role="img" aria-label="${item.count > 0 ? `${item.count} pending` : 'Queue clear'}" title="${item.count > 0 ? `${item.count} awaiting review` : 'No items waiting'}"></span>
+                        <div class="approval-row-info">
+                            <span class="approval-row-title">${item.title}</span>
+                            <span class="approval-row-desc">${item.desc}</span>
+                        </div>
+                    </div>
+                    <div class="approval-row-right">
+                        <span class="badge">${item.count}</span>
+                        <button type="button" class="btn ${item.count > 0 ? 'btn--primary' : 'btn--outline'} btn--sm" onclick="showSection('${item.section}')">${item.cta}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    // 3. Workforce Presence & Location Mini-Bars
+    if (empSummary) {
+        if (totalEmployees === null) {
+            empSummary.innerHTML = '<p class="kpi-footnote">Workforce distribution data is not present in this snapshot.</p>';
+        } else {
+            const denom = Math.max(1, totalEmployees);
+            const onsitePct = Math.round((onsiteCount / denom) * 100);
+            const remotePct = Math.round((remoteCount / denom) * 100);
+            const onlinePct = onlineCount !== null ? Math.round((onlineCount / denom) * 100) : 0;
+            empSummary.innerHTML = `
+                <div class="wf-bar-item">
+                    <div class="wf-bar-top"><span>On-site Staff</span><strong>${onsiteCount} (${onsitePct}%)</strong></div>
+                    <div class="mini-track"><div class="mini-fill mini-fill--accent" style="width:${onsitePct}%"></div></div>
+                </div>
+                <div class="wf-bar-item">
+                    <div class="wf-bar-top"><span>Remote Staff</span><strong>${remoteCount} (${remotePct}%)</strong></div>
+                    <div class="mini-track"><div class="mini-fill mini-fill--info" style="width:${remotePct}%"></div></div>
+                </div>
+                <div class="wf-bar-item">
+                    <div class="wf-bar-top"><span>Clerk-Linked Active</span><strong>${onlineCount ?? 0} (${onlinePct}%)</strong></div>
+                    <div class="mini-track"><div class="mini-fill mini-fill--success" style="width:${onlinePct}%"></div></div>
+                </div>
+            `;
+        }
+    }
+
+    // 4. Editorial HR Insight Card (Strictly data-driven from current /dashboard payload)
+    if (insightCard) {
+        let headline = 'All approval queues are clear today.';
+        let bodyText = totalEmployees !== null
+            ? `All ${totalEmployees} active employees are accounted for across ${onsiteCount} on-site and ${remoteCount} remote positions with zero pending reviews.`
+            : 'No pending approval items require immediate attention right now.';
+        let ctaLabel = 'Open Employee Directory';
+        let ctaSection = 'employees';
+
+        if (totalPending > 0) {
+            const ranked = [
+                { label: 'leave requests', count: leavePending, section: 'leave', cta: 'Review Leave Queue' },
+                { label: 'timesheet submissions', count: sheetPending, section: 'timesheet', cta: 'Review Timesheets' },
+                { label: 'payroll approvals', count: payrollPending, section: 'payroll', cta: 'Review Payroll' },
+                { label: 'training completions', count: trainingPending, section: 'training', cta: 'Review Training' }
+            ].sort((a, b) => b.count - a.count);
+            const top = ranked[0];
+            headline = `${totalPending} ${totalPending === 1 ? 'item awaits' : 'items await'} your review across HR workflows.`;
+            bodyText = `${top.count} ${top.label} make up the largest share of today's queue${totalEmployees !== null ? ` across ${totalEmployees} active team members` : ''}.`;
+            ctaLabel = top.cta;
+            ctaSection = top.section;
+        }
+
+        const remoteShare = totalEmployees && totalEmployees > 0 ? Math.round((remoteCount / totalEmployees) * 100) + '%' : '—';
+        const secondStatVal = typeof d.auditEvents === 'number' ? String(d.auditEvents) : remoteShare;
+        const secondStatLbl = typeof d.auditEvents === 'number' ? 'Audit events recorded' : 'Remote workforce share';
+
+        insightCard.innerHTML = `
+            <div class="card__body">
+                <span class="insight-eyebrow">Workforce Insight</span>
+                <h3 class="insight-headline">${escapeHtml(headline)}</h3>
+                <p class="insight-body">${escapeHtml(bodyText)}</p>
+                <div class="insight-metrics">
+                    <div>
+                        <span class="insight-stat-val">${totalPending}</span>
+                        <span class="insight-stat-lbl">Open queue items</span>
+                    </div>
+                    <div>
+                        <span class="insight-stat-val">${escapeHtml(secondStatVal)}</span>
+                        <span class="insight-stat-lbl">${escapeHtml(secondStatLbl)}</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn--sm insight-cta" onclick="showSection('${ctaSection}')">${ctaLabel} &rarr;</button>
+            </div>
+        `;
+    }
+}
+
 function renderGoals(goals) {
     const container = document.getElementById('employeeGoals');
     if (!container) return;
+    markContainerLoaded(container);
 
     if (!goals.length) {
-        container.innerHTML = '<p>No goals assigned yet.</p>';
+        container.innerHTML = `
+            <div class="empty-state">
+                <p class="empty-state-title">No goals tracked yet</p>
+                <p class="empty-state-desc">Create a personal or quarterly objective using &ldquo;+ Add Goal&rdquo; to track milestones and due dates here.</p>
+            </div>
+        `;
         return;
     }
 
     container.innerHTML = goals.map(g => {
         const prio = String(g.priority || 'MEDIUM').toLowerCase();
+        const pct = Math.min(100, Math.max(0, Number(g.progressPercent) || 0));
         return `
             <div class="goal-item">
-                <div class="goal-header">
-                    <h5 class="goal-title">${escapeHtml(g.title)}</h5>
-                    <span class="goal-priority ${escapeHtml(prio)}">${escapeHtml(prio)}</span>
-                </div>
-                ${g.description ? `<p class="goal-description">${escapeHtml(g.description)}</p>` : ''}
-                <div class="goal-progress">
-                    <div class="goal-progress-bar">
-                        <div class="goal-progress-fill" style="width: ${Number(g.progressPercent) || 0}%"></div>
+                <div>
+                    <div class="goal-header">
+                        <h5 class="goal-title">${escapeHtml(g.title)}</h5>
+                        <span class="goal-priority ${escapeHtml(prio)}">${escapeHtml(prio)}</span>
                     </div>
-                    <div class="goal-meta">
-                        <span>Progress: ${Number(g.progressPercent) || 0}%</span>
-                        <span>Due: ${escapeHtml(formatShortDate(g.dueDate))}</span>
-                    </div>
+                    ${g.description ? `<p class="goal-description">${escapeHtml(g.description)}</p>` : ''}
                 </div>
-                <div class="goal-actions">
-                    <button class="btn btn--outline btn--sm" onclick="updateGoal('${escapeHtml(g.id)}')">Update Progress</button>
+                <div>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="goal-meta">
+                            <span>${pct}% complete</span>
+                            <span>Due ${escapeHtml(formatShortDate(g.dueDate))}</span>
+                        </div>
+                    </div>
+                    <div class="goal-actions">
+                        <button type="button" class="btn btn--outline btn--sm" onclick="updateGoal('${escapeHtml(g.id)}')">Update Progress</button>
+                    </div>
                 </div>
             </div>
         `;
@@ -781,7 +1270,7 @@ window.updateGoal = function (goalId) {
     document.getElementById('goalProgress').value = pct;
     document.getElementById('progressValue').textContent = pct;
     document.getElementById('goalStatus').value = pct === 100 ? 'completed' : pct > 0 ? 'in-progress' : 'pending';
-    document.getElementById('goalModal').classList.remove('hidden');
+    openModalElement(document.getElementById('goalModal'));
 };
 
 async function saveGoalUpdate() {
@@ -822,21 +1311,40 @@ function openAddGoalModal() {
 
 function renderUpcomingMeetings(meetings) {
     const el = document.getElementById('upcomingMeetings');
+    const badge = document.getElementById('meetingsCountBadge');
+    if (badge) badge.textContent = String(meetings.length);
     if (!el) return;
+    markContainerLoaded(el);
     if (!meetings.length) {
-        el.innerHTML = '<p>No upcoming meetings</p>';
+        el.innerHTML = `
+            <div class="empty-state">
+                <p class="empty-state-title">No upcoming meetings</p>
+                <p class="empty-state-desc">${isHRUser ? 'Schedule a team session in the Meetings module to invite attendees.' : 'You have a clear calendar — newly scheduled meetings will appear here automatically.'}</p>
+            </div>
+        `;
         return;
     }
-    el.innerHTML = meetings.slice(0, 5).map(m => `
-        <div class="meeting-item">
-            <div class="meeting-header">
-                <h4>${escapeHtml(m.title)}</h4>
-                <span class="meeting-time">${escapeHtml(formatDateTime(m.startsAt))}</span>
+    el.innerHTML = meetings.slice(0, 5).map(m => {
+        const dt = new Date(m.startsAt);
+        const valid = !Number.isNaN(dt.getTime());
+        const month = valid ? dt.toLocaleDateString('en-US', { month: 'short' }) : '—';
+        const day = valid ? String(dt.getDate()) : '—';
+        return `
+            <div class="timeline-meeting">
+                <div class="timeline-meeting-left">
+                    <div class="timeline-date-chip" aria-hidden="true">
+                        <span class="timeline-date-month">${escapeHtml(month)}</span>
+                        <span class="timeline-date-day">${escapeHtml(day)}</span>
+                    </div>
+                    <div class="timeline-meeting-info">
+                        <h4>${escapeHtml(m.title)}</h4>
+                        <span class="timeline-meeting-meta">${escapeHtml(formatDateTime(m.startsAt))} &middot; ${Number(m.durationMinutes) || 0} min</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn--primary btn--sm" onclick="joinMeeting('${escapeHtml(m.id)}')">Join Meeting</button>
             </div>
-            <p class="meeting-attendees">Duration: ${Number(m.durationMinutes) || 0} min</p>
-            <button class="btn btn--primary btn--sm" onclick="joinMeeting('${escapeHtml(m.id)}')">Join Meeting</button>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 // Time Tracking & Clock
@@ -918,56 +1426,112 @@ async function setWorkLocation(location) {
     }
 }
 
-// Employees (HR Admin)
+// Employees (HR / Admin)
 async function loadEmployees() {
     if (!isHRUser) return;
-    const employees = await apiRequest('/employees');
     const listEl = document.getElementById('employeesList');
+    renderSkeletonRows(listEl, 3, 'Loading employee directory');
+    const employees = await apiRequest('/employees');
     if (!listEl) return;
+    markContainerLoaded(listEl);
 
     if (!employees.length) {
-        listEl.innerHTML = '<p>No employees found.</p>';
+        listEl.innerHTML = `
+            <div class="card"><div class="card__body">
+                <div class="empty-state">
+                    <p class="empty-state-title">No employees in directory</p>
+                    <p class="empty-state-desc">Use &ldquo;Add New Employee&rdquo; above to issue a company account and link it to Clerk.</p>
+                </div>
+            </div></div>
+        `;
         return;
     }
 
-    listEl.innerHTML = employees.map(emp => {
+    const activeCount = employees.filter(e => e.employmentStatus === 'ACTIVE').length;
+    const onsiteCount = employees.filter(e => e.location !== 'REMOTE').length;
+    const remoteCount = employees.filter(e => e.location === 'REMOTE').length;
+
+    const kpiStrip = `
+        <div class="module-kpi-strip">
+            <div class="module-kpi-tile"><span class="label">Total Directory</span><span class="value">${employees.length}</span></div>
+            <div class="module-kpi-tile"><span class="label">Active Staff</span><span class="value">${activeCount}</span></div>
+            <div class="module-kpi-tile"><span class="label">On-site</span><span class="value">${onsiteCount}</span></div>
+            <div class="module-kpi-tile"><span class="label">Remote</span><span class="value">${remoteCount}</span></div>
+        </div>
+    `;
+
+    const rowsHtml = employees.map(emp => {
         const empRole = String(emp.role || 'EMPLOYEE').toUpperCase();
         const roleLabel = empRole === 'ADMIN' || empRole === 'HR_ADMIN' ? 'Admin' : (empRole === 'HR' ? 'HR' : 'Employee');
-        const roleClass = empRole === 'ADMIN' || empRole === 'HR_ADMIN' ? 'status--error' : (empRole === 'HR' ? 'status--warning' : 'status--success');
+        const roleStatus = empRole === 'ADMIN' || empRole === 'HR_ADMIN' ? 'TERMINATED' : (empRole === 'HR' ? 'PENDING' : 'ACTIVE');
         const canManageRow = isAdminUser || empRole === 'EMPLOYEE';
         const initials = (emp.fullName || '?').split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
         const avatar = emp.avatarUrl
             ? `<img src="${escapeHtml(emp.avatarUrl)}" alt="${escapeHtml(emp.fullName)}" class="employee-avatar">`
             : `<div class="employee-avatar" aria-hidden="true">${escapeHtml(initials)}</div>`;
+        const clockText = emp.clockStatus === 'CLOCKED_IN'
+            ? `Clocked In (${formatTime(emp.currentClockInAt)})`
+            : 'Not Clocked In';
         return `
-            <div class="card employee-card">
-                <div class="card__body">
-                    <div class="employee-header">
+            <tr>
+                <td data-label="Employee">
+                    <div class="employee-cell">
                         ${avatar}
-                        <div class="employee-info">
-                            <h4>${escapeHtml(emp.fullName)}</h4>
-                            <p>${escapeHtml(emp.position || 'Employee')} · ${escapeHtml(emp.employeeCode)}</p>
+                        <div class="cell-stack">
+                            <span class="cell-primary">${escapeHtml(emp.fullName)}</span>
+                            <span class="cell-secondary">${escapeHtml(emp.position || 'Employee')} &middot; ${escapeHtml(emp.employeeCode)}</span>
                         </div>
                     </div>
-                    <div class="employee-details">
-                        <p><strong>Role</strong> <span class="status ${roleClass}">${roleLabel}</span></p>
-                        <p><strong>Department</strong> <span class="employee-detail-value">${escapeHtml(emp.department)}</span></p>
-                        <p><strong>Company Email</strong> <span class="employee-detail-value">${escapeHtml(emp.email)}</span></p>
-                        <p><strong>Employment</strong> <span class="status ${statusClass(emp.employmentStatus)}">${escapeHtml(emp.employmentStatus)}</span></p>
-                        <p><strong>Presence</strong> <span class="status ${emp.online ? 'status--success' : 'status--error'}">${emp.online ? 'online' : 'offline'}</span></p>
-                        <p><strong>Location</strong> <span class="employee-detail-value">${emp.location === 'REMOTE' ? 'Remote' : 'On-site'}</span></p>
-                        <p><strong>Clock Status</strong> <span class="employee-detail-value">${emp.clockStatus === 'CLOCKED_IN' ? 'Clocked In (' + escapeHtml(formatTime(emp.currentClockInAt)) + ')' : 'Not Clocked In'}</span></p>
+                </td>
+                <td data-label="Role">${renderStatusPill(roleStatus, roleLabel)}</td>
+                <td data-label="Department"><span class="cell-primary">${escapeHtml(emp.department)}</span></td>
+                <td data-label="Company Email"><span class="cell-secondary">${escapeHtml(emp.email)}</span></td>
+                <td data-label="Status">
+                    <div class="cell-pills">
+                        ${renderStatusPill(emp.employmentStatus)}
+                        ${renderStatusPill(emp.online ? 'ONLINE' : 'OFFLINE', emp.online ? 'Online' : 'Offline')}
                     </div>
+                </td>
+                <td data-label="Attendance">
+                    <div class="cell-stack">
+                        <span class="cell-primary">${emp.location === 'REMOTE' ? 'Remote' : 'On-site'}</span>
+                        <span class="cell-secondary">${escapeHtml(clockText)}</span>
+                    </div>
+                </td>
+                <td data-label="Actions">
                     ${canManageRow ? `
-                        <div class="employee-actions">
-                            <button type="button" class="btn btn--outline btn--sm" onclick="openEditEmployeeModal('${escapeHtml(emp.id)}')">Edit Access & Profile</button>
+                        <div class="cell-actions">
+                            <button type="button" class="btn btn--outline btn--sm" onclick="openEditEmployeeModal('${escapeHtml(emp.id)}')">Edit Access</button>
                             <button type="button" class="btn btn--secondary btn--sm" onclick="openResetPasswordModal('${escapeHtml(emp.id)}', '${escapeHtml(emp.fullName)}', '${escapeHtml(emp.email)}')">Reset Password</button>
                         </div>
-                    ` : ''}
-                </div>
-            </div>
+                    ` : '<span class="cell-secondary">Admin managed</span>'}
+                </td>
+            </tr>
         `;
     }).join('');
+
+    listEl.innerHTML = kpiStrip + `
+        <div class="card">
+            <div class="card__body">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Company Email</th>
+                                <th>Status</th>
+                                <th>Attendance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
 }
 
 function generateCompanyPassword() {
@@ -1077,6 +1641,8 @@ window.openEditEmployeeModal = async function (employeeId) {
 
 // Timesheets
 async function loadTimesheetSection() {
+    const recordsEl = document.getElementById('timesheetRecords');
+    renderSkeletonRows(recordsEl, 2, 'Loading timesheet records');
     if (!currentDashboard) currentDashboard = await apiRequest('/dashboard');
     const range = getPeriodRange(currentDashboard.date);
     const [report, sheets] = await Promise.all([
@@ -1084,80 +1650,93 @@ async function loadTimesheetSection() {
         apiRequest('/timesheets')
     ]);
     lastTimesheetReport = { range, report };
+    markContainerLoaded(recordsEl);
 
     const summaryEl = document.getElementById('timesheetSummary');
     if (summaryEl) {
         summaryEl.innerHTML = `
             <div class="summary-item">
-                <span class="summary-value">${report.totalHours}</span>
+                <span class="summary-value">${report.totalHours}h</span>
                 <span class="summary-label">Total Hours</span>
             </div>
             <div class="summary-item">
-                <span class="summary-value">${report.approvedHours}</span>
+                <span class="summary-value">${report.approvedHours}h</span>
                 <span class="summary-label">Approved Hours</span>
             </div>
             <div class="summary-item">
-                <span class="summary-value">${report.pendingHours}</span>
+                <span class="summary-value">${report.pendingHours}h</span>
                 <span class="summary-label">Pending Hours</span>
             </div>
             <div class="summary-item">
-                <span class="summary-value">${report.averageHoursPerDay}</span>
-                <span class="summary-label">Avg Hours/Day</span>
+                <span class="summary-value">${report.averageHoursPerDay}h</span>
+                <span class="summary-label">Avg Hours / Day</span>
             </div>
             <div class="summary-item" style="display:flex;align-items:center;justify-content:center;">
-                <button class="btn btn--primary btn--sm" onclick="submitPeriodTimesheet('${range.from}', '${range.to}')">Submit Timesheet</button>
+                <button type="button" class="btn btn--primary btn--sm" onclick="submitPeriodTimesheet('${range.from}', '${range.to}')">Submit Timesheet</button>
             </div>
         `;
     }
 
-    const recordsEl = document.getElementById('timesheetRecords');
     if (!recordsEl) return;
 
     const recordsHtml = (report.records || []).length
         ? `
-            <div class="time-record-header">
-                <span>Date</span>
-                <span>Clock In</span>
-                <span>Clock Out</span>
-                <span>Hours</span>
-                <span>Location</span>
-                <span>Status</span>
-                <span>Employee</span>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Clock In</th>
+                            <th>Clock Out</th>
+                            <th>Hours</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Employee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${report.records.map(r => `
+                            <tr>
+                                <td data-label="Date"><span class="cell-primary">${escapeHtml(String(r.clockInAt || '').slice(0, 10))}</span></td>
+                                <td data-label="Clock In">${escapeHtml(formatTime(r.clockInAt))}</td>
+                                <td data-label="Clock Out">${escapeHtml(formatTime(r.clockOutAt))}</td>
+                                <td data-label="Hours"><strong>${r.hours == null ? '&mdash;' : r.hours + 'h'}</strong></td>
+                                <td data-label="Location">${renderStatusPill(r.location === 'REMOTE' ? 'REMOTE' : 'ONSITE', r.location === 'REMOTE' ? 'Remote' : 'On-site')}</td>
+                                <td data-label="Status">${renderStatusPill(r.approvalStatus)}</td>
+                                <td data-label="Employee">${escapeHtml(r.fullName || '')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
             </div>
-            ${report.records.map(r => `
-                <div class="time-record">
-                    <span>${escapeHtml(String(r.clockInAt || '').slice(0, 10))}</span>
-                    <span>${escapeHtml(formatTime(r.clockInAt))}</span>
-                    <span>${escapeHtml(formatTime(r.clockOutAt))}</span>
-                    <span>${r.hours == null ? '—' : r.hours + 'h'}</span>
-                    <span>${r.location === 'REMOTE' ? 'remote' : 'on-site'}</span>
-                    <span class="status ${statusClass(r.approvalStatus)}">${escapeHtml(String(r.approvalStatus || '').toLowerCase())}</span>
-                    <span>${escapeHtml(r.fullName || '')}</span>
-                </div>
-            `).join('')}
         `
-        : '<p>No time records found for this period.</p>';
+        : `
+            <div class="empty-state">
+                <p class="empty-state-title">No time records for this period</p>
+                <p class="empty-state-desc">Clock in from Time Tracking or switch to another week/month above to inspect logged sessions.</p>
+            </div>
+        `;
 
     const matchingSheets = (sheets || []).filter(s => s.startPeriod <= range.to && s.endPeriod >= range.from);
     const sheetsHtml = matchingSheets.length
-        ? `<h4 style="margin-top: 20px;">Submitted Timesheets</h4>` + matchingSheets.map(s => `
-            <div class="card" style="margin-top: 10px;">
-                <div class="card__body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                    <div>
-                        <strong>${escapeHtml(s.startPeriod)} to ${escapeHtml(s.endPeriod)}</strong>
-                        <span class="status ${statusClass(s.status)}" style="margin-left:8px;">${escapeHtml(s.status)}</span>
-                        <p style="margin:4px 0 0;">Regular: ${s.totalRegularHours}h · Overtime: ${s.overtimeHours}h</p>
-                    </div>
-                    <div style="display:flex;gap:8px;">
-                        <button class="btn btn--outline btn--sm" onclick="exportSingleTimesheet('${escapeHtml(s.id)}')">CSV</button>
-                        ${isHRUser && s.status === 'PENDING' ? `
-                            <button class="btn btn--primary btn--sm" onclick="reviewTimesheet('${escapeHtml(s.id)}', 'approve')">Approve</button>
-                            <button class="btn btn--secondary btn--sm" onclick="reviewTimesheet('${escapeHtml(s.id)}', 'reject')">Reject</button>
-                        ` : ''}
+        ? `<div class="submitted-sheets-block"><h4>Submitted Timesheets</h4>` + matchingSheets.map(s => `
+            <div class="approval-row">
+                <div class="approval-row-main">
+                    <div class="approval-row-info">
+                        <span class="approval-row-title">${escapeHtml(s.startPeriod)} to ${escapeHtml(s.endPeriod)}</span>
+                        <span class="approval-row-desc">Regular: ${s.totalRegularHours}h &middot; Overtime: ${s.overtimeHours}h</span>
                     </div>
                 </div>
+                <div class="approval-row-right">
+                    ${renderStatusPill(s.status)}
+                    <button type="button" class="btn btn--outline btn--sm" onclick="exportSingleTimesheet('${escapeHtml(s.id)}')">CSV</button>
+                    ${isHRUser && s.status === 'PENDING' ? `
+                        <button type="button" class="btn btn--primary btn--sm" onclick="reviewTimesheet('${escapeHtml(s.id)}', 'approve')">Approve</button>
+                        <button type="button" class="btn btn--secondary btn--sm" onclick="reviewTimesheet('${escapeHtml(s.id)}', 'reject')">Reject</button>
+                    ` : ''}
+                </div>
             </div>
-        `).join('')
+        `).join('') + `</div>`
         : '';
 
     recordsEl.innerHTML = recordsHtml + sheetsHtml;
@@ -1232,41 +1811,86 @@ async function submitLeaveRequest(e) {
 }
 
 async function loadLeaveRequests() {
-    const requests = await apiRequest(isHRUser ? '/leave-requests/all' : '/leave-requests');
     const listEl = document.getElementById('leaveRequestsList');
+    renderSkeletonRows(listEl, 2, 'Loading leave requests');
+    const requests = await apiRequest(isHRUser ? '/leave-requests/all' : '/leave-requests');
     if (!listEl) return;
+    markContainerLoaded(listEl);
 
     if (!requests.length) {
-        listEl.innerHTML = '<div class="card"><div class="card__body"><p>No leave requests found.</p></div></div>';
+        listEl.innerHTML = `
+            <div class="card"><div class="card__body">
+                <div class="empty-state">
+                    <p class="empty-state-title">No leave requests found</p>
+                    <p class="empty-state-desc">Click &ldquo;New Leave Request&rdquo; above to submit time off for approval.</p>
+                </div>
+            </div></div>
+        `;
         return;
     }
 
-    listEl.innerHTML = requests.map(req => `
-        <div class="card request-card">
-            <div class="card__body">
-                <div class="request-header">
-                    <h4>${escapeHtml(req.employee || currentUser.fullName)} - ${escapeHtml(req.type)}</h4>
-                    <span class="status ${statusClass(req.status)}">${escapeHtml(String(req.status).toLowerCase())}</span>
+    const pendingCount = requests.filter(r => r.status === 'PENDING').length;
+    const approvedCount = requests.filter(r => r.status === 'APPROVED').length;
+    const closedCount = requests.length - pendingCount - approvedCount;
+
+    const kpiStrip = `
+        <div class="module-kpi-strip">
+            <div class="module-kpi-tile"><span class="label">Total Requests</span><span class="value">${requests.length}</span></div>
+            <div class="module-kpi-tile"><span class="label">Pending Review</span><span class="value">${pendingCount}</span></div>
+            <div class="module-kpi-tile"><span class="label">Approved</span><span class="value">${approvedCount}</span></div>
+            <div class="module-kpi-tile"><span class="label">Rejected / Cancelled</span><span class="value">${closedCount}</span></div>
+        </div>
+    `;
+
+    const rowsHtml = requests.map(req => `
+        <tr>
+            <td data-label="Employee &amp; Type">
+                <div class="cell-stack">
+                    <span class="cell-primary">${escapeHtml(req.employee || currentUser.fullName)}</span>
+                    <span class="cell-secondary">${escapeHtml(req.type)}</span>
                 </div>
-                <div class="request-details">
-                    <div><strong>Start:</strong> ${escapeHtml(req.startDate)}</div>
-                    <div><strong>End:</strong> ${escapeHtml(req.endDate)}</div>
-                    <div><strong>Submitted:</strong> ${escapeHtml(String(req.submittedAt || '').slice(0, 10))}</div>
+            </td>
+            <td data-label="Dates">
+                <div class="cell-stack">
+                    <span class="cell-primary">${escapeHtml(req.startDate)} &rarr; ${escapeHtml(req.endDate)}</span>
+                    <span class="cell-secondary">Submitted ${escapeHtml(String(req.submittedAt || '').slice(0, 10))}</span>
                 </div>
-                ${req.reason ? `<p><strong>Reason:</strong> ${escapeHtml(req.reason)}</p>` : ''}
+            </td>
+            <td data-label="Reason"><span class="cell-secondary">${escapeHtml(req.reason || '—')}</span></td>
+            <td data-label="Status">${renderStatusPill(req.status)}</td>
+            <td data-label="Actions">
                 ${req.status === 'PENDING' ? `
-                    <div class="request-actions">
+                    <div class="cell-actions">
                         ${isHRUser ? `
-                            <button class="btn btn--primary btn--sm" onclick="reviewLeaveRequest('${escapeHtml(req.id)}', 'approve')">Approve</button>
-                            <button class="btn btn--secondary btn--sm" onclick="reviewLeaveRequest('${escapeHtml(req.id)}', 'reject')">Reject</button>
+                            <button type="button" class="btn btn--primary btn--sm" onclick="reviewLeaveRequest('${escapeHtml(req.id)}', 'approve')">Approve</button>
+                            <button type="button" class="btn btn--secondary btn--sm" onclick="reviewLeaveRequest('${escapeHtml(req.id)}', 'reject')">Reject</button>
                         ` : `
-                            <button class="btn btn--secondary btn--sm" onclick="cancelLeaveRequest('${escapeHtml(req.id)}')">Cancel</button>
+                            <button type="button" class="btn btn--secondary btn--sm" onclick="cancelLeaveRequest('${escapeHtml(req.id)}')">Cancel</button>
                         `}
                     </div>
-                ` : ''}
-            </div>
-        </div>
+                ` : '<span class="cell-secondary">Reviewed</span>'}
+            </td>
+        </tr>
     `).join('');
+
+    listEl.innerHTML = kpiStrip + `
+        <div class="card"><div class="card__body">
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Employee &amp; Type</th>
+                            <th>Dates</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+        </div></div>
+    `;
 }
 
 window.reviewLeaveRequest = async function (id, decision) {
@@ -1291,6 +1915,8 @@ window.cancelLeaveRequest = async function (id) {
 
 // Payroll
 async function loadPayroll() {
+    const el = document.getElementById('payrollData');
+    renderSkeletonRows(el, 2, 'Loading payroll records');
     const records = await apiRequest('/payroll-records');
     const select = document.getElementById('payPeriodSelect');
     const prior = select ? select.value : '';
@@ -1306,11 +1932,18 @@ async function loadPayroll() {
         ? records.filter(r => `${r.startPeriod} to ${r.endPeriod}` === select.value)
         : records;
 
-    const el = document.getElementById('payrollData');
     if (!el) return;
+    markContainerLoaded(el);
 
     if (!filtered.length) {
-        el.innerHTML = '<div class="card"><div class="card__body"><p>No payroll records found.</p></div></div>';
+        el.innerHTML = `
+            <div class="card"><div class="card__body">
+                <div class="empty-state">
+                    <p class="empty-state-title">No payroll records found</p>
+                    <p class="empty-state-desc">${isAdminUser ? 'Approve a timesheet first, then use &ldquo;Calculate Payroll&rdquo; to generate a pay run.' : 'Approved pay statements will appear here once processed.'}</p>
+                </div>
+            </div></div>
+        `;
         return;
     }
 
@@ -1318,10 +1951,12 @@ async function loadPayroll() {
         <div class="card payroll-card payroll-enhanced">
             <div class="card__body">
                 <div class="payroll-header">
-                    <h4>${escapeHtml(p.employeeName || currentUser.fullName)}</h4>
-                    <span class="status ${statusClass(p.status)}">${escapeHtml(String(p.status).toLowerCase())}</span>
+                    <div>
+                        <h4>${escapeHtml(p.employeeName || currentUser.fullName)}</h4>
+                        <p class="card-subtitle">Pay Period: ${escapeHtml(p.startPeriod)} to ${escapeHtml(p.endPeriod)}</p>
+                    </div>
+                    ${renderStatusPill(p.status)}
                 </div>
-                <p><strong>Pay Period:</strong> ${escapeHtml(p.startPeriod)} to ${escapeHtml(p.endPeriod)}</p>
                 <div class="payroll-tracking">
                     <div class="tracking-item">
                         <span class="label">Clock Ins</span>
@@ -1333,30 +1968,30 @@ async function loadPayroll() {
                     </div>
                     <div class="tracking-item">
                         <span class="label">Timesheet</span>
-                        <span class="value ${statusClass(p.timesheetStatus)}">${escapeHtml(String(p.timesheetStatus || '').toLowerCase())}</span>
+                        ${renderStatusPill(p.timesheetStatus)}
                     </div>
                 </div>
                 <div class="payroll-details">
                     <div class="payroll-item">
                         <span class="label">Regular Hours</span>
-                        <span class="value">${p.regularHours}</span>
+                        <span class="value">${p.regularHours}h</span>
                     </div>
                     <div class="payroll-item">
                         <span class="label">Overtime</span>
-                        <span class="value">${p.overtimeHours}</span>
+                        <span class="value">${p.overtimeHours}h</span>
                     </div>
                     <div class="payroll-item">
                         <span class="label">Gross Pay</span>
                         <span class="value">${escapeHtml(formatMoney(p.grossPay, p.currency))}</span>
                     </div>
-                    <div class="payroll-item">
+                    <div class="payroll-item payroll-net-tile">
                         <span class="label">Net Pay</span>
                         <span class="value">${escapeHtml(formatMoney(p.netPay, p.currency))}</span>
                     </div>
                 </div>
                 ${isAdminUser && p.status === 'PENDING' ? `
-                    <div style="margin-top: 12px;">
-                        <button class="btn btn--primary btn--sm" onclick="approvePayroll('${escapeHtml(p.id)}')">Approve Payroll</button>
+                    <div class="request-actions">
+                        <button type="button" class="btn btn--primary btn--sm" onclick="approvePayroll('${escapeHtml(p.id)}')">Approve Payroll</button>
                     </div>
                 ` : ''}
             </div>
@@ -1402,20 +2037,23 @@ async function openCalculatePayrollModal() {
 
 // Office Calendar
 async function loadCalendar() {
+    const hoursEl = document.getElementById('officeHours');
+    renderSkeletonRows(hoursEl, 2, 'Loading calendar');
     const data = await apiRequest('/calendar');
     const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-
-    const hoursEl = document.getElementById('officeHours');
+    markContainerLoaded(hoursEl);
     if (hoursEl) {
         const rows = data.officeHours || [];
         hoursEl.innerHTML = rows.length
             ? rows.map(r => `
                 <div class="office-hour-item">
                     <span class="day-name">${dayNames[(r.weekday || 1) - 1]}</span>
-                    <span class="hours">${r.closed ? 'Closed' : `${escapeHtml(r.opensAt)} - ${escapeHtml(r.closesAt)}`}</span>
+                    ${r.closed
+                        ? renderStatusPill('CLOSED', 'Closed')
+                        : `<span class="hours">${escapeHtml(r.opensAt)} &ndash; ${escapeHtml(r.closesAt)}</span>`}
                 </div>
             `).join('')
-            : '<p>No office hours configured yet.</p>';
+            : '<div class="empty-state"><p class="empty-state-title">No office hours set</p><p class="empty-state-desc">Standard weekday hours will appear here once configured by Admin.</p></div>';
     }
 
     const holidays = (data.events || []).filter(e => e.kind === 'HOLIDAY');
@@ -1426,12 +2064,12 @@ async function loadCalendar() {
                 <div class="holiday-item">
                     <div class="holiday-header">
                         <h4 class="holiday-name">${escapeHtml(h.title)}</h4>
-                        <span class="status status--success">holiday</span>
+                        ${renderStatusPill('APPROVED', 'Holiday')}
                     </div>
                     <p class="holiday-date">${escapeHtml(formatDateTime(h.startsAt))}</p>
                 </div>
             `).join('')
-            : '<p>No holidays scheduled.</p>';
+            : '<div class="empty-state"><p class="empty-state-title">No holidays scheduled</p><p class="empty-state-desc">Upcoming company holidays will be posted here.</p></div>';
     }
 
     const events = (data.events || []).filter(e => e.kind === 'EVENT');
@@ -1442,12 +2080,13 @@ async function loadCalendar() {
                 <div class="event-item">
                     <div class="event-header">
                         <h4 class="event-name">${escapeHtml(ev.title)}</h4>
+                        ${renderStatusPill('EVENT', 'Event')}
                     </div>
-                    <p class="event-date">${escapeHtml(formatDateTime(ev.startsAt))} – ${escapeHtml(formatDateTime(ev.endsAt))}</p>
-                    ${ev.location ? `<p><strong>Location:</strong> ${escapeHtml(ev.location)}</p>` : ''}
+                    <p class="event-date">${escapeHtml(formatDateTime(ev.startsAt))} &ndash; ${escapeHtml(formatDateTime(ev.endsAt))}</p>
+                    ${ev.location ? `<p class="card-subtitle">Location: ${escapeHtml(ev.location)}</p>` : ''}
                 </div>
             `).join('')
-            : '<p>No special events scheduled.</p>';
+            : '<div class="empty-state"><p class="empty-state-title">No special events</p><p class="empty-state-desc">Workshops, town halls, and company events will appear here.</p></div>';
     }
 }
 
@@ -1505,15 +2144,24 @@ function openCalendarEventModal() {
 
 // Training & Development
 async function loadTraining() {
+    const el = document.getElementById('trainingModules');
+    renderSkeletonRows(el, 2, 'Loading training modules');
     const [modules, enrollments] = await Promise.all([
         apiRequest('/training-modules'),
         apiRequest('/training-enrollments')
     ]);
-    const el = document.getElementById('trainingModules');
     if (!el) return;
+    markContainerLoaded(el);
 
     if (!modules.length) {
-        el.innerHTML = '<div class="card"><div class="card__body"><p>No training modules available.</p></div></div>';
+        el.innerHTML = `
+            <div class="card"><div class="card__body">
+                <div class="empty-state">
+                    <p class="empty-state-title">No training modules available</p>
+                    <p class="empty-state-desc">${isHRUser ? 'Add your first module using &ldquo;Add Training Module&rdquo; above.' : 'Assigned training courses will appear here once published by HR.'}</p>
+                </div>
+            </div></div>
+        `;
         return;
     }
 
@@ -1530,21 +2178,23 @@ async function loadTraining() {
                 <div class="card__body">
                     <div class="training-header">
                         <h4>${escapeHtml(m.title)}</h4>
-                        ${m.mandatory ? '<span class="training-badge">Mandatory</span>' : ''}
+                        ${m.mandatory ? '<span class="training-badge">Mandatory</span>' : '<span class="badge">Optional</span>'}
                     </div>
-                    ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
-                    <p><strong>Duration:</strong> ${Number(m.durationMinutes) || 0} minutes</p>
-                    ${mine ? `<p><strong>My Status:</strong> <span class="status ${statusClass(mine.status)}">${escapeHtml(mine.status)}</span> (${mine.completionPercent}%)</p>` : ''}
+                    ${m.description ? `<p class="card-subtitle" style="margin-bottom:12px;">${escapeHtml(m.description)}</p>` : ''}
+                    <div class="cell-pills" style="margin-bottom:12px;">
+                        <span class="today-pill"><span class="today-pill-label">Duration</span><strong>${Number(m.durationMinutes) || 0} min</strong></span>
+                        ${mine ? renderStatusPill(mine.status, `${String(mine.status).replace(/_/g, ' ').toLowerCase()} (${mine.completionPercent}%)`) : ''}
+                    </div>
                     <div class="training-progress">
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: ${Number(m.completionRate) || 0}%"></div>
                         </div>
-                        <p>Completion Rate: ${Number(m.completionRate) || 0}%</p>
+                        <p>Team completion rate: ${Number(m.completionRate) || 0}%</p>
                     </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
-                        <button class="btn btn--primary btn--sm" onclick="openTrainingModule('${escapeHtml(m.id)}')">${btnLabel}</button>
+                    <div class="cell-actions">
+                        <button type="button" class="btn btn--primary btn--sm" onclick="openTrainingModule('${escapeHtml(m.id)}')">${btnLabel}</button>
                         ${pendingApprovals.map(e => `
-                            <button class="btn btn--outline btn--sm" onclick="approveTrainingEnrollment('${escapeHtml(e.id)}')">Approve Completion</button>
+                            <button type="button" class="btn btn--outline btn--sm" onclick="approveTrainingEnrollment('${escapeHtml(e.id)}')">Approve Completion</button>
                         `).join('')}
                     </div>
                 </div>
@@ -1577,7 +2227,7 @@ window.openTrainingModule = async function (moduleId) {
         document.getElementById('trainingModalContent').innerHTML = `
             <p>${escapeHtml(mod.description || 'No description provided.')}</p>
             <p><strong>Duration:</strong> ${Number(mod.durationMinutes) || 0} minutes</p>
-            <p><strong>Status:</strong> <span class="status ${statusClass(mine.status)}">${escapeHtml(mine.status)}</span></p>
+            <p><strong>Status:</strong> ${renderStatusPill(mine.status)}</p>
         `;
         const pct = Number(mine.completionPercent) || 0;
         document.getElementById('trainingProgress').style.width = pct + '%';
@@ -1586,7 +2236,7 @@ window.openTrainingModule = async function (moduleId) {
         const completeBtn = document.getElementById('completeTrainingBtn');
         if (completeBtn) completeBtn.classList.toggle('hidden', mine.status !== 'IN_PROGRESS');
 
-        document.getElementById('trainingModal').classList.remove('hidden');
+        openModalElement(document.getElementById('trainingModal'));
         await loadTraining();
     } catch (err) {
         setNotice(err.message);
@@ -1630,33 +2280,53 @@ function openAddTrainingModal() {
 
 // Meetings
 async function loadMeetings() {
-    const meetings = await apiRequest('/meetings');
     const el = document.getElementById('meetingsList');
+    renderSkeletonRows(el, 2, 'Loading meetings');
+    const meetings = await apiRequest('/meetings');
     if (!el) return;
+    markContainerLoaded(el);
 
     if (!meetings.length) {
-        el.innerHTML = '<div class="card"><div class="card__body"><p>No meetings scheduled.</p></div></div>';
+        el.innerHTML = `
+            <div class="card"><div class="card__body">
+                <div class="empty-state">
+                    <p class="empty-state-title">No meetings scheduled</p>
+                    <p class="empty-state-desc">${isHRUser ? 'Click &ldquo;Schedule Meeting&rdquo; above to invite team members.' : 'Invited sessions and join links will appear here once scheduled.'}</p>
+                </div>
+            </div></div>
+        `;
         return;
     }
 
-    el.innerHTML = meetings.map(m => {
-        const names = (m.attendees || []).map(a => a.fullName).join(', ') || '—';
-        return `
-            <div class="card">
-                <div class="card__body">
-                    <div class="meeting-header">
-                        <h4>${escapeHtml(m.title)}</h4>
-                        <span class="meeting-time">${escapeHtml(formatDateTime(m.startsAt))}</span>
-                    </div>
-                    <p><strong>Duration:</strong> ${Number(m.durationMinutes) || 0} min</p>
-                    <p class="meeting-attendees"><strong>Attendees:</strong> ${escapeHtml(names)}</p>
-                    <div style="margin-top: 16px;">
-                        <button class="btn btn--primary btn--sm" onclick="joinMeeting('${escapeHtml(m.id)}')">Join Meeting</button>
-                    </div>
-                </div>
+    el.innerHTML = `
+        <div class="card"><div class="card__body">
+            <div class="meetings-timeline">
+                ${meetings.map(m => {
+                    const names = (m.attendees || []).map(a => a.fullName).join(', ') || '—';
+                    const dt = new Date(m.startsAt);
+                    const valid = !Number.isNaN(dt.getTime());
+                    const month = valid ? dt.toLocaleDateString('en-US', { month: 'short' }) : '—';
+                    const day = valid ? String(dt.getDate()) : '—';
+                    return `
+                        <div class="timeline-meeting">
+                            <div class="timeline-meeting-left">
+                                <div class="timeline-date-chip" aria-hidden="true">
+                                    <span class="timeline-date-month">${escapeHtml(month)}</span>
+                                    <span class="timeline-date-day">${escapeHtml(day)}</span>
+                                </div>
+                                <div class="timeline-meeting-info">
+                                    <h4>${escapeHtml(m.title)}</h4>
+                                    <span class="timeline-meeting-meta">${escapeHtml(formatDateTime(m.startsAt))} &middot; ${Number(m.durationMinutes) || 0} min</span>
+                                    <span class="timeline-meeting-meta">Attendees: ${escapeHtml(names)}</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn--primary btn--sm" onclick="joinMeeting('${escapeHtml(m.id)}')">Join Meeting</button>
+                        </div>
+                    `;
+                }).join('')}
             </div>
-        `;
-    }).join('');
+        </div></div>
+    `;
 }
 
 window.joinMeeting = async function (meetingId) {
@@ -1704,12 +2374,14 @@ async function openScheduleMeetingModal() {
 // Recruitment (HR Admin)
 async function loadRecruitment() {
     if (!isHRUser) return;
+    const container = document.getElementById('recruitmentContent');
+    renderSkeletonRows(container, 2, 'Loading recruitment pipeline');
     const [jobs, applications] = await Promise.all([
         apiRequest('/job-postings'),
         apiRequest('/applications')
     ]);
-    const container = document.getElementById('recruitmentContent');
     if (!container) return;
+    markContainerLoaded(container);
 
     const inReview = applications.filter(a => a.stage === 'IN_REVIEW').length;
     const interviews = applications.filter(a => a.stage === 'INTERVIEW').length;
@@ -1721,15 +2393,19 @@ async function loadRecruitment() {
                 <div class="job-listings">
                     ${jobs.length ? jobs.map(j => `
                         <div class="job-item">
-                            <h4>${escapeHtml(j.title)}</h4>
-                            <p>Applications: ${j.applicationCount ?? 0}${j.publishedAt ? ' • Published: ' + escapeHtml(formatShortDate(j.publishedAt)) : ''}</p>
-                            <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
-                                <span class="status ${statusClass(j.status)}">${escapeHtml(j.status)}</span>
-                                ${j.status === 'DRAFT' ? `<button class="btn btn--primary btn--sm" onclick="changeJobStatus('${escapeHtml(j.id)}', 'publish')">Publish</button>` : ''}
-                                ${j.status === 'PUBLISHED' ? `<button class="btn btn--secondary btn--sm" onclick="changeJobStatus('${escapeHtml(j.id)}', 'close')">Close</button>` : ''}
+                            <div class="goal-header">
+                                <h4>${escapeHtml(j.title)}</h4>
+                                ${renderStatusPill(j.status)}
                             </div>
+                            <p>Applications: ${j.applicationCount ?? 0}${j.publishedAt ? ' &middot; Published ' + escapeHtml(formatShortDate(j.publishedAt)) : ''}</p>
+                            ${(j.status === 'DRAFT' || j.status === 'PUBLISHED') ? `
+                                <div class="cell-actions" style="margin-top: 12px;">
+                                    ${j.status === 'DRAFT' ? `<button type="button" class="btn btn--primary btn--sm" onclick="changeJobStatus('${escapeHtml(j.id)}', 'publish')">Publish</button>` : ''}
+                                    ${j.status === 'PUBLISHED' ? `<button type="button" class="btn btn--secondary btn--sm" onclick="changeJobStatus('${escapeHtml(j.id)}', 'close')">Close</button>` : ''}
+                                </div>
+                            ` : ''}
                         </div>
-                    `).join('') : '<p>No job postings yet.</p>'}
+                    `).join('') : '<div class="empty-state"><p class="empty-state-title">No job postings yet</p><p class="empty-state-desc">Create an opening using &ldquo;Post New Job&rdquo; above.</p></div>'}
                 </div>
             </div>
         </div>
@@ -1747,35 +2423,56 @@ async function loadRecruitment() {
                     </div>
                     <div class="stat-item">
                         <span class="stat-number">${interviews}</span>
-                        <span class="stat-label">Interviews Scheduled</span>
+                        <span class="stat-label">Interviews</span>
                     </div>
                 </div>
-                <div style="margin-top: 16px;">
-                    ${applications.length ? applications.map(a => {
-                        const job = jobs.find(j => j.id === a.jobId);
-                        const locked = a.stage === 'HIRED' || a.stage === 'REJECTED';
-                        return `
-                            <div class="job-item" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                                <div>
-                                    <strong>${escapeHtml(a.candidateName)}</strong> (${escapeHtml(a.email)})
-                                    <p style="margin:2px 0 0;">Job: ${escapeHtml(job ? job.title : a.jobId)}</p>
-                                </div>
-                                <div style="display:flex;align-items:center;gap:8px;">
-                                    <span class="status ${statusClass(a.stage)}">${escapeHtml(a.stage)}</span>
-                                    ${locked ? '' : `
-                                        <select class="form-control" style="width:auto;" onchange="updateApplicationStage('${escapeHtml(a.id)}', this.value)">
-                                            <option value="">Move stage...</option>
-                                            <option value="IN_REVIEW">In Review</option>
-                                            <option value="INTERVIEW">Interview</option>
-                                            <option value="OFFERED">Offered</option>
-                                            <option value="HIRED">Hired</option>
-                                            <option value="REJECTED">Rejected</option>
-                                        </select>
-                                    `}
-                                </div>
-                            </div>
-                        `;
-                    }).join('') : '<p>No applications yet.</p>'}
+                <div style="margin-top: 20px;">
+                    ${applications.length ? `
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Candidate</th>
+                                        <th>Opening</th>
+                                        <th>Stage</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${applications.map(a => {
+                                        const job = jobs.find(j => j.id === a.jobId);
+                                        const locked = a.stage === 'HIRED' || a.stage === 'REJECTED';
+                                        return `
+                                            <tr>
+                                                <td data-label="Candidate">
+                                                    <div class="cell-stack">
+                                                        <span class="cell-primary">${escapeHtml(a.candidateName)}</span>
+                                                        <span class="cell-secondary">${escapeHtml(a.email)}</span>
+                                                    </div>
+                                                </td>
+                                                <td data-label="Opening"><span class="cell-secondary">${escapeHtml(job ? job.title : a.jobId)}</span></td>
+                                                <td data-label="Stage">${renderStatusPill(a.stage)}</td>
+                                                <td data-label="Action">
+                                                    <div class="cell-actions">
+                                                        ${locked ? '<span class="cell-secondary">Closed</span>' : `
+                                                            <select class="form-control" aria-label="Move stage for ${escapeHtml(a.candidateName)}" onchange="updateApplicationStage('${escapeHtml(a.id)}', this.value)">
+                                                                <option value="">Move stage...</option>
+                                                                <option value="IN_REVIEW">In Review</option>
+                                                                <option value="INTERVIEW">Interview</option>
+                                                                <option value="OFFERED">Offered</option>
+                                                                <option value="HIRED">Hired</option>
+                                                                <option value="REJECTED">Rejected</option>
+                                                            </select>
+                                                        `}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : '<div class="empty-state"><p class="empty-state-title">No candidate applications yet</p><p class="empty-state-desc">Publish a job posting and use &ldquo;Add Application&rdquo; to track candidates.</p></div>'}
                 </div>
             </div>
         </div>
@@ -1843,8 +2540,16 @@ async function openAddApplicationModal() {
 }
 
 function closeModal() {
+    let wasOpen = false;
     document.querySelectorAll('.modal').forEach(modal => {
-        modal.classList.add('hidden');
+        if (!modal.classList.contains('hidden')) {
+            wasOpen = true;
+            modal.classList.add('hidden');
+        }
     });
     actionModalHandler = null;
+    if (wasOpen && lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function' && document.contains(lastFocusedBeforeModal)) {
+        lastFocusedBeforeModal.focus();
+    }
+    lastFocusedBeforeModal = null;
 }
