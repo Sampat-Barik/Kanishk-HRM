@@ -16,6 +16,7 @@
   <build>
     <resources>
       <resource><directory>src/main/resources</directory></resource>
+      <resource><directory>frontend</directory><targetPath>static/hrm</targetPath></resource>
       <resource><directory>integration</directory><includes><include>hrm-client.mjs</include></includes><targetPath>static/hrm</targetPath></resource>
     </resources>
     <plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins>
