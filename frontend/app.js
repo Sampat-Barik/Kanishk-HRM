@@ -354,36 +354,19 @@ function toggleMobileSidebar(forceOpen) {
     }
 }
 
-const THEME_STORAGE_KEY = 'kanishk_hrm_theme';
+const LEGACY_THEME_STORAGE_KEY = 'kanishk_hrm_theme';
 
-function applyTheme(theme, persist = false) {
-    const isDark = theme === 'dark';
-    if (isDark) {
-        document.documentElement.setAttribute('data-color-scheme', 'dark');
-    } else {
-        document.documentElement.removeAttribute('data-color-scheme');
-    }
-    if (persist) {
-        try {
-            localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
-        } catch (_) {}
-    }
-    const toggleBtn = document.getElementById('darkModeToggle');
-    const stateText = document.getElementById('darkModeStateText');
-    if (toggleBtn) toggleBtn.setAttribute('aria-checked', String(isDark));
-    if (stateText) stateText.textContent = isDark ? 'On' : 'Off';
-}
-
-function initTheme() {
-    let saved = 'light';
+function enforceLightTheme() {
+    document.documentElement.removeAttribute('data-color-scheme');
     try {
-        if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') saved = 'dark';
+        if (localStorage.getItem(LEGACY_THEME_STORAGE_KEY) !== null) {
+            localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+        }
     } catch (_) {}
-    applyTheme(saved, false);
 }
 
 function loadSettings() {
-    initTheme();
+    enforceLightTheme();
     const nameEl = document.getElementById('settingsUserName');
     const emailEl = document.getElementById('settingsUserEmail');
     const roleEl = document.getElementById('settingsUserRole');
@@ -443,7 +426,7 @@ window.showSection = async function (sectionName) {
 
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
+    enforceLightTheme();
     setupEventListeners();
     clerkReadyPromise = initClerk();
     updateCurrentTime();
@@ -639,14 +622,7 @@ function setupEventListeners() {
     const addApplicationBtn = document.getElementById('addApplicationBtn');
     if (addApplicationBtn) addApplicationBtn.addEventListener('click', openAddApplicationModal);
 
-    // Settings & Theme Toggle
-    const darkModeToggle = document.getElementById('darkModeToggle');
-    if (darkModeToggle) {
-        darkModeToggle.addEventListener('click', () => {
-            const isDark = document.documentElement.getAttribute('data-color-scheme') === 'dark';
-            applyTheme(isDark ? 'light' : 'dark', true);
-        });
-    }
+    // Settings profile edit
     const settingsEditProfileBtn = document.getElementById('settingsEditProfileBtn');
     if (settingsEditProfileBtn) settingsEditProfileBtn.addEventListener('click', openProfileModal);
 

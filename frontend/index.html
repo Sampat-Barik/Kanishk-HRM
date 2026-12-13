@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
     <title>Kanishk Services &mdash; Human Resource Management</title>
     <script>
         (function () {
             try {
-                if (localStorage.getItem('kanishk_hrm_theme') === 'dark') {
-                    document.documentElement.setAttribute('data-color-scheme', 'dark');
+                document.documentElement.removeAttribute('data-color-scheme');
+                if (localStorage.getItem('kanishk_hrm_theme') !== null) {
+                    localStorage.removeItem('kanishk_hrm_theme');
                 }
             } catch (_) {}
         })();
@@ -45,9 +47,6 @@
                         <span class="status-dot status-dot--success" aria-hidden="true"></span>
                         <span>Clerk Enterprise Auth</span>
                     </span>
-                    <button type="button" id="loginThemeToggle" class="icon-btn icon-btn--sm" aria-label="Toggle color theme" title="Toggle light or dark mode" data-tooltip="Toggle theme" data-tooltip-pos="bottom-end">
-                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line></svg>
-                    </button>
                 </div>
             </div>
 
@@ -254,10 +253,6 @@
                         <button type="button" id="headerProfileBtn" class="dropdown-item" role="menuitem">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                             <span>Edit Profile</span>
-                        </button>
-                        <button type="button" id="profileMenuThemeBtn" class="dropdown-item" role="menuitem">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                            <span id="profileMenuThemeLabel">Switch to Dark Mode</span>
                         </button>
                         <button type="button" class="dropdown-item" role="menuitem" onclick="showSection('settings')">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -1016,12 +1011,35 @@
                         <p class="section-subtitle">Submit time-off requests and track approval status across the team.</p>
                     </div>
                     <div class="section-actions">
+                        <button type="button" id="newWfhRequestBtn" class="btn btn--outline">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                            <span>Request WFH</span>
+                        </button>
+                        <button type="button" id="newWeekOffExchangeBtn" class="btn btn--outline">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                            <span>Request week-off exchange</span>
+                        </button>
                         <button type="button" id="newLeaveRequestBtn" class="btn btn--primary">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                             <span>New Leave Request</span>
                         </button>
                     </div>
                 </div>
+
+                <!-- Distinct Workflow Tabs: Ordinary Leave vs Week-Off Exchange -->
+                <div class="tabs leave-workflow-tabs" role="tablist" aria-label="Leave and week-off workflows">
+                    <button type="button" id="tabOrdinaryLeave" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="ordinaryLeavePanel">Ordinary Leave</button>
+                    <button type="button" id="tabWeekOffExchange" class="tab-btn" role="tab" aria-selected="false" aria-controls="weekOffExchangePanel">
+                        <span>Week-Off Exchange</span>
+                        <span id="weekOffPendingBadge" class="badge hidden">0</span>
+                    </button>
+                    <button type="button" id="tabWfhRequests" class="tab-btn" role="tab" aria-selected="false" aria-controls="wfhRequestPanel">
+                        <span>Work From Home</span>
+                        <span id="wfhPendingBadge" class="badge hidden">0</span>
+                    </button>
+                </div>
+
+                <div id="ordinaryLeavePanel" role="tabpanel" aria-labelledby="tabOrdinaryLeave">
 
                 <div id="leaveRequestForm" class="card hidden">
                     <div class="card__body">
@@ -1092,6 +1110,112 @@
                 </div>
 
                 <div id="leaveRequestsList" class="requests-list"></div>
+                </div>
+
+                <!-- Separate Week-Off Exchange Panel (Distinct from Ordinary Leave) -->
+                <div id="weekOffExchangePanel" class="hidden" role="tabpanel" aria-labelledby="tabWeekOffExchange">
+                    <div id="weekOffExchangeFormCard" class="card hidden" style="margin-bottom: var(--space-20);">
+                        <div class="card__body">
+                            <div class="card-title-row">
+                                <div>
+                                    <span class="editorial-card-kicker">Separate Workflow</span>
+                                    <h3>Request Week-Off Exchange</h3>
+                                    <p class="card-subtitle">Propose working on a weekly off day in exchange for taking leave on a working day.</p>
+                                </div>
+                            </div>
+                            <div class="wo-policy-banner" role="note">
+                                <p><strong>Advance notice (provisional):</strong> Requests must be submitted at least <strong>48 hours</strong> before 00:00 of the earlier selected date (verified using server time).</p>
+                                <p><strong>Employee-proposed dates:</strong> Individual shift and weekly-off schedules are not stored in the system; HR verifies both dates before deciding.</p>
+                                <p><strong>Approval vs. completion:</strong> HR approval records agreement to the exchange only. It does not automatically mark leave as paid, verify week-off work completion, or alter payroll.</p>
+                            </div>
+                            <form id="weekOffExchangeForm" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="woWorkDate" class="form-label form-label--required">Proposed week-off work date</label>
+                                        <input type="date" id="woWorkDate" class="form-control" required>
+                                        <p class="form-hint">Employee-proposed off day you plan to work.</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="woLeaveDate" class="form-label form-label--required">Requested working-day leave date</label>
+                                        <input type="date" id="woLeaveDate" class="form-control" required>
+                                        <p class="form-hint">Employee-proposed working day requested off in exchange.</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="woReason" class="form-label form-label--required">Reason</label>
+                                    <textarea id="woReason" class="form-control" rows="3" maxlength="2000" placeholder="Explain the planned week-off work and requested exchange leave day..." required></textarea>
+                                </div>
+                                <p id="woFormError" class="form-error-text" role="alert"></p>
+                                <div class="form-actions">
+                                    <button type="button" id="cancelWeekOffFormBtn" class="btn btn--secondary">Cancel</button>
+                                    <button type="submit" id="submitWeekOffBtn" class="btn btn--primary">Submit Exchange Request</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="weekOffSummaryStrip" class="dir-summary-strip hidden"></div>
+                    <div id="weekOffExchangeList" class="requests-list"></div>
+                </div>
+
+                <!-- Work-From-Home (WFH) Request & HR Review Panel -->
+                <div id="wfhRequestPanel" class="hidden" role="tabpanel" aria-labelledby="tabWfhRequests">
+                    <div id="wfhRequestFormCard" class="card hidden" style="margin-bottom: var(--space-20);">
+                        <div class="card__body">
+                            <div class="card-title-row">
+                                <div>
+                                    <span class="editorial-card-kicker">Separate Workflow</span>
+                                    <h3>Request Work From Home</h3>
+                                    <p class="card-subtitle">Submit a partial-day or full-day remote work request for HR review.</p>
+                                </div>
+                            </div>
+                            <div class="wo-policy-banner" role="note">
+                                <p><strong>Partial-day WFH (provisional 48h notice):</strong> Requires at least <strong>48 hours</strong> of advance notice before the requested remote start time (verified using server time). This anchor is provisional pending HR confirmation.</p>
+                                <p><strong>Full-day WFH deadline:</strong> HR has not yet confirmed the advance-notice deadline or shift-start policy for full-day WFH requests; requests are submitted for HR review without an assumed 48-hour cutoff.</p>
+                                <p><strong>Approval scope:</strong> HR approval records request consent only. It does not automatically change clock-in/out behavior, attendance classification, leave balances, timesheets, or payroll.</p>
+                            </div>
+                            <form id="wfhRequestForm" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="wfhRequestType" class="form-label form-label--required">WFH Type</label>
+                                        <select id="wfhRequestType" class="form-control" required>
+                                            <option value="PARTIAL_DAY" selected>Partial-Day WFH</option>
+                                            <option value="FULL_DAY">Full-Day WFH</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="wfhWorkDate" class="form-label form-label--required">Date</label>
+                                        <input type="date" id="wfhWorkDate" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div id="wfhTimeFields" class="form-row">
+                                    <div class="form-group">
+                                        <label for="wfhStartTime" class="form-label form-label--required">Remote Start Time</label>
+                                        <input type="time" id="wfhStartTime" class="form-control" required>
+                                        <p class="form-hint">Business timezone (Asia/Kolkata).</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="wfhEndTime" class="form-label form-label--required">Remote End Time</label>
+                                        <input type="time" id="wfhEndTime" class="form-control" required>
+                                        <p class="form-hint">Must be later than start time.</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="wfhReason" class="form-label form-label--required">Reason</label>
+                                    <textarea id="wfhReason" class="form-control" rows="3" maxlength="2000" placeholder="Explain why you are requesting remote work..." required></textarea>
+                                </div>
+                                <p id="wfhFormError" class="form-error-text" role="alert"></p>
+                                <div class="form-actions">
+                                    <button type="button" id="cancelWfhFormBtn" class="btn btn--secondary">Cancel</button>
+                                    <button type="submit" id="submitWfhBtn" class="btn btn--primary">Submit WFH Request</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="wfhSummaryStrip" class="dir-summary-strip hidden"></div>
+                    <div id="wfhRequestList" class="requests-list"></div>
+                </div>
             </section>
 
             <!-- Payroll Section -->
@@ -1450,33 +1574,10 @@
                 <div class="section-header section-header--editorial">
                     <div class="section-heading">
                         <h2>Settings</h2>
-                        <p class="section-subtitle">Customize workspace appearance and review your verified Clerk identity.</p>
+                        <p class="section-subtitle">Review your verified Clerk identity and account details.</p>
                     </div>
                 </div>
                 <div class="settings-stack">
-                    <div class="card">
-                        <div class="card__body">
-                            <div class="card-title-row">
-                                <div>
-                                    <h3>Appearance</h3>
-                                    <p class="card-subtitle">Switch between the warm editorial light canvas and refined dark mode.</p>
-                                </div>
-                            </div>
-                            <div class="settings-row">
-                                <div class="settings-row-info">
-                                    <span id="darkModeLabel" class="settings-row-title">Dark Mode</span>
-                                    <p class="settings-row-desc">Applies high-contrast dark surfaces across every screen and saves automatically in this browser.</p>
-                                </div>
-                                <button type="button" id="darkModeToggle" class="theme-switch" role="switch" aria-checked="false" aria-labelledby="darkModeLabel">
-                                    <span class="theme-switch-track" aria-hidden="true">
-                                        <span class="theme-switch-thumb"></span>
-                                    </span>
-                                    <span id="darkModeStateText" class="theme-switch-label">Off</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="card editorial-info-card">
                         <div class="card__body">
                             <div class="card-title-row">
@@ -1789,5 +1890,7 @@
     <script src="charts-engine.js"></script>
     <script src="dashboard-analytics.js"></script>
     <script src="modules-overhaul.js"></script>
+    <script src="week-off-exchange.js"></script>
+    <script src="wfh-requests.js"></script>
 </body>
 </html>

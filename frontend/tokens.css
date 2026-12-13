@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Kanishk Services HRM — Centralized Design Token System (Phase 1)
+   Kanishk Services HRM — Centralized Design Token System (Light Theme)
    Warm neutral off-white canvas, elevated paper cards, disciplined tabular
    typography, selective editorial/architectural warm accents, and WCAG AA
-   verified light & dark themes.
+   verified light theme tokens.
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: light only;
 
   /* ------------------------------------------------------------------------
      1. Core Surface Palette (Exact Phase 1 Tokens)
@@ -84,6 +84,7 @@
   --status-warning-border: #F2D0B6;
 
   --status-error-fg: #BE123C;
+  --status-error-hover: #9F1239;
   --status-error-dot: #E11D48;
   --status-error-bg: #FFF1F2;
   --status-error-border: #FECDD3;
@@ -280,96 +281,4 @@
   --letter-spacing-label: var(--tracking-label);
   --radius-sm: var(--radius-control);
   --radius-base: var(--radius-input);
-}
-
-/* ==========================================================================
-   Dark Mode Theme Overrides
-   Preserves existing localStorage['kanishk_hrm_theme'] + [data-color-scheme="dark"]
-   ========================================================================== */
-[data-color-scheme="dark"] {
-  color-scheme: dark;
-
-  --bg-app: #141413;
-  --bg-card: #1C1C1B;
-  --bg-elevated: #222220;
-  --bg-subtle: #191918;
-  --bg-muted: #2A2A28;
-  --bg-hover: #32322F;
-  --bg-active: #3B3B37;
-
-  --text-primary: #F4F4F2;
-  --text-secondary: #A6A6A2;
-  --text-muted: #787874;
-  --text-meta: #9A9A95;
-
-  --border-default: #2E2E2B;
-  --border-subtle: #252522;
-  --border-strong: #3E3E3A;
-  --border-hairline: #33332F;
-
-  --accent-ink: #F4F4F2;
-  --accent-ink-hover: #E2E2DE;
-  --accent-ink-active: #D4D4CF;
-  --accent-ink-contrast: #111111;
-  --accent-ink-soft: rgba(244, 244, 242, 0.10);
-
-  --accent-blue: #60A5FA;
-  --accent-blue-hover: #93C5FD;
-  --accent-blue-soft: rgba(96, 165, 250, 0.14);
-  --accent-blue-border: rgba(96, 165, 250, 0.30);
-
-  --accent-green: #4ADE80;
-  --accent-green-text: #4ADE80;
-  --accent-green-soft: rgba(74, 222, 128, 0.14);
-  --accent-green-border: rgba(74, 222, 128, 0.30);
-
-  --accent-pink: #F472B6;
-  --accent-pink-soft: rgba(244, 114, 182, 0.14);
-  --accent-pink-border: rgba(244, 114, 182, 0.30);
-
-  --accent-editorial: #E08A48;
-  --accent-editorial-hover: #EB9E62;
-  --accent-warm-brown: #C48A5A;
-  --accent-editorial-soft: rgba(224, 138, 72, 0.15);
-  --accent-editorial-border: rgba(224, 138, 72, 0.34);
-
-  --status-success-fg: #4ADE80;
-  --status-success-dot: #22C55E;
-  --status-success-bg: rgba(34, 197, 94, 0.14);
-  --status-success-border: rgba(34, 197, 94, 0.32);
-
-  --status-info-fg: #60A5FA;
-  --status-info-dot: #3B82F6;
-  --status-info-bg: rgba(59, 130, 246, 0.14);
-  --status-info-border: rgba(59, 130, 246, 0.32);
-
-  --status-warning-fg: #E08A48;
-  --status-warning-dot: #E08A48;
-  --status-warning-bg: rgba(224, 138, 72, 0.15);
-  --status-warning-border: rgba(224, 138, 72, 0.34);
-
-  --status-error-fg: #FB7185;
-  --status-error-dot: #F43F5E;
-  --status-error-bg: rgba(244, 63, 94, 0.15);
-  --status-error-border: rgba(244, 63, 94, 0.34);
-
-  --status-neutral-fg: #B8B8B3;
-  --status-neutral-dot: #8C8C87;
-  --status-neutral-bg: rgba(244, 244, 242, 0.08);
-  --status-neutral-border: #383834;
-
-  --chart-gridline: #2E2E2B;
-  --chart-axis-text: #9A9A95;
-  --chart-tooltip-bg: #F4F4F2;
-  --chart-tooltip-fg: #111111;
-
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 16px 38px -10px rgba(0, 0, 0, 0.62);
-  --shadow-popover: 0 12px 30px -6px rgba(0, 0, 0, 0.56);
-
-  --focus-ring-color: rgba(244, 244, 242, 0.28);
-
-  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A6A6A2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
 }

@@ -61,6 +61,48 @@ All analytics endpoints require a valid Clerk RS256 Bearer JWT. Server-side RBAC
 | `GET` | `/api/analytics/organization/overview` | HR / Admin | `startDate`, `endDate`, `groupBy` |
 | `POST` | `/api/analytics/generate` | Role-scoped | JSON body: `employeeId`, `employeeIds`, `departmentId`, `metric`, `chartType`, `groupBy`, `startDate`, `endDate` |
 
+## Week-Off Exchange Workflow (`/api/week-off-exchanges`)
+
+Separate from ordinary `/api/leave-requests`. Preserves ordinary leave and does **not** automatically alter attendance, leave balances, or payroll calculations.
+
+| Method | Path | Roles | Request / Notes |
+| --- | --- | --- | --- |
+| `GET` | `/api/week-off-exchanges` | Authenticated employee | Lists the signed-in employee's own week-off exchange requests (`submittedAt desc`). |
+| `GET` | `/api/week-off-exchanges/all` | `HR`, `ADMIN` | Lists all employees' week-off exchange requests with employee name, code, department, and reviewer. |
+| `POST` | `/api/week-off-exchanges` | Authenticated employee | JSON body: `{ "proposedWorkDate": "YYYY-MM-DD", "requestedLeaveDate": "YYYY-MM-DD", "reason": "..." }`. |
+| `POST` | `/api/week-off-exchanges/{id}/cancel` | Owner only | Cancels own `PENDING` request (`403` for non-owners, `409` if already decided/cancelled). |
+| `POST` | `/api/week-off-exchanges/{id}/approve` | `HR`, `ADMIN` | Optional JSON body: `{ "decisionNote": "..." }`. Records `hr_approval` + `hr_audit` (`409` on repeat decision). |
+| `POST` | `/api/week-off-exchanges/{id}/reject` | `HR`, `ADMIN` | Optional JSON body: `{ "decisionNote": "..." }`. Records `hr_approval` + `hr_audit` (`409` on repeat decision). |
+
+### Provisional Policy & Validation Rules
+- **48-Hour Advance Notice (Provisional — pending HR confirmation):** Server time must be at least 48 hours before `00:00` of the earlier of `proposedWorkDate` and `requestedLeaveDate` in the configured business timezone (`hrm.zone`, default `Asia/Kolkata`). Exactly 48 hours is permitted; less than 48 hours returns `400`.
+- **Employee-Proposed Dates:** Because the current schema has no per-employee shift/week-off schedule table, responses include `datesEmployeeProposed: true` and `scheduleValidated: false` for HR verification.
+- **Approval vs. Completion:** Responses include `workCompletionVerified: false` to keep approval distinct from verified completion of the week-off work.
+- **Conflict Checks:** Rejects `proposedWorkDate == requestedLeaveDate` (`400`), overlapping active (`PENDING`/`APPROVED`) exchange requests (`409`), and overlapping active (`PENDING`/`APPROVED`) ordinary leave requests (`409`).
+
+## Work-From-Home (WFH) Requests
+
+Separate request and HR review workflow for **Partial-Day** and **Full-Day** WFH. Does **not** alter clock-in/out, attendance classification, leave balances, timesheets, or payroll calculations.
+
+| Method | Path | Roles | Request / Notes |
+| --- | --- | --- | --- |
+| `GET` | `/api/wfh-requests` | Authenticated employee | Lists the signed-in employee's own WFH requests (`submittedAt desc`). |
+| `GET` | `/api/wfh-requests/all` | `HR`, `ADMIN` | Lists all employees' WFH requests with employee name, code, department, and reviewer. |
+| `POST` | `/api/wfh-requests` | Authenticated employee | JSON body: `{ "requestType": "PARTIAL_DAY" \| "FULL_DAY", "workDate": "YYYY-MM-DD", "startTime": "HH:mm" (partial only), "endTime": "HH:mm" (partial only), "reason": "..." }`. |
+| `POST` | `/api/wfh-requests/{id}/cancel` | Owner only | Cancels own `PENDING` request (`403` for non-owners, `409` if already decided/cancelled). |
+| `POST` | `/api/wfh-requests/{id}/approve` | `HR`, `ADMIN` | Optional JSON body: `{ "decisionNote": "..." }`. Records `hr_approval` + `hr_audit` (`409` on repeat decision). |
+| `POST` | `/api/wfh-requests/{id}/reject` | `HR`, `ADMIN` | Optional JSON body: `{ "decisionNote": "..." }`. Records `hr_approval` + `hr_audit` (`409` on repeat decision). |
+
+### WFH Policy & Validation Notes
+- **Partial-Day Advance Notice (Provisional — pending HR confirmation):** Server time must be at least 48 hours before `workDate + startTime` in `hrm.zone` (default `Asia/Kolkata`). Exactly 48 hours is permitted; less than 48 hours returns `400`. Responses include `advanceNoticePolicy: "PROVISIONAL_48H_PARTIAL_START"`.
+- **Full-Day Advance Notice (Unconfirmed):** No deadline is enforced yet because HR has not confirmed the full-day notice window or shift-start anchor. Responses include `advanceNoticePolicy: "UNCONFIRMED_FULL_DAY_DEADLINE"`.
+- **Validation & Overlap Checks:** Rejects `endTime <= startTime` (`400`), missing `startTime`/`endTime` on `PARTIAL_DAY` (`400`), `startTime`/`endTime` supplied on `FULL_DAY` (`400`), overlapping active (`PENDING`/`APPROVED`) WFH requests on the same `workDate` (`409`; adjacent non-overlapping partial windows are permitted), and overlapping active ordinary leave (`409`).
+- **Scope Flag:** Responses include `attendanceEnforcementActive: false` because attendance/payroll integration is pending HR policy confirmation.
+
+### Supabase Edge Function Integration (Deployment Order)
+- The authoritative Supabase `api` Edge Function router is tracked at `supabase/functions/api/index.ts` and delegates `/week-off-exchanges` to `supabase/functions/api/week-off-exchange.ts` and `/wfh-requests` to `supabase/functions/api/wfh-requests.ts` (preserving Clerk RS256 JWKS verification, RBAC, and existing routes).
+- **Required deployment order:** (1) back up Supabase PostgreSQL, (2) apply `supabase/migrations/20261213_week_off_exchange.sql` and `supabase/migrations/20261213_wfh_requests.sql` in staging then production, (3) deploy the `api` Edge Function (`verify_jwt: false`, Clerk JWKS verified inside `index.ts`), and (4) publish `frontend/` to GitHub Pages.
+
 ### Standardized Chart Response Contract
 
 ```json

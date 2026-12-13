@@ -98,6 +98,41 @@ create table if not exists public.hr_leave (
     check (end_date >= start_date)
 );
 
+create table if not exists public.hr_week_off_exchange (
+    id uuid primary key,
+    employee_id uuid not null references public.hr_employee(id),
+    proposed_work_date date not null,
+    requested_leave_date date not null,
+    reason varchar(2000) not null,
+    status varchar(20) not null check (status in ('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED')),
+    submitted_at timestamp with time zone not null,
+    reviewer_id uuid references public.hr_user(id),
+    decision_note varchar(2000),
+    decided_at timestamp with time zone,
+    cancelled_at timestamp with time zone,
+    check (proposed_work_date <> requested_leave_date)
+);
+
+create table if not exists public.hr_wfh_request (
+    id uuid primary key,
+    employee_id uuid not null references public.hr_employee(id),
+    request_type varchar(16) not null check (request_type in ('PARTIAL_DAY', 'FULL_DAY')),
+    work_date date not null,
+    start_time time,
+    end_time time,
+    reason varchar(2000) not null,
+    status varchar(20) not null check (status in ('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED')),
+    submitted_at timestamp with time zone not null,
+    reviewer_id uuid references public.hr_user(id),
+    decision_note varchar(2000),
+    decided_at timestamp with time zone,
+    cancelled_at timestamp with time zone,
+    check (
+        (request_type = 'FULL_DAY' and start_time is null and end_time is null)
+        or (request_type = 'PARTIAL_DAY' and start_time is not null and end_time is not null and end_time > start_time)
+    )
+);
+
 create table if not exists public.hr_payroll (
     id uuid primary key,
     timesheet_id uuid not null unique references public.hr_sheet(id),
@@ -224,6 +259,12 @@ create index if not exists idx_hr_session_timesheet on public.hr_session(timeshe
 create index if not exists idx_hr_sheet_employee on public.hr_sheet(employee_id);
 create index if not exists idx_hr_leave_employee on public.hr_leave(employee_id);
 create index if not exists idx_hr_leave_status on public.hr_leave(status);
+create index if not exists idx_hr_week_off_exchange_employee on public.hr_week_off_exchange(employee_id);
+create index if not exists idx_hr_week_off_exchange_status on public.hr_week_off_exchange(status);
+create index if not exists idx_hr_week_off_exchange_dates on public.hr_week_off_exchange(employee_id, proposed_work_date, requested_leave_date);
+create index if not exists idx_hr_wfh_request_employee on public.hr_wfh_request(employee_id, submitted_at desc);
+create index if not exists idx_hr_wfh_request_status on public.hr_wfh_request(status, submitted_at desc);
+create index if not exists idx_hr_wfh_request_date on public.hr_wfh_request(employee_id, work_date);
 create index if not exists idx_hr_payroll_employee on public.hr_payroll(employee_id);
 create index if not exists idx_hr_goal_employee on public.hr_goal(employee_id);
 create index if not exists idx_hr_enrollment_module on public.hr_enrollment(module_id);
@@ -244,7 +285,7 @@ declare
     tbl text;
     hrm_tables text[] := array[
         'hr_role', 'hr_user', 'hr_user_role', 'hr_department', 'hr_employee',
-        'hr_token', 'hr_sheet', 'hr_session', 'hr_leave', 'hr_payroll',
+        'hr_token', 'hr_sheet', 'hr_session', 'hr_leave', 'hr_week_off_exchange', 'hr_wfh_request', 'hr_payroll',
         'hr_goal', 'hr_module', 'hr_enrollment', 'hr_meeting', 'hr_attendee',
         'hr_job', 'hr_application', 'hr_approval', 'hr_calendar',
         'hr_office_hours', 'hr_audit'

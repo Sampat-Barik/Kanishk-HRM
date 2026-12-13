@@ -57,8 +57,23 @@ Kanishk-HRM/
 
 ## Appearance & Theme
 
-- **Light Mode (default):** Kanishk HRM Analytics warm-neutral theme.
-- **Dark Mode:** Classic charcoal-and-teal dark palette, toggleable from the **Settings** tab (saved per browser in `localStorage`).
+- **Light-Only Theme:** The application uses the Kanishk HRM warm-neutral light palette (`frontend/tokens.css`, `frontend/style.css`) with `Inter` typography across all screens. Dark-mode toggles, dark CSS overrides, and OS dark-scheme switches have been removed; legacy browser dark-mode preferences are safely ignored/cleared.
+
+## Work-From-Home (WFH) & Week-Off Exchange Status (`new-ui`)
+
+- **Frontend Source:** `frontend/` is the single source of truth deployed to GitHub Pages (both branch-based `main` Pages and the manual `.github/workflows/deploy-pages.yml` workflow, which generates `config.js` with `HRM_API_BASE`, `HRM_ANALYTICS_API_BASE`, and `CLERK_PUBLISHABLE_KEY`).
+- **Implemented Request & HR Review Workflows:**
+  - **Week-Off Exchange (`/api/week-off-exchanges`):** Provisional 48-hour server-clock advance notice before `00:00` of the earlier selected date (`Asia/Kolkata`). Dates are labeled employee-proposed (no per-employee shift table exists).
+  - **Partial-Day & Full-Day WFH (`/api/wfh-requests`):** Partial-day WFH enforces a provisional 48-hour server-clock notice before `workDate + startTime` (`Asia/Kolkata`). Full-day WFH has **no** enforced deadline because HR has not yet confirmed the full-day deadline or shift-start policy.
+- **Blocked Pending HR Policy Confirmation (Not Implemented):**
+  - Remote attendance enforcement on clock-in / location switch (Phase 4).
+  - Week-off work completion verification and paid-leave / payroll credit (Phase 5).
+  - Unapproved remote work -> leave-without-pay (LWP) and payroll deductions (Phase 6).
+  - One-way ordinary-leave conflict decision (`POST /api/leave-requests` does not yet block or flag overlapping WFH / week-off requests) and HR/Admin self-approval governance.
+- **Database Migrations (Required Order — Review & Apply to Staging First):**
+  1. `supabase/migrations/20261213_week_off_exchange.sql`
+  2. `supabase/migrations/20261213_wfh_requests.sql`
+- **Supabase Edge Function Snapshot Warning:** `supabase/functions/api/index.ts` was copied from deployed `api` v7 and wired to `./week-off-exchange.ts` and `./wfh-requests.ts`. Re-fetch and diff against the currently deployed `api` function before any staging or production deployment.
 
 ## Running the Spring Boot Backend
 
@@ -77,12 +92,23 @@ java -jar target\hrm-backend-0.0.1-SNAPSHOT.jar
 ## Tests
 
 ```powershell
-# Run workflow and schema/migration tests
+# 1. Spring Boot + H2 PostgreSQL-mode test suite (all modules + WFH + week-off exchange)
 .\mvnw.cmd test
 
-# Run tests against embedded PostgreSQL and package the JAR
-.\mvnw.cmd -Ppostgres-test clean package
+# 2. Real embedded PostgreSQL migration, RLS, constraint, and concurrency tests
+.\mvnw.cmd -Ppostgres-test test
+
+# 3. Portable frontend static, light-theme, DOM, and Pages config checks (Node 22+)
+node scripts/verify-frontend-static.mjs
+
+# 4. Supabase Edge Function handler unit/parity tests (MOCK SQL — NOT real Deno/Edge runtime)
+node scripts/verify-supabase-handlers.mjs
 ```
+
+- **Real PostgreSQL vs. Mock SQL:** `.\mvnw.cmd -Ppostgres-test test` runs against a real embedded PostgreSQL 14 instance (`io.zonky.test:embedded-postgres`), verifying both SQL migrations, idempotency, RLS, indexes, `CHECK` constraints, and two-thread `for update` concurrency. `node scripts/verify-supabase-handlers.mjs` uses an in-memory mock SQL layer and is **not** a substitute for real Edge Runtime verification.
+- **Staging Prerequisites for Unverified Runtime Checks:**
+  - **Real Edge Runtime:** Requires `deno` and `supabase` CLI (or a staging Supabase project) with both migrations applied before deploying `supabase/functions/api/` (`verify_jwt: false`).
+  - **Authenticated Browser Checks:** Requires approved Clerk-provisioned test accounts (public self-sign-up is disabled) to visually verify dashboard, Settings, WFH, week-off exchange, and HR review queues.
 
 ## Environment Variables
 

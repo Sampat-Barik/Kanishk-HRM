@@ -21,10 +21,8 @@
         performance:  { index: '11', group: 'People & Operations', label: 'Performance',          keywords: 'goals reviews progress tasks milestones performance', inMore: true },
         hierarchy:    { index: '12', group: 'Organization',        label: 'Org Hierarchy',        keywords: 'org chart structure departments reporting hierarchy graph', hrOnly: true, inMore: true },
         reports:      { index: '13', group: 'Analytics',           label: 'Reports & Analytics',  keywords: 'reports analytics chart builder export csv metrics studio', inMore: true },
-        settings:     { index: '14', group: 'Account',             label: 'Settings',             keywords: 'theme dark mode appearance profile account' }
+        settings:     { index: '14', group: 'Account',             label: 'Settings',             keywords: 'profile account identity settings' }
     };
-
-    const THEME_KEY = 'kanishk_hrm_theme';
 
     function isHrVisible() {
         return document.body.classList.contains('show-hr-only');
@@ -73,44 +71,11 @@
         }
         if (willOpen && menuId === 'profileMenuPopover') {
             syncProfileMenuIdentity();
-            syncThemeControls();
         }
     }
 
     /* ----------------------------------------------------------------------
-       2. Theme Synchronization (Settings Switch, Profile Menu, Login Screen)
-       ---------------------------------------------------------------------- */
-    function isDarkThemeActive() {
-        return document.documentElement.getAttribute('data-color-scheme') === 'dark';
-    }
-
-    function syncThemeControls() {
-        const isDark = isDarkThemeActive();
-        const profileThemeLabel = document.getElementById('profileMenuThemeLabel');
-        if (profileThemeLabel) {
-            profileThemeLabel.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
-        }
-        const darkModeToggle = document.getElementById('darkModeToggle');
-        const darkModeStateText = document.getElementById('darkModeStateText');
-        if (darkModeToggle) darkModeToggle.setAttribute('aria-checked', String(isDark));
-        if (darkModeStateText) darkModeStateText.textContent = isDark ? 'On' : 'Off';
-    }
-
-    function toggleThemePreference() {
-        const nextIsDark = !isDarkThemeActive();
-        if (nextIsDark) {
-            document.documentElement.setAttribute('data-color-scheme', 'dark');
-        } else {
-            document.documentElement.removeAttribute('data-color-scheme');
-        }
-        try {
-            localStorage.setItem(THEME_KEY, nextIsDark ? 'dark' : 'light');
-        } catch (_) {}
-        syncThemeControls();
-    }
-
-    /* ----------------------------------------------------------------------
-       3. Breadcrumbs, Active More-Pill Sync & Profile Identity Sync
+       2. Breadcrumbs, Active More-Pill Sync & Profile Identity Sync
        ---------------------------------------------------------------------- */
     function updateShellNavigationState(sectionName) {
         const meta = SECTION_META[sectionName] || SECTION_META.dashboard;
@@ -275,27 +240,17 @@
             });
         });
 
-        items.push(
-            {
-                id: 'act:profile',
-                title: 'Edit My Profile',
-                subtitle: 'Account action',
-                badge: 'Action',
-                keywords: 'edit profile phone address emergency contact account',
-                run: () => {
-                    const btn = document.getElementById('headerProfileBtn');
-                    if (btn) btn.click();
-                }
-            },
-            {
-                id: 'act:theme',
-                title: isDarkThemeActive() ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-                subtitle: 'Appearance preference',
-                badge: 'Theme',
-                keywords: 'theme dark light appearance color mode',
-                run: () => toggleThemePreference()
+        items.push({
+            id: 'act:profile',
+            title: 'Edit My Profile',
+            subtitle: 'Account action',
+            badge: 'Action',
+            keywords: 'edit profile phone address emergency contact account',
+            run: () => {
+                const btn = document.getElementById('headerProfileBtn');
+                if (btn) btn.click();
             }
-        );
+        });
 
         return items;
     }
@@ -523,20 +478,8 @@
         });
 
         document.querySelectorAll('#profileMenuPopover .dropdown-item').forEach(item => {
-            if (item.id !== 'profileMenuThemeBtn') {
-                item.addEventListener('click', () => closeAllPopovers(null));
-            }
+            item.addEventListener('click', () => closeAllPopovers(null));
         });
-
-        // Theme toggles on Login screen & Profile dropdown
-        document.getElementById('loginThemeToggle')?.addEventListener('click', toggleThemePreference);
-        document.getElementById('profileMenuThemeBtn')?.addEventListener('click', () => {
-            toggleThemePreference();
-        });
-        document.getElementById('darkModeToggle')?.addEventListener('click', () => {
-            setTimeout(syncThemeControls, 10);
-        });
-        syncThemeControls();
 
         // Password visibility toggle on Login screen
         const pwdToggle = document.getElementById('togglePasswordBtn');
