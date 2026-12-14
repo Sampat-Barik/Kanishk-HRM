@@ -5,6 +5,7 @@ COPY pom.xml mvnw ./
 COPY .mvn .mvn
 RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw dependency:go-offline -B
 COPY src src
+COPY frontend frontend
 COPY integration integration
 RUN ./mvnw package -DskipTests -B
 

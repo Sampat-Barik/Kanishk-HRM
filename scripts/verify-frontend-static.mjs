@@ -83,4 +83,20 @@ assert.equal(sandbox.window.HRM_API_BASE, "https://sppmbetepxgtyzdisgcq.supabase
 assert.equal(sandbox.window.HRM_ANALYTICS_API_BASE, "https://sppmbetepxgtyzdisgcq.supabase.co/functions/v1/analytics");
 assert.equal(sandbox.window.CLERK_PUBLISHABLE_KEY, "pk_test_example");
 
+// Verify frontend/config.js resolves /api on self-hosted /hrm/ (port 443) and keeps Supabase fallback on GitHub Pages
+const configJs = fs.readFileSync(path.join(frontendDir, "config.js"), "utf8");
+const selfHosted = { window: { location: { port: "", pathname: "/hrm/index.html" } } };
+vm.runInNewContext(configJs, selfHosted);
+assert.equal(selfHosted.window.HRM_API_BASE, "/api");
+assert.equal(selfHosted.window.HRM_ANALYTICS_API_BASE, "/api");
+
+const ghPages = { window: { location: { port: "", pathname: "/Kanishk-HRM/frontend/index.html" } } };
+vm.runInNewContext(configJs, ghPages);
+assert.equal(ghPages.window.HRM_API_BASE, "https://sppmbetepxgtyzdisgcq.supabase.co/functions/v1/api");
+assert.equal(ghPages.window.HRM_ANALYTICS_API_BASE, "https://sppmbetepxgtyzdisgcq.supabase.co/functions/v1/analytics");
+
+// Verify Dockerfile copies frontend/ so Spring Boot JAR packages /static/hrm
+const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8");
+assert.ok(dockerfile.includes("COPY frontend frontend"), "Dockerfile must COPY frontend frontend for self-hosted builds");
+
 console.log(`Frontend static & Pages config audit passed (${jsFiles.length} JS files, ${ids.length} unique DOM IDs).`);
