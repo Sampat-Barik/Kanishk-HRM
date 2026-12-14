@@ -512,6 +512,11 @@ select[multiple].form-control {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .highlight {
@@ -4547,10 +4552,12 @@ kbd {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-12);
+  width: 100%;
   max-width: var(--content-max-width);
   margin: 0 auto var(--space-16);
-  padding-bottom: var(--space-12);
+  padding: 0 2px var(--space-12);
   border-bottom: 1px solid var(--border-subtle);
+  box-sizing: border-box;
 }
 
 .breadcrumbs {
@@ -4591,6 +4598,10 @@ kbd {
   letter-spacing: var(--tracking-editorial);
   text-transform: uppercase;
   color: var(--accent-warm-brown);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Selective Editorial Accents for Info Cards & Profiles */
@@ -4760,6 +4771,8 @@ kbd {
   border-bottom: 1px solid var(--border-default);
   width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
 .tab-btn {
@@ -6977,8 +6990,7 @@ kbd {
   color: var(--status-error-fg);
 }
 
-.form-control:user-invalid,
-.form-control:invalid:not(:placeholder-shown):not(:focus) {
+.form-control:user-invalid:not(:focus) {
   border-color: var(--status-error-border);
 }
 
