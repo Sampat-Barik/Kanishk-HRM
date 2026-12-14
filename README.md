@@ -57,7 +57,7 @@ Kanishk-HRM/
 
 ## Appearance & Theme
 
-- **Light-Only Theme:** The application uses the Kanishk HRM warm-neutral light palette (`frontend/tokens.css`, `frontend/style.css`) with `Inter` typography across all screens. Dark-mode toggles, dark CSS overrides, and OS dark-scheme switches have been removed; legacy browser dark-mode preferences are safely ignored/cleared.
+- **Light-Only Theme:** The application uses the Kanishk brand light palette (`frontend/tokens.css`, `frontend/style.css` — white/light-gray surfaces, `#0c1232` navy primary text and structural elements, `#fcb500` yellow primary actions/accents, `#2563eb` blue secondary accents) with `Poppins` typography across all screens. Dark-mode toggles, dark CSS overrides, and OS dark-scheme switches have been removed; legacy browser dark-mode preferences are safely ignored/cleared.
 
 ## Work-From-Home (WFH) & Week-Off Exchange Status (`new-ui`)
 

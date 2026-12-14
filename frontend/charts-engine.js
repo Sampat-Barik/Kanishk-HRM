@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    const PALETTE = ['#2563EB', '#16A34A', '#EC4899', '#C56A24', '#784019', '#111111'];
+    const PALETTE = ['#2563EB', '#FCB500', '#0C1232', '#00D2FF', '#16A34A', '#162456'];
     let uidCounter = 0;
 
     function uid(prefix) {
@@ -998,10 +998,10 @@
         const typeOrder = Object.keys(groups);
         const typeColor = {
             DEPARTMENT: '#2563EB',
-            EMPLOYEE: '#111111',
+            EMPLOYEE: '#0C1232',
             TRAINING_MODULE: '#16A34A',
-            MEETING: '#C56A24',
-            ORGANIZATION: '#784019'
+            MEETING: '#FCB500',
+            ORGANIZATION: '#162456'
         };
 
         const W = 720;
@@ -1014,7 +1014,7 @@
             const x = colStep * (cIdx + 1);
             const yStep = (H - 56) / Math.max(1, list.length);
             list.forEach((n, rIdx) => {
-                pos[n.id] = { x, y: 36 + yStep * (rIdx + 0.5), color: typeColor[t] || '#737373', node: n };
+                pos[n.id] = { x, y: 36 + yStep * (rIdx + 0.5), color: typeColor[t] || '#64748B', node: n };
             });
         });
 

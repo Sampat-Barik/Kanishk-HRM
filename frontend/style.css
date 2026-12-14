@@ -165,17 +165,20 @@ pre {
 }
 
 .btn--primary {
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
-  box-shadow: var(--shadow-xs);
+  background-color: var(--yellow-primary);
+  color: var(--navy-primary);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-yellow);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background-color: var(--color-accent-hover);
+  background-color: var(--yellow-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .btn--primary:active:not(:disabled) {
-  background-color: var(--color-accent-active);
+  background-color: var(--yellow-hover);
 }
 
 .btn--secondary {
@@ -682,11 +685,11 @@ select[multiple].form-control {
 }
 
 .editorial-serif {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--accent-warm-brown);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-display);
+  color: var(--blue-accent);
 }
 
 .login-hero-copy {
@@ -976,9 +979,9 @@ body.sidebar-open {
 }
 
 .topnav-pills .nav-link.active {
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
-  box-shadow: 0 4px 12px rgba(17, 17, 20, 0.16);
+  background-color: var(--navy-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Right Circular Utility Buttons */
@@ -2347,11 +2350,11 @@ body.sidebar-open {
   font-variant-numeric: tabular-nums;
 }
 
-/* 5. Editorial Dark Ink Insights Card (Disciplined, No Glassmorphism or Gradients) */
+/* 5. Editorial Navy Insights Card (Disciplined, Brand Navy Surface) */
 .insight-card {
-  background-color: #111111;
-  border-color: #262626;
-  color: #FFFFFF;
+  background-color: var(--navy-primary);
+  border-color: var(--navy-light);
+  color: var(--white);
 }
 
 .insight-card:hover {
@@ -6125,13 +6128,13 @@ kbd {
 .premium-insight-cta {
   align-self: flex-start;
   background-color: rgba(255, 255, 255, 0.94);
-  color: #111111;
+  color: var(--navy-primary);
   border-color: transparent;
 }
 
 .premium-insight-cta:hover {
-  background-color: #FFFFFF;
-  color: #111111;
+  background-color: var(--white);
+  color: var(--navy-primary);
 }
 
 .premium-insight-segments {

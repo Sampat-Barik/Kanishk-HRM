@@ -1,154 +1,209 @@
 /* ==========================================================================
-   Kanishk Services HRM — Centralized Design Token System (Light Theme)
-   Warm neutral off-white canvas, elevated paper cards, disciplined tabular
-   typography, selective editorial/architectural warm accents, and WCAG AA
-   verified light theme tokens.
+   Kanishk Services HRM — Brand Design Token System (Light-Only Theme)
+   Navy structural ink, yellow primary actions & accents, blue secondary
+   accents, crisp light-gray/white surfaces, and Poppins typography.
    ========================================================================== */
 
 :root {
   color-scheme: light only;
 
   /* ------------------------------------------------------------------------
-     1. Core Surface Palette (Exact Phase 1 Tokens)
+     1. Official Kanishk Brand & Neutral Tokens
      ------------------------------------------------------------------------ */
-  --bg-app: #F0F0EE;
-  --bg-card: #FAFAF9;
-  --bg-elevated: #FFFFFF;
-  --bg-subtle: #F5F5F3;
-  --bg-muted: #E9E9E6;
-  --bg-hover: #E5E5E1;
-  --bg-active: #DCDBD6;
+  /* Brand Colors */
+  --navy-darkest: #040816;
+  --navy-dark: #070e28;
+  --navy-primary: #0c1232;
+  --navy-surface: #10193d;
+  --navy-light: #162456;
 
-  /* ------------------------------------------------------------------------
-     2. Typography Ink Palette
-     ------------------------------------------------------------------------ */
-  --text-primary: #111111;
-  --text-secondary: #737373;
-  --text-muted: #A3A3A3;
-  /* WCAG AA accessible tertiary for small interactive/meta labels on #FAFAF9/#FFFFFF */
-  --text-meta: #666666;
+  --yellow-primary: #fcb500;
+  --yellow-hover: #e5a400;
+  --yellow-light: #ffc933;
+  --yellow-pale: #fff8e6;
 
-  /* ------------------------------------------------------------------------
-     3. Borders & Architectural Hairlines
-     ------------------------------------------------------------------------ */
-  --border-default: #E3E3E3;
-  --border-subtle: #ECECE9;
-  --border-strong: #CECEC9;
-  --border-hairline: #DCDCD7;
+  --blue-accent: #2563eb;
+  --blue-sky: #eaf2ff;
+  --blue-cyan: #00d2ff;
 
-  /* ------------------------------------------------------------------------
-     4. Brand, Interactive & Editorial Accent Palette
-     ------------------------------------------------------------------------ */
-  --accent-ink: #111111;
-  --accent-ink-hover: #262626;
-  --accent-ink-active: #000000;
-  --accent-ink-contrast: #FFFFFF;
-  --accent-ink-soft: rgba(17, 17, 17, 0.06);
+  /* Neutral Colors */
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
 
-  /* Semantic Data & Action Accents */
-  --accent-blue: #2563EB;
-  --accent-blue-hover: #1D4ED8;
-  --accent-blue-soft: rgba(37, 99, 235, 0.09);
-  --accent-blue-border: rgba(37, 99, 235, 0.24);
-
-  --accent-green: #16A34A;
-  --accent-green-text: #15803D;
-  --accent-green-soft: rgba(22, 163, 74, 0.10);
-  --accent-green-border: rgba(22, 163, 74, 0.26);
-
-  --accent-pink: #EC4899;
-  --accent-pink-soft: rgba(236, 72, 153, 0.10);
-  --accent-pink-border: rgba(236, 72, 153, 0.26);
-
-  /* Selective Editorial / Architectural Warm Accents */
-  --accent-editorial: #C56A24;
-  --accent-editorial-hover: #A8571B;
-  --accent-warm-brown: #784019;
-  --accent-editorial-soft: rgba(197, 106, 36, 0.10);
-  --accent-editorial-border: rgba(197, 106, 36, 0.28);
-
-  /* Semantic Status Tokens (WCAG AA contrast >= 4.5:1) */
-  --status-success-fg: #15803D;
-  --status-success-dot: #16A34A;
-  --status-success-bg: #ECFDF3;
-  --status-success-border: #BBF7D0;
-
-  --status-info-fg: #1D4ED8;
-  --status-info-dot: #2563EB;
-  --status-info-bg: #EFF6FF;
-  --status-info-border: #BFDBFE;
-
-  --status-warning-fg: #9A4D12;
-  --status-warning-dot: #C56A24;
-  --status-warning-bg: #FDF5EE;
-  --status-warning-border: #F2D0B6;
-
-  --status-error-fg: #BE123C;
-  --status-error-hover: #9F1239;
-  --status-error-dot: #E11D48;
-  --status-error-bg: #FFF1F2;
-  --status-error-border: #FECDD3;
-
-  --status-neutral-fg: #525252;
-  --status-neutral-dot: #737373;
-  --status-neutral-bg: #F4F4F2;
-  --status-neutral-border: #E3E3E3;
-
-  /* ------------------------------------------------------------------------
-     5. Chart & Data Visualization Palette Tokens
-     ------------------------------------------------------------------------ */
-  --chart-series-1: #2563EB;
-  --chart-series-2: #16A34A;
-  --chart-series-3: #EC4899;
-  --chart-series-4: #C56A24;
-  --chart-series-5: #784019;
-  --chart-series-6: #111111;
-  --chart-gridline: #E3E3E3;
-  --chart-axis-text: #737373;
-  --chart-tooltip-bg: #111111;
-  --chart-tooltip-fg: #FFFFFF;
-
-  /* ------------------------------------------------------------------------
-     6. Typography System (Max 2 Font Families: Inter + Instrument Serif)
-     ------------------------------------------------------------------------ */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
+  /* Typography */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-editorial: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
 
-  /* Disciplined Editorial & SaaS Type Scale */
-  --text-display-hero: clamp(2.5rem, 4.4vw, 3.5rem);     /* 40px - 56px */
-  --text-display-page: clamp(2.125rem, 3.2vw, 3rem);     /* 34px - 48px */
-  --text-display-metric: clamp(2.25rem, 3.4vw, 3.5rem);  /* 36px - 56px */
-  --text-heading-section: clamp(1.375rem, 1.8vw, 1.75rem); /* 22px - 28px */
-  --text-heading-card: 1.125rem;                          /* 18px */
-  --text-heading-card-lg: 1.25rem;                        /* 20px */
-  --text-body-lg: 1rem;                                   /* 16px */
-  --text-body: 0.875rem;                                  /* 14px */
-  --text-meta-size: 0.8125rem;                            /* 13px */
-  --text-caption: 0.75rem;                                /* 12px */
-  --text-micro: 0.6875rem;                                /* 11px */
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 3px rgba(12, 18, 50, 0.05);
+  --shadow-sm: 0 4px 6px -1px rgba(12, 18, 50, 0.06),
+               0 2px 4px -2px rgba(12, 18, 50, 0.04);
+  --shadow-md: 0 10px 20px -3px rgba(12, 18, 50, 0.08),
+               0 4px 6px -4px rgba(12, 18, 50, 0.04);
+  --shadow-lg: 0 20px 30px -8px rgba(12, 18, 50, 0.12),
+               0 8px 10px -6px rgba(12, 18, 50, 0.04);
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.06);
+  --shadow-yellow: 0 4px 16px rgba(252, 181, 0, 0.35);
+  --shadow-popover: var(--shadow-lg);
+
+  /* Layout */
+  --container-max: 1360px;
+  --gutter: 24px;
+  --topbar-height: 38px;
+  --navbar-height: 74px;
+  --header-total: calc(var(--topbar-height) + var(--navbar-height));
+  --header-height: var(--navbar-height);
+  --sidebar-width: 288px;
+  --content-max-width: var(--container-max);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Surface, Ink & Border Mapping (Light-Only)
+     ------------------------------------------------------------------------ */
+  --bg-app: var(--gray-100);
+  --bg-card: var(--white);
+  --bg-elevated: var(--white);
+  --bg-subtle: var(--gray-50);
+  --bg-muted: var(--gray-100);
+  --bg-hover: var(--gray-200);
+  --bg-active: var(--gray-300);
+
+  --text-primary: var(--navy-primary);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-400);
+  --text-meta: var(--gray-500);
+
+  --border-default: var(--gray-200);
+  --border-subtle: var(--gray-100);
+  --border-strong: var(--gray-300);
+  --border-hairline: var(--gray-200);
+
+  /* ------------------------------------------------------------------------
+     3. Brand Structural & Semantic Accents
+     ------------------------------------------------------------------------ */
+  /* Navy structural accent (active nav, brand mark, dark pills) */
+  --accent-ink: var(--navy-primary);
+  --accent-ink-hover: var(--navy-light);
+  --accent-ink-active: var(--navy-dark);
+  --accent-ink-contrast: var(--white);
+  --accent-ink-soft: rgba(12, 18, 50, 0.06);
+
+  /* Secondary Blue & Data Accents */
+  --accent-blue: var(--blue-accent);
+  --accent-blue-hover: #1d4ed8;
+  --accent-blue-soft: var(--blue-sky);
+  --accent-blue-border: rgba(37, 99, 235, 0.26);
+
+  --accent-green: #16a34a;
+  --accent-green-text: #15803d;
+  --accent-green-soft: rgba(22, 163, 74, 0.10);
+  --accent-green-border: rgba(22, 163, 74, 0.26);
+
+  --accent-pink: #ec4899;
+  --accent-pink-soft: rgba(236, 72, 153, 0.10);
+  --accent-pink-border: rgba(236, 72, 153, 0.26);
+
+  /* Brand Eyebrow / Tag Accents (high contrast on white/pale-yellow) */
+  --accent-editorial: var(--blue-accent);
+  --accent-editorial-hover: #1d4ed8;
+  --accent-warm-brown: var(--navy-primary);
+  --accent-editorial-soft: var(--yellow-pale);
+  --accent-editorial-border: rgba(252, 181, 0, 0.48);
+
+  /* Semantic Status Tokens (WCAG AA contrast >= 4.5:1) */
+  --status-success-fg: #15803d;
+  --status-success-dot: #16a34a;
+  --status-success-bg: #ecfdf3;
+  --status-success-border: #bbf7d0;
+
+  --status-info-fg: #1d4ed8;
+  --status-info-dot: var(--blue-accent);
+  --status-info-bg: var(--blue-sky);
+  --status-info-border: #bfdbfe;
+
+  --status-warning-fg: #854d0e;
+  --status-warning-dot: var(--yellow-hover);
+  --status-warning-bg: var(--yellow-pale);
+  --status-warning-border: #fde68a;
+
+  --status-error-fg: #be123c;
+  --status-error-hover: #9f1239;
+  --status-error-dot: #e11d48;
+  --status-error-bg: #fff1f2;
+  --status-error-border: #fecdd3;
+
+  --status-neutral-fg: var(--gray-700);
+  --status-neutral-dot: var(--gray-500);
+  --status-neutral-bg: var(--gray-100);
+  --status-neutral-border: var(--gray-200);
+
+  /* ------------------------------------------------------------------------
+     4. Chart & Data Visualization Palette Tokens
+     ------------------------------------------------------------------------ */
+  --chart-series-1: var(--blue-accent);
+  --chart-series-2: var(--yellow-primary);
+  --chart-series-3: var(--navy-primary);
+  --chart-series-4: var(--blue-cyan);
+  --chart-series-5: #16a34a;
+  --chart-series-6: var(--navy-light);
+  --chart-gridline: var(--gray-200);
+  --chart-axis-text: var(--gray-500);
+  --chart-tooltip-bg: var(--navy-primary);
+  --chart-tooltip-fg: var(--white);
+
+  /* ------------------------------------------------------------------------
+     5. Type Scale, Spacing & Motion Aliases
+     ------------------------------------------------------------------------ */
+  --text-display-hero: clamp(2.25rem, 4vw, 3.25rem);
+  --text-display-page: clamp(2rem, 3vw, 2.75rem);
+  --text-display-metric: clamp(2.125rem, 3.2vw, 3.25rem);
+  --text-heading-section: clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-heading-card: 1.125rem;
+  --text-heading-card-lg: 1.25rem;
+  --text-body-lg: 1rem;
+  --text-body: 0.875rem;
+  --text-meta-size: 0.8125rem;
+  --text-caption: 0.75rem;
+  --text-micro: 0.6875rem;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  --leading-display: 1.06;
-  --leading-tight: 1.22;
-  --leading-snug: 1.38;
-  --leading-normal: 1.5;
+  --leading-display: 1.12;
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.55;
 
-  --tracking-display: -0.035em;
-  --tracking-tight: -0.022em;
-  --tracking-normal: -0.005em;
+  --tracking-display: -0.025em;
+  --tracking-tight: -0.018em;
+  --tracking-normal: 0em;
   --tracking-label: 0.04em;
-  --tracking-editorial: 0.09em;
+  --tracking-editorial: 0.08em;
 
-  /* ------------------------------------------------------------------------
-     7. Spacing Scale (4px / 8px Base Grid)
-     ------------------------------------------------------------------------ */
   --space-0: 0;
   --space-2: 2px;
   --space-4: 4px;
@@ -158,7 +213,7 @@
   --space-12: 12px;
   --space-16: 16px;
   --space-20: 20px;
-  --space-24: 24px;
+  --space-24: var(--gutter);
   --space-28: 28px;
   --space-32: 32px;
   --space-40: 40px;
@@ -166,60 +221,38 @@
   --space-56: 56px;
   --space-64: 64px;
 
-  /* ------------------------------------------------------------------------
-     8. Border Radius Scale
-     ------------------------------------------------------------------------ */
-  --radius-xs: 6px;
+  /* Radius Aliases Mapped to Brand Radii */
+  --radius-xs: var(--radius-sm);
   --radius-control: 8px;
   --radius-input: 10px;
-  --radius-button: 10px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-card: 20px;
-  --radius-panel: 24px;
-  --radius-modal: 24px;
-  --radius-full: 9999px;
+  --radius-button: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-panel: var(--radius-xl);
+  --radius-modal: var(--radius-xl);
+  --radius-full: var(--radius-pill);
+  --radius-base: var(--radius-input);
 
-  /* ------------------------------------------------------------------------
-     9. Restrained Elevation & Focus Tokens (No Glows / No Heavy Drop Shadows)
-     ------------------------------------------------------------------------ */
-  --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
-  --shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.04),
-    0 2px 8px rgba(17, 17, 17, 0.025);
-  --shadow-md: 0 4px 16px -4px rgba(17, 17, 17, 0.07),
-    0 1px 3px rgba(17, 17, 17, 0.04);
-  --shadow-lg: 0 12px 32px -8px rgba(17, 17, 17, 0.12),
-    0 2px 8px rgba(17, 17, 17, 0.05);
-  --shadow-popover: 0 10px 28px -6px rgba(17, 17, 17, 0.12),
-    0 2px 6px rgba(17, 17, 17, 0.04);
-
-  --focus-ring-color: rgba(17, 17, 17, 0.22);
-  --focus-outline: 2px solid var(--accent-ink);
+  /* Accessible Focus Indicators */
+  --focus-ring-color: rgba(37, 99, 235, 0.28);
+  --focus-outline: 2px solid var(--navy-primary);
   --focus-shadow: 0 0 0 3px var(--focus-ring-color);
 
-  /* ------------------------------------------------------------------------
-     10. Layout & Motion System (150ms - 300ms)
-     ------------------------------------------------------------------------ */
-  --header-height: 72px;
-  --sidebar-width: 288px;
-  --content-max-width: 1380px;
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
+  --duration-modal: 280ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --duration-fast: 150ms;
-  --duration-normal: 220ms;
-  --duration-modal: 260ms;
-  --duration-slow: 300ms;
-  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
 
   /* ------------------------------------------------------------------------
-     11. Legacy Token Aliases (Preserve 100% Compatibility with Existing Modules)
+     6. Component Compatibility Aliases (Preserve Existing Modules)
      ------------------------------------------------------------------------ */
   --color-bg: var(--bg-app);
   --color-background: var(--bg-app);
   --color-surface: var(--bg-elevated);
   --color-surface-card: var(--bg-card);
-  --color-surface-subtle: var(--bg-card);
+  --color-surface-subtle: var(--bg-subtle);
   --color-surface-muted: var(--bg-muted);
   --color-surface-hover: var(--bg-hover);
   --color-surface-active: var(--bg-active);
@@ -241,10 +274,10 @@
   --color-accent-soft: var(--accent-ink-soft);
   --color-focus-ring: var(--focus-ring-color);
 
-  --color-primary: var(--accent-ink);
-  --color-primary-hover: var(--accent-ink-hover);
-  --color-primary-active: var(--accent-ink-active);
-  --color-btn-primary-text: var(--accent-ink-contrast);
+  --color-primary: var(--yellow-primary);
+  --color-primary-hover: var(--yellow-hover);
+  --color-primary-active: var(--yellow-hover);
+  --color-btn-primary-text: var(--navy-primary);
   --color-secondary: var(--bg-muted);
   --color-secondary-hover: var(--bg-hover);
   --color-secondary-active: var(--bg-active);
@@ -279,6 +312,4 @@
   --line-height-normal: var(--leading-normal);
   --letter-spacing-tight: var(--tracking-tight);
   --letter-spacing-label: var(--tracking-label);
-  --radius-sm: var(--radius-control);
-  --radius-base: var(--radius-input);
 }

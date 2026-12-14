@@ -32,11 +32,12 @@ assert.equal(/\[data-theme\s*=\s*["']?dark["']?\]/i.test(allFrontend), false, "F
 assert.equal(/themeToggle|darkModeToggle/i.test(html), false, "Found dark mode toggle in index.html");
 assert.ok(shellJs.includes("localStorage.removeItem") || html.includes("localStorage.removeItem"), "Missing legacy localStorage cleanup");
 
-// 3. Supplied color palette & typography tokens
-for (const hex of ["#F0F0EE", "#FAFAF9", "#FFFFFF", "#111111", "#737373", "#A3A3A3", "#E3E3E3", "#2563EB", "#16A34A", "#EC4899", "#C56A24", "#784019"]) {
-  assert.ok(tokens.toUpperCase().includes(hex), `Missing palette token ${hex} in tokens.css`);
+// 3. Supplied Kanishk brand palette & Poppins typography tokens
+for (const hex of ["#040816", "#070E28", "#0C1232", "#10193D", "#162456", "#FCB500", "#E5A400", "#FFC933", "#FFF8E6", "#2563EB", "#EAF2FF", "#00D2FF", "#FFFFFF", "#F8FAFC", "#F1F5F9"]) {
+  assert.ok(tokens.toUpperCase().includes(hex), `Missing brand palette token ${hex} in tokens.css`);
 }
-assert.ok(/Inter/i.test(tokens), "Missing Inter typography in tokens.css");
+assert.ok(/Poppins/i.test(tokens), "Missing Poppins typography in tokens.css");
+assert.ok(/family=Poppins/i.test(html), "Missing Poppins font link in index.html");
 
 // 4. CSS brace balance
 for (const [name, content] of [["tokens.css", tokens], ["style.css", style]]) {
