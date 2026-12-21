@@ -751,7 +751,7 @@
 
             const isMatch = q && `${node.label || ''} ${node.role || ''}`.toLowerCase().includes(q);
             const empUuid = node.attributes?.employeeId || (String(node.id || '').startsWith('emp:') ? String(node.id).slice(4) : (depth >= 2 ? node.id : ''));
-            const initials = (node.label || 'KH').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+            const initials = (node.label || 'KS').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
             const isLeaf = !children.length;
             const clickableAttr = empUuid && depth >= 2 ? `data-hier-emp="${esc(empUuid)}"` : '';
 

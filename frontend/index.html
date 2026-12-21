@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light only">
     <title>Kanishk Services &mdash; Human Resource Management</title>
+    <link rel="icon" type="image/png" href="assets/kanishk-favicon.png">
+    <link rel="apple-touch-icon" href="assets/kanishk-favicon.png">
     <script>
         (function () {
             try {
@@ -32,14 +34,7 @@
             <!-- Top Architectural Hairline Bar -->
             <div class="login-topbar">
                 <div class="login-brand-lockup">
-                    <span class="brand-mark brand-mark--svg" aria-hidden="true">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
-                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                            <line x1="9" y1="7" x2="9" y2="17"></line>
-                            <polyline points="15 7 10 12 15 17"></polyline>
-                        </svg>
-                    </span>
-                    <span class="login-brand-name">Kanishk Services</span>
+                    <img src="assets/kanishk-logo.png" alt="Kanishk Services" class="brand-logo brand-logo--login" width="118" height="38">
                     <span class="login-brand-tag">HRM Platform</span>
                 </div>
                 <div class="login-topbar-meta">
@@ -145,14 +140,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <a href="#" class="header-brand-link" onclick="showSection('dashboard'); return false;">
-                    <span class="brand-mark brand-mark--svg" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
-                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                            <line x1="9" y1="7" x2="9" y2="17"></line>
-                            <polyline points="15 7 10 12 15 17"></polyline>
-                        </svg>
-                    </span>
-                    <span class="app-title">Kanishk</span>
+                    <img src="assets/kanishk-logo.png" alt="Kanishk Services" class="brand-logo brand-logo--header" width="106" height="34">
                     <span class="brand-badge-pill">HRM</span>
                 </a>
             </div>
@@ -241,7 +229,7 @@
                 <!-- Profile Menu Dropdown -->
                 <div class="popover-anchor" id="profileMenuAnchor">
                     <button type="button" id="profileMenuBtn" class="header-avatar-btn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenuPopover" title="Account menu">
-                        <span id="headerUserAvatar" class="header-avatar-initials">KH</span>
+                        <span id="headerUserAvatar" class="header-avatar-initials">&mdash;</span>
                     </button>
                     <div id="profileMenuPopover" class="dropdown-menu popover-panel popover-panel--profile hidden" role="menu" aria-label="User account menu">
                         <div class="profile-menu-identity">
@@ -274,17 +262,8 @@
         <aside id="sidebar" class="sidebar" aria-label="Mobile workspace navigation">
             <div class="sidebar-brand">
                 <div class="sidebar-brand-lockup">
-                    <span class="brand-mark brand-mark--svg" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
-                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                            <line x1="9" y1="7" x2="9" y2="17"></line>
-                            <polyline points="15 7 10 12 15 17"></polyline>
-                        </svg>
-                    </span>
-                    <div class="brand-text">
-                        <span class="app-title">Kanishk HRM</span>
-                        <span class="brand-subtitle">Workforce Operations</span>
-                    </div>
+                    <img src="assets/kanishk-logo.png" alt="Kanishk Services" class="brand-logo brand-logo--sidebar" width="99" height="32">
+                    <span class="brand-badge-pill">HRM</span>
                 </div>
                 <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close navigation" title="Close navigation">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -397,7 +376,7 @@
 
             <div class="sidebar-footer">
                 <div class="sidebar-user">
-                    <div id="sidebarUserAvatar" class="sidebar-user-avatar" aria-hidden="true">KH</div>
+                    <div id="sidebarUserAvatar" class="sidebar-user-avatar" aria-hidden="true">&mdash;</div>
                     <div class="sidebar-user-meta">
                         <span id="userInfo" class="user-info"></span>
                         <span id="sidebarUserEmail" class="sidebar-user-email"></span>
@@ -1218,59 +1197,207 @@
                 </div>
             </section>
 
-            <!-- Payroll Section -->
+            <!-- Payroll & Payslip Section -->
             <section id="payrollSection" class="content-section">
                 <div class="section-header section-header--editorial">
                     <div class="section-heading">
-                        <h2>Payroll</h2>
-                        <p class="section-subtitle">Inspect pay periods, regular and overtime breakdowns, and approval status.</p>
+                        <h2>Payroll &amp; Payslips</h2>
+                        <p class="section-subtitle" id="payrollSectionSubtitle">Manage salary structures, monthly payroll runs, reviews, and official INR payslips.</p>
                     </div>
-                    <div class="payroll-controls section-actions">
-                        <label for="payPeriodSelect" class="filter-inline-label">Pay Period</label>
-                        <select id="payPeriodSelect" class="form-control">
-                            <option value="">All Periods</option>
-                        </select>
-                        <button type="button" id="calculatePayrollBtn" class="btn btn--primary admin-only hidden">Calculate Payroll</button>
+                    <div class="payroll-controls section-actions" id="payrollTopActions">
+                        <button type="button" id="prCreatePeriodBtn" class="btn btn--outline btn--sm hr-only hidden">New Period</button>
+                        <button type="button" id="prBatchCalcBtn" class="btn btn--outline btn--sm hr-only hidden">Calculate All</button>
+                        <button type="button" id="prImportExcelBtn" class="btn btn--outline btn--sm hr-only hidden">Import Excel</button>
+                        <button type="button" id="prCalcItemBtn" class="btn btn--primary btn--sm hr-only hidden">Calculate Payroll</button>
                     </div>
                 </div>
-                <!-- Phase 3 Financial Payroll Analytics Bento -->
-                <div id="payrollAnalyticsBento" class="dash-bento module-analytics-bento">
-                    <div class="card dash-span-4">
-                        <div class="card__body">
-                            <div class="bento-card-head">
-                                <div>
-                                    <h3>Payroll Totals</h3>
-                                    <p class="card-subtitle">Verified recorded runs (INR)</p>
-                                </div>
+
+                <!-- Role-aware Payroll Navigation Tabs -->
+                <div class="tabs payroll-workflow-tabs" role="tablist" aria-label="Payroll and payslip views">
+                    <button type="button" id="prTabRuns" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="prPanelRuns">Monthly Payroll</button>
+                    <button type="button" id="prTabMyPayslips" class="tab-btn" role="tab" aria-selected="false" aria-controls="prPanelMyPayslips">My Payslips</button>
+                    <button type="button" id="prTabStructures" class="tab-btn hr-only hidden" role="tab" aria-selected="false" aria-controls="prPanelStructures">Salary Structures</button>
+                    <button type="button" id="prTabProfiles" class="tab-btn hr-only hidden" role="tab" aria-selected="false" aria-controls="prPanelProfiles">Rules &amp; Statutory Profiles</button>
+                    <button type="button" id="prTabManagers" class="tab-btn hr-only hidden" role="tab" aria-selected="false" aria-controls="prPanelManagers">Manager Scopes</button>
+                    <button type="button" id="prTabLegacy" class="tab-btn" role="tab" aria-selected="false" aria-controls="prPanelLegacy">Timesheet Payroll</button>
+                </div>
+
+                <!-- Tab 1: Monthly Payroll (HR/Admin full view, Manager assigned team only) -->
+                <div id="prPanelRuns" class="payroll-tab-panel" role="tabpanel" aria-labelledby="prTabRuns">
+                    <div id="prManagerNotice" class="pr-policy-banner hidden">
+                        <strong>Manager Reporting Scope:</strong> You can view and review payroll only for employees explicitly assigned to you. Sensitive identifiers (PAN, UAN, PF number, bank account), annual CTC, and employer PF are hidden. Only HR/Admin can approve or publish payslips.
+                    </div>
+                    <div id="prApiNotice" class="pr-policy-banner pr-policy-banner--warning hidden"></div>
+
+                    <div id="prSummaryCards" class="pr-kpi-grid" aria-live="polite"></div>
+
+                    <div class="card pr-filter-card">
+                        <div class="card__body pr-filter-bar">
+                            <div class="pr-filter-field">
+                                <label for="prPeriodFilter" class="filter-inline-label">Payroll Month</label>
+                                <select id="prPeriodFilter" class="form-control">
+                                    <option value="">All Periods</option>
+                                </select>
                             </div>
-                            <div id="payrollFinancialSummary"></div>
+                            <div class="pr-filter-field hr-only hidden">
+                                <label for="prDeptFilter" class="filter-inline-label">Department</label>
+                                <select id="prDeptFilter" class="form-control">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="pr-filter-field">
+                                <label for="prStatusFilter" class="filter-inline-label">Status</label>
+                                <select id="prStatusFilter" class="form-control">
+                                    <option value="">All Statuses</option>
+                                    <option value="DRAFT">Draft</option>
+                                    <option value="PENDING_REVIEW">Pending Review</option>
+                                    <option value="APPROVED">Approved</option>
+                                    <option value="PUBLISHED">Published</option>
+                                </select>
+                            </div>
+                            <div class="pr-filter-field pr-filter-field--search">
+                                <label for="prSearchInput" class="filter-inline-label">Search</label>
+                                <input type="search" id="prSearchInput" class="form-control" placeholder="Name, code, department...">
+                            </div>
                         </div>
                     </div>
-                    <div class="card dash-span-5">
-                        <div class="card__body">
-                            <div class="bento-card-head">
-                                <div>
-                                    <h3 id="payrollPrimaryChartTitle">Payroll Distribution</h3>
-                                    <p class="card-subtitle">Authorized compensation history</p>
-                                </div>
-                            </div>
-                            <div id="payrollPrimaryChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
-                        </div>
-                    </div>
-                    <div class="card dash-span-3">
-                        <div class="card__body">
-                            <div class="bento-card-head">
-                                <div>
-                                    <h3>Component Mix</h3>
-                                    <p class="card-subtitle">Regular vs Overtime</p>
-                                </div>
-                            </div>
-                            <div id="payrollBreakdownChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+
+                    <div class="card">
+                        <div class="card__body pr-table-wrap">
+                            <div id="prItemsContainer"></div>
                         </div>
                     </div>
                 </div>
 
-                <div id="payrollData" class="payroll-grid"></div>
+                <!-- Tab 2: Employee Self-Service My Payslips (Published records only) -->
+                <div id="prPanelMyPayslips" class="payroll-tab-panel hidden" role="tabpanel" aria-labelledby="prTabMyPayslips">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>My Published Payslips</h3>
+                                    <p class="card-subtitle">Official historical payslip statements issued by Kanishk Services Private Limited. Only published months appear here.</p>
+                                </div>
+                            </div>
+                            <div id="prMyPayslipsContainer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Effective-Dated Salary Structures (HR/Admin) -->
+                <div id="prPanelStructures" class="payroll-tab-panel hidden" role="tabpanel" aria-labelledby="prTabStructures">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Employee Salary Structures</h3>
+                                    <p class="card-subtitle">Effective-dated annual CTC structures in INR. Updating a structure never mutates published historical payslips.</p>
+                                </div>
+                                <button type="button" id="prAddStructureBtn" class="btn btn--primary btn--sm">Add Salary Structure</button>
+                            </div>
+                            <div id="prStructuresContainer" class="pr-table-wrap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Payroll Rules & Restricted Statutory/Bank Profiles (HR/Admin) -->
+                <div id="prPanelProfiles" class="payroll-tab-panel hidden" role="tabpanel" aria-labelledby="prTabProfiles">
+                    <div class="pr-policy-banner">
+                        <strong>Assumption Review Notice:</strong> Default rule v1 matches the observed PaySlip.xlsx structure (60% Basic, 40% HRA, 10% TA, 10% DA, 30 standard days, 8h/day OT divisor, 12% PF option, INR 200 default PT). TDS is entered from verified HR calculations rather than the workbook slab shortcut. Confirm all statutory percentages with HR before publishing payroll.
+                    </div>
+                    <div class="card" style="margin-bottom: var(--space-16);">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Versioned Payroll Rules</h3>
+                                    <p class="card-subtitle">Every payroll run locks to the rule version active for that period.</p>
+                                </div>
+                                <button type="button" id="prAddRuleBtn" class="btn btn--outline btn--sm">New Rule Version</button>
+                            </div>
+                            <div id="prRulesContainer" class="pr-table-wrap"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Employee Statutory &amp; Bank Profiles</h3>
+                                    <p class="card-subtitle">Restricted HR access. PAN, UAN, and bank account numbers are masked on read.</p>
+                                </div>
+                            </div>
+                            <div id="prProfilesContainer" class="pr-table-wrap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 5: Explicit Manager-to-Employee Scopes (HR/Admin) -->
+                <div id="prPanelManagers" class="payroll-tab-panel hidden" role="tabpanel" aria-labelledby="prTabManagers">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="bento-card-head">
+                                <div>
+                                    <h3>Manager Reporting Assignments</h3>
+                                    <p class="card-subtitle">Users with the MANAGER role can view and optionally review payroll only for explicitly assigned employees below.</p>
+                                </div>
+                                <button type="button" id="prAddManagerAssignBtn" class="btn btn--primary btn--sm">Assign Employee to Manager</button>
+                            </div>
+                            <div id="prManagerAssignmentsContainer" class="pr-table-wrap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 6: Preserved Legacy Timesheet-Based Payroll (/api/payroll-records) -->
+                <div id="prPanelLegacy" class="payroll-tab-panel hidden" role="tabpanel" aria-labelledby="prTabLegacy">
+                    <div class="bento-card-head" style="margin-bottom: var(--space-12);">
+                        <div>
+                            <h3>Timesheet-Based Payroll Records</h3>
+                            <p class="card-subtitle">Existing timesheet calculation records preserved for full backward compatibility.</p>
+                        </div>
+                        <div class="payroll-controls section-actions">
+                            <label for="payPeriodSelect" class="filter-inline-label">Pay Period</label>
+                            <select id="payPeriodSelect" class="form-control">
+                                <option value="">All Periods</option>
+                            </select>
+                            <button type="button" id="calculatePayrollBtn" class="btn btn--primary admin-only hidden">Calculate Timesheet Payroll</button>
+                        </div>
+                    </div>
+                    <div id="payrollAnalyticsBento" class="dash-bento module-analytics-bento">
+                        <div class="card dash-span-4">
+                            <div class="card__body">
+                                <div class="bento-card-head">
+                                    <div>
+                                        <h3>Payroll Totals</h3>
+                                        <p class="card-subtitle">Verified recorded runs (INR)</p>
+                                    </div>
+                                </div>
+                                <div id="payrollFinancialSummary"></div>
+                            </div>
+                        </div>
+                        <div class="card dash-span-5">
+                            <div class="card__body">
+                                <div class="bento-card-head">
+                                    <div>
+                                        <h3 id="payrollPrimaryChartTitle">Payroll Distribution</h3>
+                                        <p class="card-subtitle">Authorized compensation history</p>
+                                    </div>
+                                </div>
+                                <div id="payrollPrimaryChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                            </div>
+                        </div>
+                        <div class="card dash-span-3">
+                            <div class="card__body">
+                                <div class="bento-card-head">
+                                    <div>
+                                        <h3>Component Mix</h3>
+                                        <p class="card-subtitle">Regular vs Overtime</p>
+                                    </div>
+                                </div>
+                                <div id="payrollBreakdownChart" class="bento-chart-canvas bento-chart-canvas--compact"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="payrollData" class="payroll-grid"></div>
+                </div>
             </section>
 
             <!-- Office Calendar Section -->
@@ -1827,7 +1954,7 @@
     <aside id="empAnalyticsDrawer" class="drawer drawer--wide hidden" role="dialog" aria-modal="true" aria-labelledby="empAnalyticsDrawerTitle">
         <div class="drawer-header emp-profile-header arch-grid-bg">
             <div class="emp-profile-identity">
-                <div id="empProfileAvatar" class="emp-profile-avatar" aria-hidden="true">KH</div>
+                <div id="empProfileAvatar" class="emp-profile-avatar" aria-hidden="true">&mdash;</div>
                 <div class="emp-drawer-title-group">
                     <span class="editorial-card-kicker">Employee Editorial Profile</span>
                     <h3 id="empAnalyticsDrawerTitle">Employee Analytics</h3>
@@ -1881,6 +2008,26 @@
         </div>
     </aside>
 
+    <!-- Official A4 Payslip Preview Modal -->
+    <div id="payslipPreviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="payslipPreviewTitle">
+        <div class="modal-content modal-content--payslip">
+            <div class="modal-header no-print">
+                <div>
+                    <h3 id="payslipPreviewTitle">Official Payslip Preview</h3>
+                    <p id="payslipPreviewMeta" class="modal-subtitle">Kanishk Services Private Limited</p>
+                </div>
+                <div class="pr-modal-actions">
+                    <button type="button" id="prPrintPayslipBtn" class="btn btn--outline btn--sm">Print A4</button>
+                    <button type="button" id="prDownloadPdfBtn" class="btn btn--primary btn--sm hidden">Download PDF</button>
+                    <button type="button" id="prClosePayslipBtn" class="modal-close icon-btn icon-btn--sm" aria-label="Close payslip preview">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body pr-payslip-modal-body">
+                <div id="payslipPrintArea" class="ps-sheet"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Accessible Toast Notification Stack -->
     <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
 
@@ -1892,5 +2039,6 @@
     <script src="modules-overhaul.js"></script>
     <script src="week-off-exchange.js"></script>
     <script src="wfh-requests.js"></script>
+    <script src="payroll-module.js"></script>
 </body>
 </html>

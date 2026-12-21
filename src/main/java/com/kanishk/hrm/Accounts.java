@@ -30,7 +30,7 @@ public class Accounts implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        for (String role : List.of("ADMIN", "HR", "EMPLOYEE")) {
+        for (String role : List.of("ADMIN", "HR", "MANAGER", "EMPLOYEE")) {
             if (s.rows("select id from hr_role where name=?", role).isEmpty()) {
                 s.insert("role", "name", role);
             }
@@ -42,7 +42,7 @@ public class Accounts implements CommandLineRunner {
 
     static final String ROLE_SUBQUERY = " (select case when r.name='HR_ADMIN' then 'ADMIN' else r.name end"
             + " from hr_user_role ur join hr_role r on r.id=ur.role_id where ur.user_id=e.user_id"
-            + " order by case r.name when 'ADMIN' then 1 when 'HR_ADMIN' then 1 when 'HR' then 2 else 3 end limit 1)";
+            + " order by case r.name when 'ADMIN' then 1 when 'HR_ADMIN' then 1 when 'HR' then 2 when 'MANAGER' then 3 else 4 end limit 1)";
 
     static final String PROFILE = "select e.*, u.email, u.status as user_status, u.clerk_user_id,"
             + " coalesce(u.display_name, e.full_name) as display_name, u.created_at, u.updated_at, d.name as department,"
@@ -56,7 +56,7 @@ public class Accounts implements CommandLineRunner {
     private String targetRole(UUID userId) {
         var list = s.rows("select case when r.name='HR_ADMIN' then 'ADMIN' else r.name end as role"
                 + " from hr_user_role ur join hr_role r on r.id=ur.role_id where ur.user_id=?"
-                + " order by case r.name when 'ADMIN' then 1 when 'HR_ADMIN' then 1 when 'HR' then 2 else 3 end limit 1", userId);
+                + " order by case r.name when 'ADMIN' then 1 when 'HR_ADMIN' then 1 when 'HR' then 2 when 'MANAGER' then 3 else 4 end limit 1", userId);
         return list.isEmpty() ? "EMPLOYEE" : String.valueOf(list.get(0).get("role"));
     }
 
@@ -69,7 +69,7 @@ public class Accounts implements CommandLineRunner {
     }
 
     private static String normalizeAssignableRole(Fields f, String key) {
-        String raw = f.choice(key, "EMPLOYEE", "HR", "ADMIN", "HR_ADMIN");
+        String raw = f.choice(key, "EMPLOYEE", "MANAGER", "HR", "ADMIN", "HR_ADMIN");
         return "HR_ADMIN".equals(raw) ? "ADMIN" : raw;
     }
 
@@ -119,7 +119,7 @@ public class Accounts implements CommandLineRunner {
         LocalDate hire = f.date("hireDate");
         String role = f.containsKey("role") ? normalizeAssignableRole(f, "role") : "EMPLOYEE";
 
-        if (!s.isAdmin() && !"EMPLOYEE".equals(role)) {
+        if (!s.isAdmin() && ("ADMIN".equals(role) || "HR".equals(role))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only ADMIN can provision ADMIN or HR accounts");
         }
 
@@ -172,7 +172,7 @@ public class Accounts implements CommandLineRunner {
         var row = s.one("select u.id as user_id, u.clerk_user_id from hr_employee e join hr_user u on u.id=e.user_id where e.id=? for update", id);
         UUID targetUserId = (UUID) row.get("userId");
         String currentRole = targetRole(targetUserId);
-        if (!s.isAdmin() && !"EMPLOYEE".equals(currentRole)) {
+        if (!s.isAdmin() && ("ADMIN".equals(currentRole) || "HR".equals(currentRole))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "HR cannot reset credentials for ADMIN or HR accounts");
         }
         String clerkUserId = (String) row.get("clerkUserId");
@@ -192,7 +192,7 @@ public class Accounts implements CommandLineRunner {
         String currentRole = targetRole(targetUserId);
 
         if (privileged && !s.isAdmin()) {
-            if (!"EMPLOYEE".equals(currentRole)) {
+            if ("ADMIN".equals(currentRole) || "HR".equals(currentRole)) {
                 throw new ResponseStatusException(HttpStatus.FORBIDDEN, "HR cannot modify ADMIN or HR accounts");
             }
             if (f.containsKey("role")) {
@@ -249,9 +249,9 @@ public class Accounts implements CommandLineRunner {
     public Map<String, Object> adminRoles() {
         var counts = s.rows("select case when r.name='HR_ADMIN' then 'ADMIN' else r.name end as role, count(distinct ur.user_id) as users"
                 + " from hr_role r left join hr_user_role ur on ur.role_id=r.id"
-                + " where r.name in ('ADMIN','HR','EMPLOYEE') group by r.name order by r.name");
+                + " where r.name in ('ADMIN','HR','MANAGER','EMPLOYEE') group by r.name order by r.name");
         return Map.of(
-                "roles", List.of("ADMIN", "HR", "EMPLOYEE"),
+                "roles", List.of("ADMIN", "HR", "MANAGER", "EMPLOYEE"),
                 "counts", counts);
     }
 

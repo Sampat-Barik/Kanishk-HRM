@@ -13,11 +13,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @Component
-class Store {
-    final JdbcTemplate db;
-    Store(JdbcTemplate db) { this.db = db; }
+public class Store {
+    public final JdbcTemplate db;
+    public Store(JdbcTemplate db) { this.db = db; }
 
-    List<Map<String,Object>> rows(String sql, Object... args) {
+    public List<Map<String,Object>> rows(String sql, Object... args) {
         return db.query(sql, (rs, index) -> {
             Map<String,Object> row = new LinkedHashMap<>();
             for (int i=1; i<=rs.getMetaData().getColumnCount(); i++) {
@@ -34,27 +34,33 @@ class Store {
             return row;
         }, args);
     }
-    Map<String,Object> one(String sql, Object... args) {
+    public Map<String,Object> one(String sql, Object... args) {
         return rows(sql,args).stream().findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Record not found"));
     }
-    UUID user() { return UUID.fromString(SecurityContextHolder.getContext().getAuthentication().getName()); }
-    boolean isAdmin() {
+    public UUID user() { return UUID.fromString(SecurityContextHolder.getContext().getAuthentication().getName()); }
+    public boolean isAdmin() {
         return SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
-    boolean isHr() {
+    public boolean isHr() {
         return SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_HR"));
     }
-    boolean isHrOrAdmin() { return isAdmin() || isHr(); }
-    String role() {
+    public boolean isManager() {
+        return SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
+    }
+    public boolean isHrOrAdmin() { return isAdmin() || isHr(); }
+    public String role() {
         if (isAdmin()) return "ADMIN";
         if (isHr()) return "HR";
+        if (isManager()) return "MANAGER";
         return "EMPLOYEE";
     }
-    Map<String, Boolean> permissions() {
+    public Map<String, Boolean> permissions() {
         boolean fullAdmin = isAdmin();
         boolean hrCapable = isHrOrAdmin();
+        boolean mgrCapable = isManager() || hrCapable;
         Map<String, Boolean> perms = new LinkedHashMap<>();
         perms.put("manageEmployees", hrCapable);
         perms.put("manageHrAccounts", fullAdmin);
@@ -64,6 +70,9 @@ class Store {
         perms.put("manageLeave", hrCapable);
         perms.put("viewPayroll", hrCapable);
         perms.put("managePayroll", fullAdmin);
+        perms.put("managePayrollRuns", hrCapable);
+        perms.put("reviewTeamPayroll", mgrCapable);
+        perms.put("viewOwnPayslips", true);
         perms.put("manageSystemSettings", fullAdmin);
         perms.put("viewAuditLogs", fullAdmin);
         perms.put("manageTraining", hrCapable);
@@ -71,20 +80,20 @@ class Store {
         perms.put("manageRecruitment", hrCapable);
         return perms;
     }
-    UUID employee() { return (UUID)one("select id from hr_employee where user_id=?",user()).get("id"); }
-    void lockEmployee() { one("select id from hr_employee where user_id=? for update",user()); }
-    void owner(Object id) { if (!employee().equals(id)) throw new ResponseStatusException(HttpStatus.FORBIDDEN); }
-    Map<String,Object> insert(String table, String columns, Object... values) {
+    public UUID employee() { return (UUID)one("select id from hr_employee where user_id=?",user()).get("id"); }
+    public void lockEmployee() { one("select id from hr_employee where user_id=? for update",user()); }
+    public void owner(Object id) { if (!employee().equals(id)) throw new ResponseStatusException(HttpStatus.FORBIDDEN); }
+    public Map<String,Object> insert(String table, String columns, Object... values) {
         UUID id = UUID.randomUUID();
         List<Object> args = new ArrayList<>(); args.add(id); Collections.addAll(args,values);
         db.update("insert into hr_"+table+" (id,"+columns+") values ("+String.join(",",Collections.nCopies(args.size(),"?"))+")",args.toArray());
         return one("select * from hr_"+table+" where id=?",id);
     }
-    List<Map<String,Object>> scoped(String table) {
+    public List<Map<String,Object>> scoped(String table) {
         String sql="select * from hr_"+table;
         return isHrOrAdmin()?rows(sql):rows(sql+" where employee_id=?",employee());
     }
-    Map<String,Object> transition(String table, UUID id, String before, String after, boolean log) {
+    public Map<String,Object> transition(String table, UUID id, String before, String after, boolean log) {
         one("select id from hr_"+table+" where id=? for update",id);
         int changed=db.update("update hr_"+table+" set status=? where id=? and status=?",after,id,before);
         if (changed!=1) throw new ResponseStatusException(HttpStatus.CONFLICT,"Invalid current status");
@@ -92,7 +101,7 @@ class Store {
         audit(table,id,after);
         return one("select * from hr_"+table+" where id=?",id);
     }
-    void audit(String entity, UUID id, String action) {
+    public void audit(String entity, UUID id, String action) {
         db.update("insert into hr_audit (id,actor_id,entity_type,entity_id,action,created_at) values (?,?,?,?,?,CURRENT_TIMESTAMP)",
                 UUID.randomUUID(),user(),entity,id,action);
     }

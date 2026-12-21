@@ -13,6 +13,7 @@ let clerkReadyPromise = null;
 let currentUser = null;
 let isAdminUser = false;
 let isHRUser = false;
+let isManagerUser = false;
 let currentSection = 'dashboard';
 let currentDashboard = null;
 let currentGoalId = null;
@@ -373,7 +374,7 @@ function loadSettings() {
     const deptEl = document.getElementById('settingsUserDept');
     if (nameEl) nameEl.textContent = currentUser?.fullName || '—';
     if (emailEl) emailEl.textContent = currentUser?.email || '—';
-    if (roleEl) roleEl.textContent = isAdminUser ? 'Admin' : (isHRUser ? 'HR' : 'Employee');
+    if (roleEl) roleEl.textContent = isAdminUser ? 'Admin' : (isHRUser ? 'HR' : (isManagerUser ? 'Manager' : 'Employee'));
     if (deptEl) deptEl.textContent = currentUser?.department || '—';
 }
 
@@ -485,6 +486,7 @@ async function hydrateSignedInUser() {
     const role = String(currentUser.role || 'EMPLOYEE').toUpperCase();
     isAdminUser = role === 'ADMIN' || role === 'HR_ADMIN';
     isHRUser = isAdminUser || role === 'HR';
+    isManagerUser = !isHRUser && role === 'MANAGER';
     showMainApp();
 }
 
@@ -732,13 +734,14 @@ function signOutLocal(message) {
     currentUser = null;
     isAdminUser = false;
     isHRUser = false;
+    isManagerUser = false;
     currentDashboard = null;
     closeModal();
     toggleMobileSidebar(false);
     setNotice('');
     setLoginError(message || '');
 
-    document.body.classList.remove('show-hr-only', 'show-admin-only');
+    document.body.classList.remove('show-hr-only', 'show-admin-only', 'show-manager-only');
     ['hrKpiGrid', 'hrFunnelCard', 'hrVolumeCard', 'employeeGoals', 'upcomingMeetings', 'employeesList', 'timesheetRecords',
      'leaveRequestsList', 'payrollData', 'officeHours', 'trainingModules', 'meetingsList', 'recruitmentContent']
         .forEach(id => {
@@ -766,6 +769,7 @@ function showMainApp() {
 
     document.body.classList.toggle('show-hr-only', isHRUser);
     document.body.classList.toggle('show-admin-only', isAdminUser);
+    document.body.classList.toggle('show-manager-only', isManagerUser);
     document.querySelectorAll('.hr-only').forEach(el => {
         el.classList.toggle('hidden', !isHRUser);
     });
@@ -775,7 +779,7 @@ function showMainApp() {
 
     const dashTitle = document.querySelector('#dashboardSection .dashboard-header h2');
     if (dashTitle) {
-        dashTitle.textContent = isAdminUser ? 'Admin Dashboard' : (isHRUser ? 'HR Dashboard' : 'Employee Dashboard');
+        dashTitle.textContent = isAdminUser ? 'Admin Dashboard' : (isHRUser ? 'HR Dashboard' : (isManagerUser ? 'Manager Dashboard' : 'Employee Dashboard'));
     }
 
     const hrDashboard = document.getElementById('hrDashboard');
@@ -789,7 +793,7 @@ function showMainApp() {
 function updateHeaderUserInfo() {
     const userInfo = document.getElementById('userInfo');
     if (userInfo && currentUser) {
-        const roleLabel = isAdminUser ? 'Admin' : (isHRUser ? 'HR' : 'Employee');
+        const roleLabel = isAdminUser ? 'Admin' : (isHRUser ? 'HR' : (isManagerUser ? 'Manager' : 'Employee'));
         userInfo.textContent = `${currentUser.fullName} (${roleLabel})`;
     }
     const emailEl = document.getElementById('sidebarUserEmail');
@@ -799,7 +803,7 @@ function updateHeaderUserInfo() {
     const avatarEl = document.getElementById('sidebarUserAvatar');
     const headerAvatarEl = document.getElementById('headerUserAvatar');
     if (currentUser) {
-        const initials = (currentUser.fullName || 'KH').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'KH';
+        const initials = (currentUser.fullName || 'KS').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'KS';
         if (avatarEl) avatarEl.textContent = initials;
         if (headerAvatarEl) headerAvatarEl.textContent = initials;
     }

@@ -52,8 +52,9 @@ class Security {
             }
             if (!origins.isEmpty()) cors.setAllowedOrigins(origins);
         }
-        cors.setAllowedMethods(List.of("GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"));
+        cors.setAllowedMethods(List.of("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         cors.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        cors.setExposedHeaders(List.of("Content-Disposition"));
         http.cors().configurationSource(req -> cors).and().csrf().disable()
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         http.authorizeRequests()
@@ -94,6 +95,7 @@ class Security {
                                 String roleName = String.valueOf(r.get("name"));
                                 if ("HR_ADMIN".equals(roleName) || "ADMIN".equals(roleName)) normalized.add("ADMIN");
                                 else if ("HR".equals(roleName)) normalized.add("HR");
+                                else if ("MANAGER".equals(roleName)) normalized.add("MANAGER");
                                 else if ("EMPLOYEE".equals(roleName)) normalized.add("EMPLOYEE");
                             }
                             List<SimpleGrantedAuthority> grants = new ArrayList<>();

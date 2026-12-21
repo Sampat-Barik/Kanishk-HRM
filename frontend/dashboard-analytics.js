@@ -1180,7 +1180,7 @@
         const badgesEl = document.getElementById('empProfileBadges');
         const actionsEl = document.getElementById('empProfileQuickActions');
         if (!emp) return;
-        const initials = (emp.fullName || 'KH').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+        const initials = (emp.fullName || 'KS').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
         if (avatarEl) {
             avatarEl.innerHTML = emp.avatarUrl
                 ? `<img src="${esc(emp.avatarUrl)}" alt="${esc(emp.fullName)}" class="emp-profile-avatar-img">`

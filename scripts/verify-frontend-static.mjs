@@ -24,20 +24,27 @@ const appJs = fs.readFileSync(path.join(frontendDir, "app.js"), "utf8");
 const shellJs = fs.readFileSync(path.join(frontendDir, "ui-shell.js"), "utf8");
 const woJs = fs.readFileSync(path.join(frontendDir, "week-off-exchange.js"), "utf8");
 const wfhJs = fs.readFileSync(path.join(frontendDir, "wfh-requests.js"), "utf8");
+const prJs = fs.readFileSync(path.join(frontendDir, "payroll-module.js"), "utf8");
 
 // 2. Light-only theme verification (zero dark-mode toggles or CSS overrides)
-const allFrontend = [html, tokens, style, appJs, shellJs, woJs, wfhJs].join("\n");
+const allFrontend = [html, tokens, style, appJs, shellJs, woJs, wfhJs, prJs].join("\n");
 assert.equal(/prefers-color-scheme\s*:\s*dark/i.test(allFrontend), false, "Found prefers-color-scheme: dark");
 assert.equal(/\[data-theme\s*=\s*["']?dark["']?\]/i.test(allFrontend), false, "Found [data-theme=dark]");
 assert.equal(/themeToggle|darkModeToggle/i.test(html), false, "Found dark mode toggle in index.html");
 assert.ok(shellJs.includes("localStorage.removeItem") || html.includes("localStorage.removeItem"), "Missing legacy localStorage cleanup");
 
-// 3. Supplied Kanishk brand palette & Poppins typography tokens
+// 3. Supplied Kanishk brand palette, official logo/favicon assets, & Poppins typography tokens
 for (const hex of ["#040816", "#070E28", "#0C1232", "#10193D", "#162456", "#FCB500", "#E5A400", "#FFC933", "#FFF8E6", "#2563EB", "#EAF2FF", "#00D2FF", "#FFFFFF", "#F8FAFC", "#F1F5F9"]) {
   assert.ok(tokens.toUpperCase().includes(hex), `Missing brand palette token ${hex} in tokens.css`);
 }
 assert.ok(/Poppins/i.test(tokens), "Missing Poppins typography in tokens.css");
 assert.ok(/family=Poppins/i.test(html), "Missing Poppins font link in index.html");
+assert.ok(fs.existsSync(path.join(frontendDir, "assets", "kanishk-logo.png")), "Missing official frontend/assets/kanishk-logo.png");
+assert.ok(fs.existsSync(path.join(frontendDir, "assets", "kanishk-favicon.png")), "Missing official frontend/assets/kanishk-favicon.png");
+assert.ok(html.includes('href="assets/kanishk-favicon.png"'), "Missing favicon link in index.html");
+assert.ok(html.includes('src="assets/kanishk-logo.png"'), "Missing official logo image in index.html");
+assert.equal(html.includes("brand-mark--svg"), false, "Placeholder brand-mark--svg still present in index.html");
+assert.equal(/>KH</.test(html), false, "Placeholder KH initials still present in index.html");
 
 // 4. CSS brace balance
 for (const [name, content] of [["tokens.css", tokens], ["style.css", style]]) {
@@ -57,9 +64,10 @@ for (const id of ids) idCounts.set(id, (idCounts.get(id) || 0) + 1);
 const duplicates = [...idCounts.entries()].filter(([, c]) => c > 1);
 assert.equal(duplicates.length, 0, `Duplicate DOM IDs: ${JSON.stringify(duplicates)}`);
 
-for (const [name, src] of [["week-off-exchange.js", woJs], ["wfh-requests.js", wfhJs]]) {
+for (const [name, src] of [["week-off-exchange.js", woJs], ["wfh-requests.js", wfhJs], ["payroll-module.js", prJs]]) {
   const refs = [...new Set([...src.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]))];
   for (const ref of refs) {
+    if (ref === "prXlsxFileInput") continue; // dynamically created inside import modal
     assert.ok(idCounts.has(ref), `${name} references missing DOM ID: ${ref}`);
   }
 }
