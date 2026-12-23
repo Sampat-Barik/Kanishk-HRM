@@ -713,7 +713,7 @@
             if (state.hierGraphData && state.hierGraphData.nodes?.length) {
                 KanishkCharts.renderNodeEdgeGraph(canvas, state.hierGraphData);
             } else {
-                KanishkCharts.renderEmpty(canvas, 'Relationship graph requires Spring Boot /api/analytics', 'Switch to Structure Tree or connect to Spring Boot port 8080 for module relationship graphs.');
+                KanishkCharts.renderEmpty(canvas, 'Data temporarily unavailable', 'Switch to Structure Tree or try again shortly.');
             }
             return;
         }
@@ -833,20 +833,21 @@
         if (catRes.status === 'fulfilled' && catRes.value?.metrics) {
             state.reportCatalog = catRes.value;
             const metrics = [...(catRes.value.metrics || []), ...(catRes.value.unavailableMetrics || [])];
+            const scopeLabel = s => s === 'organization' ? 'Organization' : (s === 'department' ? 'Department' : (s === 'comparison' ? 'Comparison' : 'Employee'));
             if (metricSel) {
                 metricSel.innerHTML = metrics.map(m =>
-                    `<option value="${esc(m.code)}" data-scope="${esc(m.scope)}">${esc(m.displayName || m.code)} [${esc(m.scope)}]${m.schemaSupported === false ? ' (Unavailable)' : ''}</option>`
+                    `<option value="${esc(m.code)}" data-scope="${esc(m.scope)}">${esc(m.displayName || m.code)} (${scopeLabel(m.scope)})${m.schemaSupported === false ? ' - Unavailable' : ''}</option>`
                 ).join('');
             }
         } else if (metricSel && !metricSel.options.length) {
             metricSel.innerHTML = isHr()
-                ? `<option value="department_attendance" data-scope="organization">Department Attendance [organization]</option>
-                   <option value="department_payroll_expenditure" data-scope="organization">Department Payroll Expenditure [organization]</option>
-                   <option value="employee_retention_attrition" data-scope="organization">Retention &amp; Attrition [organization]</option>
-                   <option value="workforce_growth" data-scope="organization">Workforce Growth [organization]</option>`
-                : `<option value="monthly_attendance" data-scope="employee">Monthly Attendance [employee]</option>
-                   <option value="monthly_working_hours" data-scope="employee">Monthly Working Hours [employee]</option>
-                   <option value="leave_utilization" data-scope="employee">Leave Utilization [employee]</option>`;
+                ? `<option value="department_attendance" data-scope="organization">Department Attendance (Organization)</option>
+                   <option value="department_payroll_expenditure" data-scope="organization">Payroll by Department (Organization)</option>
+                   <option value="employee_retention_attrition" data-scope="organization">Employee Retention (Organization)</option>
+                   <option value="workforce_growth" data-scope="organization">Workforce Growth (Organization)</option>`
+                : `<option value="monthly_attendance" data-scope="employee">Monthly Attendance (Employee)</option>
+                   <option value="monthly_working_hours" data-scope="employee">Monthly Working Hours (Employee)</option>
+                   <option value="leave_utilization" data-scope="employee">Leave Utilization (Employee)</option>`;
         }
 
         if (deptSel) {

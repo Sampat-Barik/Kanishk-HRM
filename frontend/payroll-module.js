@@ -103,17 +103,11 @@
 
     function showUnavailable(container, err) {
         if (!container) return;
-        const isMissingRoute = err && (err.status === 404 || /route not found|not found/i.test(String(err.message || '')));
-        const title = isMissingRoute
-            ? 'Payroll & Payslip API is not yet deployed on the active backend'
-            : 'Unable to load payroll data';
-        const desc = isMissingRoute
-            ? 'The Spring Boot backend includes the new /api/payroll/* endpoints and migration 20261222_payroll_and_payslip_module.sql. Deploy the updated backend or switch to the Timesheet Payroll tab for existing records.'
-            : (err?.message || 'Please check your permissions and try again.');
+        console.warn('[Kanishk HRM] Payroll data unavailable:', err?.message || err);
         container.innerHTML = `
             <div class="empty-state">
-                <p class="empty-state-title">${esc(title)}</p>
-                <p class="empty-state-desc">${esc(desc)}</p>
+                <p class="empty-state-title">Data temporarily unavailable</p>
+                <p class="empty-state-desc">Data temporarily unavailable. Please try again.</p>
             </div>
         `;
     }

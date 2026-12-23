@@ -304,8 +304,6 @@
             state.departments = deptsRes.value;
         }
 
-        const badgeEl = document.getElementById('primaryDataSourceBadge');
-
         if (catalogRes.status === 'fulfilled' && catalogRes.value) {
             state.catalog = catalogRes.value;
             populateExplorerCatalog();
@@ -315,7 +313,6 @@
             state.analyticsApiAvailable = true;
             state.lastOrgOverview = overviewRes.value;
             state.lastPrevOverview = prevRes.status === 'fulfilled' ? prevRes.value : null;
-            if (badgeEl) badgeEl.textContent = `Supabase Live · ${overviewRes.value.metadata?.executionTimeMs ?? 0}ms`;
 
             renderPrimaryFromOrgOverview(overviewRes.value);
             renderWorkforceSummaryCard(overviewRes.value, state.lastPrevOverview, d);
@@ -326,12 +323,13 @@
             renderPayrollDistributionWidget(overviewRes.value);
             renderRecentActivityWidget(state.employees, d);
         } else {
-            // Graceful degradation if /api/analytics is not hosted on current API_BASE (e.g., Supabase Edge Function without Spring Boot)
+            // Graceful degradation when detailed reports are temporarily unavailable
             state.analyticsApiAvailable = false;
-            const errStatus = overviewRes.status === 'rejected' ? overviewRes.reason?.status : 0;
-            if (badgeEl) badgeEl.textContent = errStatus === 404 ? 'Core HRM API' : 'Analytics Offline';
+            if (overviewRes.status === 'rejected') {
+                console.warn('[Kanishk HRM] Workforce reports unavailable:', overviewRes.reason?.message || overviewRes.reason);
+            }
             populateExplorerCatalogFallback();
-            renderFallbackFromCoreApi(d, state.employees, overviewRes.reason?.message);
+            renderFallbackFromCoreApi(d, state.employees);
         }
     }
 
@@ -801,11 +799,11 @@
         const openQueue = Number(pending.leave || 0) + Number(pending.timesheets || 0) + Number(pending.payroll || 0) + Number(pending.training || 0);
 
         const primaryRes = {
-            title: 'Workforce Snapshot (Core API)',
+            title: 'Workforce Overview',
             chartType: 'bar',
             unit: 'employees',
-            labels: ['Total Staff', 'Online / Linked', 'On-site', 'Remote', 'Open Queue'],
-            datasets: [{ label: 'Headcount', data: [total, online, onsite, remote, openQueue] }],
+            labels: ['Total Employees', 'Active Employees', 'On-site', 'Remote', 'Pending Approvals'],
+            datasets: [{ label: 'Employees', data: [total, online, onsite, remote, openQueue] }],
             metadata: { dataAvailability: 'AVAILABLE' }
         };
         renderPrimaryChartResponse(primaryRes, 'zentra_bar');
@@ -824,8 +822,8 @@
 
         KanishkCharts.renderEmpty(
             document.getElementById('retentionStepCanvas'),
-            'Spring Boot Analytics API offline',
-            'Start the Spring Boot backend on port 8080 to inspect historical retention trends from /api/analytics.'
+            'No retention history available',
+            'No historical retention data is available for this period.'
         );
 
         // Department breakdown from live /employees records if available
@@ -850,8 +848,8 @@
 
         KanishkCharts.renderEmpty(
             document.getElementById('payrollDistributionCanvas'),
-            'Analytics aggregation unavailable',
-            errMsg || 'Connect to Spring Boot /api/analytics for department payroll rollups.'
+            'Data temporarily unavailable',
+            'Payroll summary data is temporarily unavailable. Please try again.'
         );
 
         renderDotMatrixMicrocharts({
@@ -914,12 +912,12 @@
         const metricSel = document.getElementById('explorerMetricSelect');
         if (!metricSel) return;
         metricSel.innerHTML = `
-            <option value="department_attendance">Department Attendance (requires Spring Boot /api/analytics)</option>
-            <option value="department_payroll_expenditure">Department Payroll Expenditure</option>
+            <option value="department_attendance">Department Attendance</option>
+            <option value="department_payroll_expenditure">Payroll by Department</option>
             <option value="workforce_growth">Workforce Growth</option>
-            <option value="employee_retention_attrition">Retention &amp; Attrition</option>
-            <option value="organization_hierarchy">Organization Hierarchy</option>
-            <option value="employee_relationship_graph">Relationship Graph</option>
+            <option value="employee_retention_attrition">Employee Retention</option>
+            <option value="organization_hierarchy">Organization Chart</option>
+            <option value="employee_relationship_graph">Team Connections</option>
         `;
     }
 
@@ -1040,8 +1038,9 @@
             if (dist) KanishkCharts.render(summaryCanvas, dist, { chartType: 'doughnut' });
             else KanishkCharts.renderEmpty(summaryCanvas, 'No breakdown yet', 'Clock in or log leave to view personal breakdown.');
         } catch (err) {
-            KanishkCharts.renderEmpty(primaryCanvas, 'Personal analytics unavailable', err.message || 'Connect to Spring Boot /api/analytics to inspect historical charts.');
-            KanishkCharts.renderEmpty(summaryCanvas, 'Breakdown unavailable', '');
+            console.warn('[Kanishk HRM] Personal reports unavailable:', err?.message || err);
+            KanishkCharts.renderEmpty(primaryCanvas, 'Data temporarily unavailable', 'Please try again shortly.');
+            KanishkCharts.renderEmpty(summaryCanvas, 'No data available', '');
         }
     }
 

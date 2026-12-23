@@ -139,12 +139,13 @@
             const isUnavailable = /\b404\b|route not found|not found/i.test(msg);
             const submitBtn = document.getElementById('submitWfhBtn');
             if (submitBtn && isUnavailable) submitBtn.disabled = true;
+            console.warn('[Kanishk HRM] WFH requests unavailable:', msg);
             listEl.innerHTML = `
                 <div class="error-state" role="alert">
-                    <p class="error-state__title">${isUnavailable ? 'WFH Request API Not Enabled on Connected Server' : 'Unable to load WFH requests'}</p>
+                    <p class="error-state__title">Data temporarily unavailable</p>
                     <p class="error-state__desc">${isUnavailable
-                        ? 'The connected API server does not yet serve /wfh-requests. Deploy the updated Supabase Edge Function (after applying the database migration) or connect to the Spring Boot backend to use this workflow.'
-                        : esc(msg || 'Check backend availability and try again.')}</p>
+                        ? 'Work-from-home requests are temporarily unavailable. Please try again later.'
+                        : 'Data temporarily unavailable. Please try again.'}</p>
                     <button type="button" id="retryWfhLoadBtn" class="btn btn--outline btn--sm">Retry</button>
                 </div>
             `;

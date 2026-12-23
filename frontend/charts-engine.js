@@ -1089,8 +1089,8 @@
         if (avail === 'UNAVAILABLE') {
             renderEmpty(
                 container,
-                `${res.title || 'Metric'} unavailable in current schema`,
-                res.metadata?.schemaNote || 'This metric requires database columns that are not present in the active schema.',
+                'Data temporarily unavailable',
+                'No data is currently available for this report. Please try again later.',
                 'unavailable'
             );
             return;
@@ -1098,8 +1098,8 @@
         if (avail === 'NO_DATA') {
             renderEmpty(
                 container,
-                `No records for ${res.title || 'selected metric'}`,
-                res.metadata?.schemaNote || 'No real database records were found for the chosen date range and filters.',
+                `No data for ${res.title || 'this period'}`,
+                'No records are available for the selected date range and filters.',
                 'empty'
             );
             return;

@@ -779,7 +779,7 @@ function showMainApp() {
 
     const dashTitle = document.querySelector('#dashboardSection .dashboard-header h2');
     if (dashTitle) {
-        dashTitle.textContent = isAdminUser ? 'Admin Dashboard' : (isHRUser ? 'HR Dashboard' : (isManagerUser ? 'Manager Dashboard' : 'Employee Dashboard'));
+        dashTitle.textContent = (isAdminUser || isHRUser) ? 'HR Dashboard' : (isManagerUser ? 'Manager Dashboard' : 'Employee Dashboard');
     }
 
     const hrDashboard = document.getElementById('hrDashboard');
@@ -1062,11 +1062,11 @@ function renderHrDashboard(d) {
     // 1. Top-Left (8 cols): Cobalt Diagonal-Striped Workforce & Operations Funnel
     if (funnelCard) {
         const cols = [
-            { label: 'Total Staff', val: totalEmployees, active: false },
-            { label: 'Linked Active', val: onlineCount, active: true },
+            { label: 'Total Employees', val: totalEmployees, active: false },
+            { label: 'Active Employees', val: onlineCount, active: true },
             { label: 'On-site', val: onsiteCount, active: false },
             { label: 'Remote', val: remoteCount, active: false },
-            { label: 'Open Queue', val: totalPending, active: false }
+            { label: 'Pending Approvals', val: totalPending, active: false }
         ];
         const maxCol = Math.max(1, ...cols.map(c => c.val));
         funnelCard.innerHTML = `

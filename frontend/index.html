@@ -586,14 +586,13 @@
                         <div class="card__body bento-primary-body">
                             <div class="bento-card-head">
                                 <div>
-                                    <h3 id="primaryChartTitle">Workforce Analytics</h3>
-                                    <p id="primaryChartMeta" class="card-subtitle">Live Supabase workforce metrics</p>
+                                    <h3 id="primaryChartTitle">Workforce Overview</h3>
+                                    <p id="primaryChartMeta" class="card-subtitle">Current workforce summary</p>
                                 </div>
                                 <div class="bento-card-tools">
-                                    <span id="primaryDataSourceBadge" class="bento-source-chip">Live API</span>
-                                    <select id="primaryChartTypeOverride" class="dash-mini-select" aria-label="Change primary chart type">
-                                        <option value="zentra_bar">Striped Columns</option>
-                                        <option value="bar">Standard Bar</option>
+                                    <select id="primaryChartTypeOverride" class="dash-mini-select" aria-label="Change chart view">
+                                        <option value="zentra_bar">Columns</option>
+                                        <option value="bar">Bar</option>
                                         <option value="stacked_bar">Stacked Bar</option>
                                         <option value="line">Line</option>
                                         <option value="area">Area</option>
@@ -601,8 +600,8 @@
                                         <option value="doughnut">Doughnut</option>
                                         <option value="pie">Pie</option>
                                         <option value="scatter">Scatter</option>
-                                        <option value="hierarchy_tree">Hierarchy Tree</option>
-                                        <option value="node_edge_graph">Relationship Graph</option>
+                                        <option value="hierarchy_tree">Organization Chart</option>
+                                        <option value="node_edge_graph">Team Connections</option>
                                     </select>
                                     <button type="button" class="z-more-btn" aria-label="Open employee directory" title="Open employee directory" onclick="showSection('employees')">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
@@ -613,24 +612,24 @@
                             <!-- Primary Interactive SVG Graph Stage -->
                             <div id="primaryAnalyticsCanvas" class="bento-chart-canvas bento-chart-canvas--primary"></div>
 
-                            <!-- Integrated Collapsible Analytics Explorer (Structured Query Builder) -->
+                            <!-- Workforce Reports Quick Selector -->
                             <div id="analyticsExplorer" class="analytics-explorer">
                                 <button type="button" id="explorerToggleBtn" class="explorer-header-btn" aria-expanded="true" aria-controls="explorerBody">
                                     <span class="explorer-header-left">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                                        <span>Analytics Explorer &mdash; query live metrics</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                        <span>Workforce Reports</span>
                                     </span>
                                     <svg class="explorer-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
                                 </button>
                                 <div id="explorerBody" class="explorer-body">
-                                    <div class="explorer-chips" role="group" aria-label="Suggested analytics queries">
-                                        <button type="button" class="explorer-chip is-active" data-preset="department_attendance">/dept-attendance</button>
-                                        <button type="button" class="explorer-chip" data-preset="department_payroll_expenditure">/payroll-by-dept</button>
-                                        <button type="button" class="explorer-chip" data-preset="workforce_growth">/workforce-growth</button>
-                                        <button type="button" class="explorer-chip" data-preset="employee_retention_attrition">/retention</button>
-                                        <button type="button" class="explorer-chip" data-preset="organization_hierarchy">/org-hierarchy</button>
-                                        <button type="button" class="explorer-chip" data-preset="employee_relationship_graph">/relationship-graph</button>
-                                        <button type="button" class="explorer-chip" data-preset="employee_comparison">/compare-employees</button>
+                                    <div class="explorer-chips" role="group" aria-label="Workforce report presets">
+                                        <button type="button" class="explorer-chip is-active" data-preset="department_attendance">Department Attendance</button>
+                                        <button type="button" class="explorer-chip" data-preset="department_payroll_expenditure">Payroll by Department</button>
+                                        <button type="button" class="explorer-chip" data-preset="workforce_growth">Workforce Growth</button>
+                                        <button type="button" class="explorer-chip" data-preset="employee_retention_attrition">Employee Retention</button>
+                                        <button type="button" class="explorer-chip" data-preset="organization_hierarchy">Organization Chart</button>
+                                        <button type="button" class="explorer-chip" data-preset="employee_relationship_graph">Team Connections</button>
+                                        <button type="button" class="explorer-chip" data-preset="employee_comparison">Employee Comparison</button>
                                     </div>
                                     <form id="explorerQueryForm" class="explorer-controls">
                                         <div class="explorer-field">
