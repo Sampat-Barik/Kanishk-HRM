@@ -120,12 +120,26 @@
         if (token) headers['Authorization'] = 'Bearer ' + token;
         if (body !== undefined) headers['Content-Type'] = 'application/json';
 
-        const response = await fetch(base + path, {
-            method,
-            headers,
-            signal,
-            body: body === undefined ? undefined : JSON.stringify(body)
-        });
+        const timeoutCtrl = new AbortController();
+        const timeoutId = setTimeout(() => timeoutCtrl.abort(), 6000);
+        const onAbort = () => timeoutCtrl.abort();
+        if (signal) {
+            if (signal.aborted) timeoutCtrl.abort();
+            else signal.addEventListener('abort', onAbort, { once: true });
+        }
+
+        let response;
+        try {
+            response = await fetch(base + path, {
+                method,
+                headers,
+                signal: timeoutCtrl.signal,
+                body: body === undefined ? undefined : JSON.stringify(body)
+            });
+        } finally {
+            clearTimeout(timeoutId);
+            if (signal) signal.removeEventListener('abort', onAbort);
+        }
 
         const contentType = response.headers.get('content-type') || '';
         const payload = contentType.includes('application/json')
@@ -468,7 +482,7 @@
             return;
         }
 
-        KanishkCharts.renderEmpty(canvas, 'Retention history unavailable', 'No historical hire/retention buckets recorded in this window.');
+        KanishkCharts.renderEmpty(canvas, 'No retention history available', 'No historical retention data is available for this period.');
     }
 
     function renderDotMatrixMicrocharts(overview, prevOverview, dash) {

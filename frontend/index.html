@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tokens.css?v=20261223b">
+    <link rel="stylesheet" href="style.css?v=20261223b">
 </head>
 <body>
     <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -40,7 +40,7 @@
                 <div class="login-topbar-meta">
                     <span class="login-status-pill">
                         <span class="status-dot status-dot--success" aria-hidden="true"></span>
-                        <span>Clerk Enterprise Auth</span>
+                        <span>Secure Sign-In</span>
                     </span>
                 </div>
             </div>
@@ -76,11 +76,11 @@
                     <div class="login-spec-grid" aria-label="Platform capabilities">
                         <div class="login-spec-cell">
                             <span class="login-spec-label">Identity</span>
-                            <span class="login-spec-value">Company-issued credentials via Clerk RS256</span>
+                            <span class="login-spec-value">Company-issued email and password sign-in</span>
                         </div>
                         <div class="login-spec-cell">
                             <span class="login-spec-label">Access Model</span>
-                            <span class="login-spec-value">Role-scoped views for Employee, HR, and Admin</span>
+                            <span class="login-spec-value">Role-based access for Employees, Managers, and HR</span>
                         </div>
                         <div class="login-spec-cell">
                             <span class="login-spec-label">Core Modules</span>
@@ -88,7 +88,7 @@
                         </div>
                         <div class="login-spec-cell">
                             <span class="login-spec-label">Data Integrity</span>
-                            <span class="login-spec-value">Live PostgreSQL records, zero cached stubs</span>
+                            <span class="login-spec-value">Up-to-date company records in one workspace</span>
                         </div>
                     </div>
                 </div>
@@ -581,7 +581,7 @@
 
                 <!-- HR / Admin Executive Asymmetrical 12-Column Bento Dashboard (Zentra-Inspired) -->
                 <div id="hrDashboard" class="dash-bento bento-executive hidden">
-                    <!-- ROW 1 LEFT (8 cols): Primary Workforce Analytics + Integrated Analytics Explorer -->
+                    <!-- ROW 1 LEFT (8 cols): Primary Workforce Overview + Workforce Reports -->
                     <div id="hrFunnelCard" class="card dash-span-8 bento-widget bento-primary-card" data-widget-id="primary_workforce">
                         <div class="card__body bento-primary-body">
                             <div class="bento-card-head">
@@ -652,9 +652,9 @@
                                         </div>
                                         <div class="explorer-field explorer-field--compact">
                                             <label for="explorerChartSelect" class="sr-only">Chart type</label>
-                                            <select id="explorerChartSelect" class="explorer-select" aria-label="Chart type">
-                                                <option value="">Auto chart</option>
-                                                <option value="zentra_bar">Striped Bar</option>
+                                            <select id="explorerChartSelect" class="explorer-select" aria-label="Chart view">
+                                                <option value="">Default view</option>
+                                                <option value="zentra_bar">Columns</option>
                                                 <option value="bar">Bar</option>
                                                 <option value="stacked_bar">Stacked Bar</option>
                                                 <option value="line">Line</option>
@@ -662,11 +662,11 @@
                                                 <option value="doughnut">Doughnut</option>
                                                 <option value="pie">Pie</option>
                                                 <option value="scatter">Scatter</option>
-                                                <option value="hierarchy_tree">Hierarchy Tree</option>
-                                                <option value="node_edge_graph">Node-Edge Graph</option>
+                                                <option value="hierarchy_tree">Organization Chart</option>
+                                                <option value="node_edge_graph">Team Connections</option>
                                             </select>
                                         </div>
-                                        <button type="submit" id="explorerRunBtn" class="btn btn--primary btn--sm explorer-run-btn">Generate</button>
+                                        <button type="submit" id="explorerRunBtn" class="btn btn--primary btn--sm explorer-run-btn">View Report</button>
                                     </form>
                                 </div>
                             </div>
@@ -2030,14 +2030,14 @@
     <!-- Accessible Toast Notification Stack -->
     <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
 
-    <script src="config.js"></script>
-    <script src="app.js"></script>
-    <script src="ui-shell.js"></script>
-    <script src="charts-engine.js"></script>
-    <script src="dashboard-analytics.js"></script>
-    <script src="modules-overhaul.js"></script>
-    <script src="week-off-exchange.js"></script>
-    <script src="wfh-requests.js"></script>
-    <script src="payroll-module.js"></script>
+    <script src="config.js?v=20261223b"></script>
+    <script src="app.js?v=20261223b"></script>
+    <script src="ui-shell.js?v=20261223b"></script>
+    <script src="charts-engine.js?v=20261223b"></script>
+    <script src="dashboard-analytics.js?v=20261223b"></script>
+    <script src="modules-overhaul.js?v=20261223b"></script>
+    <script src="week-off-exchange.js?v=20261223b"></script>
+    <script src="wfh-requests.js?v=20261223b"></script>
+    <script src="payroll-module.js?v=20261223b"></script>
 </body>
 </html>
